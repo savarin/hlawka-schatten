@@ -26,8 +26,8 @@ The third target is Hlawka's inequality with constant one on real
 coordinates. For 2 ≤ p ≤ p_W = log(3)/log(3/2) and every n ≥ 0, the
 triple deficit in ℝⁿ with the ℓ_p norm is at most the sum of the
 three pair deficits. In dimension three the triple (−1, 1, 1),
-(1, −1, 1), (1, 1, −1), credited by Witsenhausen to D. M. and
-M. F. Smiley, breaks the bound for p > p_W. Its pair sums have norm
+(1, −1, 1), (1, 1, −1) breaks the bound for p > p_W; Witsenhausen
+credits this counterexample to D. M. and M. F. Smiley. Its pair sums have norm
 2, and the remaining four vectors have norm 3^(1/p).
 [Formal statement](ConstructionDiagonalBelowExponentChallenge.lean) ·
 [Witsenhausen, Proposition 2](https://doi.org/10.1090/S0002-9939-1973-0390916-0)
@@ -139,22 +139,23 @@ dimension. The argument below proves p_W, then transfers it to
 1 directly.
 [Euclidean case](HlawkaSchatten/BelowExponent/Euclidean.lean) · [Assembly](HlawkaSchatten/BelowExponent/Assembly.lean)
 
-**Transfer by positive stable laws.** For 2 < p < p_W let α = p/p_W
-and take independent nonnegative Sᵢ with Laplace transform
-E exp(−λSᵢ) = exp(−λ^α). For W = Σᵢ Sᵢ |xᵢ|^(p_W), independence gives
-the Laplace transform exp(−λ^α ‖x‖ₚ^p). Hence W has the law of
-‖x‖ₚ^(p_W) S₁ and E W^(1/p_W) = c_p ‖x‖ₚ, where
-c_p = E S₁^(1/p_W) is positive and finite because 1/p_W < α.
-This represents the norm as a scaled average of ℓ_{p_W} norms after
-diagonal rescaling. Both deficits are linear in the norm, so the
-inequality passes to the average. For the law, the proof takes a
-compact limit of the laws of exp(−S) on [0, 1], where S is a finite
-Pareto sum. The limit gives zero mass to 0, so applying u ↦ −log u
-gives the stable law. A fractional moment formula gives c_p.
-[Transfer](HlawkaSchatten/BelowExponent/Transfer.lean) · [Stable law](HlawkaSchatten/BelowExponent/StableLaw.lean) ·
-[Fractional moment](HlawkaSchatten/BelowExponent/FractionalMoment.lean) ·
-[Lee’s dimension-three transfer](https://arxiv.org/html/2610.23785v1#S4.Thmtheorem6) ·
-[Stable-law nesting, Molchanov–Nagel](https://arxiv.org/abs/1806.08036)
+The mathematical assembly is:
+
+```text
+Eleven profile regions, with bounds for every row direction
+                          |
+             Symmetry and exact face certificates
+                          |
+           Row inequality on the whole weight simplex
+                          |
+             Four dual balls and Klee's lemma
+                          |
+         Hlawka at p_W in every finite dimension
+                          |
+       Stable-law averaging and the Euclidean case
+                          |
+                     2 ≤ p ≤ p_W
+```
 
 **The endpoint as a row inequality.** At p_W the dual exponent is
 q = log₂ 3, so 2^q = 3. Write x₀ = x, x₁ = y, x₂ = z and
@@ -182,12 +183,37 @@ all four sets, and w = P(t).
 [Rows](HlawkaSchatten/BelowExponent/Defs.lean) · [Norming](HlawkaSchatten/BelowExponent/Norming.lean) ·
 [Endpoint reduction](HlawkaSchatten/BelowExponent/Reduction.lean) ·
 [Klee's lemma](HlawkaSchatten/BelowExponent/Intersection.lean) ·
-[Lee’s four-ball criterion, Theorem 4.10](https://arxiv.org/html/2610.23785v1#S4.Thmtheorem10)
+[Lee's four-ball criterion, Theorem 4.10](https://arxiv.org/html/2610.23785v1#S4.Thmtheorem10)
+
+**Profiles and row directions.** The regions below cover the profile t.
+For each profile, the chosen weights π and γ must also work for every
+row v. Scaling v by a nonzero real a multiplies both sides of (R_t)
+by |a|^q. For a nonzero row, divide by a coordinate of maximal absolute
+value: that coordinate becomes 1 and the other two lie in [−1, 1]. The zero row
+satisfies (R_t) directly. The bulk certificate therefore uses three
+square charts for the row directions; other regions use charts or
+closed forms adapted to their equality cases. Applying the scalar
+inequality coordinate by coordinate is what makes the endpoint
+argument work in every finite dimension.
+[Row normalization](HlawkaSchatten/BelowExponent/Interpolation.lean#L216) ·
+[Summing coordinates](HlawkaSchatten/BelowExponent/Reduction.lean#L37)
 
 **Ordered chamber.** Relabelling t permutes the three pairings and
 can reverse their signs. It suffices to treat t₀ ≥ t₁ ≥ t₂ ≥ t₃ > 0.
 At t₃ = 0 a point-mass certificate handles the closed boundary.
 [Symmetry](HlawkaSchatten/BelowExponent/Symmetry.lean) · [Boundary](HlawkaSchatten/BelowExponent/Boundary.lean)
+
+**An exact face certificate.** If t_s = 0, take π_s = 1, π_r = 0
+for r ≠ s, and γ_j = t_{r_j(s)}. The partners enumerate the other
+three profile coordinates, so γ_j ≥ 0 and Σ_j γ_j = 1. For q ≥ 1,
+convexity of the absolute q-th power gives
+
+    |g_s(t, v)|^q = |Σ_j γ_j ε_j(s) v_j|^q
+                 ≤ Σ_j γ_j |v_j|^q.
+
+This is (R_t) for every v. The construction covers each entire
+closed face, including its edges and vertices.
+[Point-mass certificate](HlawkaSchatten/BelowExponent/Boundary.lean#L35)
 
 **Eleven regions.** Use depth ε = 1 − t₀, edge mass ℓ = t₂ + t₃,
 τ = t₀/(t₀ + t₁), imbalance e = t₀ − t₁, σ = ℓ/ε,
@@ -206,7 +232,7 @@ The theorem `ordered_mem_region` covers the ordered chamber.
 | Deep facet | t₃ ≤ 1/500, f ≤ 1/20, ε ≥ 1/8, σ ≥ 1/5, τ ≥ 3/4 | Adaptive row certificates |
 | Vertex middle | m ≥ 1/20, M ≤ 4/5, ε ≤ 1/20 | Bounds on the value, first derivative and second derivative, plus corner checks |
 | Vertex band | 1/40 ≤ m ≤ 1/20, M ≤ 4/5, ε ≤ 1/12 | The same interval method as the middle region |
-| Vertex side | m ≤ 1/40, M ≤ 4/5, ε ≤ 1/8 | Vertex bounds and 510 near-cone cells |
+| Vertex side | m ≤ 1/40, M ≤ 4/5, ε ≤ 1/8 | Vertex bounds and 510 near-cone cells, which share 85 checked axis bounds |
 | Vertex edge | σ ≤ 7/10000, ε ≤ 13/50 | Balanced weights |
 | Vertex corner | 7/10000 ≤ σ ≤ 1/5, 0 < h ≤ 1/(2 − k) | Balanced weights in separate charts |
 
@@ -226,12 +252,47 @@ and a = 49/50 otherwise.
 [Corner charts](HlawkaSchatten/BelowExponent/G3Wider.lean)
 
 **From a certificate to a real inequality.** Lean checks the
-certificate's exact integer or dyadic arithmetic. Soundness lemmas
-turn a passing check into a real inequality on a closed box, and
-coverage lemmas join the boxes. The rational bounds
+certificate's exact integer or dyadic arithmetic with `decide +kernel`.
+Soundness lemmas turn a passing check into a real inequality on a
+closed box, and coverage lemmas join the boxes. The checkers' arithmetic
+uses kernel-oriented helpers, each proved equal to the readable operation
+it replaces, so the soundness lemmas reason about the readable forms. The
+rational bounds
 1054/665 < log₂ 3 < 485/306 follow from 2^1054 < 3^665 and
 3^306 < 2^485. Several charts use tighter local intervals.
 [Exponent brackets](HlawkaSchatten/BelowExponent/Exponents.lean)
+
+For the bulk, `rowAt_of_cellOK` assembles these steps. At each profile
+vertex, the checker compares the convex row output with affine lower
+bounds for the input powers on a rectangle where each varying row
+coordinate has a fixed sign. Four corner comparisons therefore give
+the inequality throughout the rectangle. The checked subdivision trees
+cover all three closed square charts, including their shared split
+lines, and homogeneity extends the result to every row v. Keeping the
+same weights π and γ, convexity in t then extends the profile-vertex
+bounds to the whole cell. A separate coverage theorem places every
+ordered bulk profile outside the central cube in a certified cell;
+the central cube has an analytic estimate.
+[Cell soundness](HlawkaSchatten/BelowExponent/Tangent/CellRows.lean#L63) ·
+[Closed rectangle coverage](HlawkaSchatten/BelowExponent/Tangent/Real.lean#L59) ·
+[Bulk coverage](HlawkaSchatten/BelowExponent/Tangent/OutsideCube.lean#L23)
+
+**Transfer by positive stable laws.** For 2 < p < p_W let α = p/p_W
+and take independent nonnegative Sᵢ with Laplace transform
+E exp(−λSᵢ) = exp(−λ^α). For W = Σᵢ Sᵢ |xᵢ|^(p_W), independence gives
+the Laplace transform exp(−λ^α ‖x‖ₚ^p). Hence W has the law of
+‖x‖ₚ^(p_W) S₁ and E W^(1/p_W) = c_p ‖x‖ₚ, where
+c_p = E S₁^(1/p_W) is positive and finite because 1/p_W < α.
+This represents the norm as a scaled average of ℓ_{p_W} norms after
+diagonal rescaling. Both deficits are linear in the norm, so the
+inequality passes to the average. For the law, the proof takes a
+compact limit of the laws of exp(−S) on [0, 1], where S is a finite
+Pareto sum. The limit gives zero mass to 0, so applying u ↦ −log u
+gives the stable law. A fractional moment formula gives c_p.
+[Transfer](HlawkaSchatten/BelowExponent/Transfer.lean) · [Stable law](HlawkaSchatten/BelowExponent/StableLaw.lean) ·
+[Fractional moment](HlawkaSchatten/BelowExponent/FractionalMoment.lean) ·
+[Lee's dimension-three transfer](https://arxiv.org/html/2610.23785v1#S4.Thmtheorem6) ·
+[Stable-law nesting, Molchanov–Nagel](https://arxiv.org/abs/1806.08036)
 
 ## Key lemmas
 
@@ -270,12 +331,12 @@ coverage lemmas join the boxes. The rational bounds
 #### Constant one below the critical exponent
 
 - A common point of the four dual unit balls gives the desired endpoint
-  bound by Hölder’s inequality and the zero sum of the four primal
+  bound by Hölder's inequality and the zero sum of the four primal
   vectors. [Norming](HlawkaSchatten/BelowExponent/Norming.lean)
 - The row estimate covers the weight simplex by four compact convex
-  sets. Each three share a simplex vertex. Klee’s intersection lemma
+  sets. Each three share a simplex vertex. Klee's intersection lemma
   supplies a point in all four sets. [Reduction](HlawkaSchatten/BelowExponent/Reduction.lean) ·
-  [Klee’s lemma](HlawkaSchatten/BelowExponent/Intersection.lean)
+  [Klee's lemma](HlawkaSchatten/BelowExponent/Intersection.lean)
 - The integer comparisons 2^1054 < 3^665 and 3^306 < 2^485 give the
   interval 1054/665 < log₂ 3 < 485/306 used to enclose real powers.
   [Exponent brackets](HlawkaSchatten/BelowExponent/Exponents.lean)
@@ -317,17 +378,30 @@ coverage lemmas join the boxes. The rational bounds
 
 #### Constant one below the critical exponent
 
-- Margins that are positive in the bulk can vanish at the boundary.
-  Separate ratio charts and equality arguments cover those cases.
-- Integer power comparisons bound q before the interval checks.
+- Margins that are comfortable in the bulk shrink to zero towards the
+  boundary t₃ = 0 and the vertex. Interval losses that are harmless in the
+  bulk become decisive there, so those parts use a point-mass certificate at
+  t₃ = 0, separate ratio charts and equality arguments.
+- The dual exponent q = log₂ 3 is irrational, so the certificates enclose
+  real powers x^q between rational powers.
+  - The integer comparisons 2^1054 < 3^665 and 3^306 < 2^485 bracket q.
+  - Each real power is then enclosed by committed rational witnesses,
+    checked by integer inequalities.
+  - The bracket end that bounds x^q from below changes when the base x
+    crosses one.
   [Exponent bounds](HlawkaSchatten/BelowExponent/Exponents.lean)
-- Checking the exported proof dominated the measured local run. The
-  original clean build took 1 h 44 min and its stock Lean replay took
-  9 h 26 min. The verification table identifies each export by hash.
-  [Local timings](README.md#verification)
-- Regional NanoDa diagnostics isolated a reused corner proof and
-  a costly staged equality. The checked repair proves the corner facts directly
-  and compares the staged parameter fields to common expressions.
+- |g_s(t, v)| must keep its absolute value inside the power, for the same
+  reason as |1 − t| above: Mathlib's real rpow of a negative base is not
+  the intended power.
+- Checking time, not proof size, is the binding constraint, and kernel
+  evaluation of the certificates dominates it. Two consequences:
+  - The checkers are written in kernel-reduction form.
+  - A certificate shared by many cells is proved once and cited; the
+    side-cone axis bank is the main example.
+
+  Proof terms that elaborate quickly can still be slow to replay. Regional
+  NanoDa diagnostics found a reused corner proof and a costly staged
+  equality, and both were rewritten.
 
 ## Code mapping
 
@@ -463,18 +537,19 @@ verifies the certificates and their covers.
 
 ### Written and formal certificates
 
-The written bulk, facet-interior and deep-facet arguments use fixed partitions.
-Lean uses the E2 tangent tree in the bulk, F0–F2 prisms on the facet
-and adaptive upper and tip prisms in G2. The written edge junction U′ and
-vertex-edge cases VE and G4 are covered in Lean by the balanced edge limit
-and the overlapping vertex charts. The balanced edge and facet strip use
+The written argument, which is not part of this repository, uses fixed
+partitions in the bulk, facet interior and deep facet. Lean instead uses the
+E2 tangent tree in the bulk, the F0–F2 prisms on the facet and adaptive upper
+and tip prisms in G2. The written argument's separate edge-junction and
+vertex-edge cases are covered in Lean by the balanced edge limit and the
+overlapping vertex charts. The balanced edge and facet strip use
 slab bounds. At the vertex, the middle, band and side proofs join curvature
 estimates to checked outer points. The side also uses a packed near-cone
 cover. The G3 corner joins its head, low and central charts. The
 [certificate guide](scripts/certificates/README.md) gives the inputs,
 regeneration commands and final row theorem for each of the eleven regions.
 
-The library uses explicit binders and Mathlib’s standard linters. The
+The library uses explicit binders and Mathlib's standard linters. The
 below-exponent modules keep the settings they were written under, set at
 the top of each file: implicit auto-bound names on and, where Mathlib is in
 reach, Mathlib's standard linter set off, since the generated data files

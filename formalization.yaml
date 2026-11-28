@@ -123,12 +123,14 @@ sources:
     authors: ["Ilya Molchanov", "Felix Nagel"]
     type: "paper"
     id: "arXiv:1806.08036"
-    location: "Lemma 4.9 and Theorem 4.12"
+    location: "Theorem 4.12 and Lemma 4.9, p. 17 (arXiv v2)"
     relationship: "background"
     note: >-
-      Stable random variables yield a nesting theorem for classes of
-      convex bodies defined by diagonal images of norm balls. This is
-      background for the averaging step in the exponent transfer.
+      Theorem 4.12: for 1 <= p < r <= infinity, every norm that is a
+      positive integral of diagonally scaled l_p norms also has such a
+      representation with l_r norms; Lemma 4.9 is a supporting power
+      transformation. This is background for the averaging step in the
+      exponent transfer.
   - title: "A survey of the Hornich-Hlawka inequality"
     authors: ["Dan-Ştefan Marinescu", "Constantin P. Niculescu"]
     type: "paper"
@@ -147,10 +149,13 @@ sources:
     location: "Corollary 1.2, p. 518, and the proof of Proposition 2, p. 519"
     relationship: "background"
     note: >-
-      The signed triple credited to D. M. and M. F. Smiley fails
+      The signed triple (-1, 1, 1), (1, -1, 1), (1, 1, -1) fails
       Hlawka's inequality in real l_p in dimension three for
-      p > log(3)/log(3/2). The paper also gives the classical range
-      1 <= p <= 2.
+      p > log(3)/log(3/2). The proof of Proposition 2 records this
+      counterexample, stated in the dual space as p < log(3)/log(2), and
+      credits it to D. M. and M. F. Smiley, "The polygonal inequalities",
+      Amer. Math. Monthly 71 (1964), 755-760. Corollary 1.2 gives the
+      classical range 1 <= p <= 2.
   - title: "On Certain Intersection Properties of Convex Sets"
     authors: ["V. L. Klee, Jr."]
     type: "paper"

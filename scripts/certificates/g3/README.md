@@ -12,7 +12,7 @@ python3 scripts/certificates/g3/central_chart.py --check HlawkaSchatten/BelowExp
 python3 scripts/certificates/g3/head_literals.py --check HlawkaSchatten/BelowExponent/G3HeadDataCore.lean
 ```
 
-The first command reproduces the 1,427 Lean files from `plans.zip`, puts them into the
+The first command reproduces the 1,427 Lean files (1,307 patch files and 120 power tables) from `plans.zip`, puts them into the
 committed layout with [`layout.py`](../layout.py) and checks every file against `outputs.sha256`. To write those files elsewhere, pass `--output DIR`.
 The archive contains the recorded subdivisions, rational endpoints and witnesses.
 
@@ -35,7 +35,7 @@ it performs the full comparison. Its exact fraction arithmetic is proved equival
 to the original rational helpers on all inputs. Numeric modules import the checker
 and table; the physical patch assembly imports the soundness proofs.
 
-The second command reproduces the head chart’s 2,049 power bounds and 50 ratio
+The second command reproduces the head chart's 2,049 power bounds and 50 ratio
 rows. With no arguments it writes the Lean table declarations to standard output.
 Integer powers determine the nearest integer at scale `2^28`, and each positive
 power enclosure has two units of outward padding. The generated table declarations
