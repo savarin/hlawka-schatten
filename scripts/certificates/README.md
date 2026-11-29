@@ -9,7 +9,7 @@ Each generator writes a plain Lean module. [`layout.py`](layout.py) then gives i
 | Bulk E2 and center | `bulk-tables` reproduces the fine power table and the subdivision tree. `e2` emits 167 Lean modules certifying all 167 cells of the retained tangent cover. The center has an analytic covariance bound. | [Bulk](../../HlawkaSchatten/BelowExponent/AdaptiveCoverage.lean) |
 | Facet interior | `facet-interior` reads three retained prism records and emits 235 modules. | [Interior](../../HlawkaSchatten/BelowExponent/FacetArchive/Complete.lean) |
 | Edge junction | Joins the balanced edge limit to its overlap estimate. The source manifest below pins these inputs. | [Edge junction](../../HlawkaSchatten/BelowExponent/BalancedJunctions.lean) |
-| Balanced edge G1 | The committed rational witnesses supply 26 blocks of 64 triples. The slab emitter writes all 13 kernel-check modules. | [Balanced edge](../../HlawkaSchatten/BelowExponent/G1Complete.lean) |
+| Balanced edge G1 | The committed rational witnesses supply 26 blocks of 64 triples. The slab emitter writes all 13 kernel-check modules, and `g1/emit_ordinates.py` packs the signed G1 ordinates of `G1CompactDataCore.lean` into `G1CompactOrdinateTable.lean` without changing their values. | [Balanced edge](../../HlawkaSchatten/BelowExponent/G1Complete.lean) |
 | Facet strip F | `fslab` computes the rational schedule and emits 165 modules using the fine power table. | [Strip](../../HlawkaSchatten/BelowExponent/FSlabData/Complete.lean) |
 | Deep facet G2 | `facet-g2` emits 80 modules from the retained upper and tip prism witnesses. | [Deep facet](../../HlawkaSchatten/BelowExponent/FacetG2/Complete.lean) |
 | Vertex middle VC | `vertex` emits the root and curvature records and the direct point decisions. | [Vertex middle](../../HlawkaSchatten/BelowExponent/Vertex/CurvatureCut/VcComplete.lean) |
@@ -20,7 +20,7 @@ Each generator writes a plain Lean module. [`layout.py`](layout.py) then gives i
 
 ### Commands
 
-To regenerate and byte-compare all 2,341 Python-emitted Lean files and the G3 head table, run the first command (about two minutes). The remaining commands isolate individual families, pin the junction inputs and reproduce a Lean-assisted side witness.
+To regenerate and byte-compare all 2,342 Python-emitted Lean files (901 facet, bulk and vertex outputs, the 13 G1 slabs and their ordinate table, and the 1,427 G3 central-chart files) and the G3 head table, run the first command (about two minutes). The remaining commands isolate individual families, pin the junction inputs and reproduce a Lean-assisted side witness.
 
 ```sh
 python3 scripts/certificates/check.py
@@ -30,6 +30,7 @@ python3 scripts/certificates/g3/head_literals.py --check HlawkaSchatten/BelowExp
 mkdir -p /tmp/hlawka-g1
 python3 scripts/certificates/g1/emit_slabs.py /tmp/hlawka-g1 0 1 2 3 4 5 6 7 8 9 10 11 12
 diff -r /tmp/hlawka-g1 HlawkaSchatten/BelowExponent/G1CompactSlabs
+python3 scripts/certificates/g1/emit_ordinates.py --check
 shasum -a 256 -c scripts/certificates/regional-inputs.sha256
 lake build HlawkaSchatten.BelowExponent.BalancedJunctions HlawkaSchatten.BelowExponent.G3EdgeComplete
 python3 scripts/certificates/facet-vertex/side_sample.py 0

@@ -318,11 +318,11 @@ This branch pins Lean v4.37.0-rc1 and Mathlib at the matching revision
 `31ce06eaadf4a200c0e1407c5f10953cf606b8f8`. The project has about 4,200
 Lean modules, almost all of them in `HlawkaSchatten/BelowExponent/`, and
 the third proof accounts for most of the build time.
-- **Measured build.** A clean build of development revision `e3b1ab6`, on
-  November 26, 2026 on a 16-core Apple M4 Max, took 37 min, and its largest
-  Lean process peaked at 8.3 GB.
-- **What it covered.** That revision had 4,235 modules and the same proof
-  files as `41a2439`.
+- **Measured build.** A clean build of `71290e0`, the submitted revision, on
+  November 27, 2026 on a 16-core Apple M4 Max, took 16 min 48 s, and its
+  largest Lean process peaked at 8.3 GB.
+- **Before the certificate rewrites.** On the same machine, a clean build of
+  `59cee89` took 38 min 26 s, with the same peak.
 
 Later builds are in the [verification table](#verification).
 
@@ -411,7 +411,8 @@ one 16-core Apple M4 Max.
 - **Export checks.** The stock Lean and NanoDa checks of the Solution export and the
   strengthened-Challenge control run with `verify_below_exponent.py`.
 
-Palomar allows 5.5 hours for setup, build, export and the mandatory checks together.
+Palomar allows 5.5 hours for setup, build, export and the mandatory checks together. The runs
+below are local; the protected run within that budget is Palomar's and is not yet recorded here.
 
 | Revision | Toolchain | Build | Stock Lean | NanoDa, 4 threads | Strengthened Challenge | Receipt |
 |---|---|---|---|---|---|---|
@@ -419,12 +420,12 @@ Palomar allows 5.5 hours for setup, build, export and the mandatory checks toget
 | `84a09b7`, export `5e18a176` | v4.36.0 | not recorded | accepted, 6 h 29 min 44 s | accepted, 2 h 50 min 30 s; under x86-64 Linux translation, 4 h 48 min 43 s | not recorded | development receipts, 2026-11-24/25 |
 | `fcf50cd`, export `9aae72d8` | v4.36.0 | clean, 4,235 modules, 1 h 8 min 51 s | accepted, 7 h 43 min 51 s, alongside NanoDa | accepted, 2 h 46 min 44 s | rejected at the named theorem, as required | development record, 2026-11-26 |
 | `e3b1ab6` | v4.37.0-rc1 | clean, 4,235 modules, 37 min (2,220 s), 2026-11-26 | not run | not run | not run | development build log |
-| `41a2439` and `59cee89` | v4.37.0-rc1 | clean, 2026-11-26, with the three boundary audits, certificate regeneration and both side samples, as recorded in `41a2439` | not run | not run | not run | not recorded |
+| `41a2439` and `59cee89`, export `ffeff558` | v4.37.0-rc1 | clean, 2026-11-26, with the three boundary audits, certificate regeneration and both side samples, as recorded in `41a2439`; a clean build of `59cee89` took 38 min 26 s, 2026-11-28 | accepted on `59cee89`, after NanoDa | accepted on `59cee89` | rejected at the named theorem, as required, 32 s | `verify_below_exponent.py --local` on `59cee89`, 2026-11-28: both kernels in 8 h 9 min 19 s, 8 h 11 min 45 s in all, peak memory 15.4 GB; `backtoback-20261127.log`, SHA-256 `ad9ed4ec` |
 | `2aa5c4a` | v4.37.0-rc1 | incremental, about 2,600 modules rebuilt, 28 min, 2026-11-27, with the three boundary audits and `check.py` | not run | not run | not run | `snapshot2.log`, SHA-256 `e2996005` |
 | `85696eb` | v4.37.0-rc1 | incremental, about 1,250 modules rebuilt, 6 min, with the same checks | not run | not run | not run | `snapshot3.log`, SHA-256 `1775a842` |
 | `c7c7f50` | v4.37.0-rc1 | incremental, about 3,700 modules rebuilt, 16 min, with the same checks | not run | not run | not run | `snapshot4.log`, SHA-256 `5c7ee36c` |
 | `e0d5919` | v4.37.0-rc1 | not recorded separately; its tree equals development revision `5cab174` | not run | not run | not run | not recorded |
-| `71290e0`, export `ec6dbaad` | v4.37.0-rc1 | the three boundary audits, `check.py` and Palomar's file rules pass, and both side samples and the axis bank regenerate byte for byte, 2026-11-27 | accepted, about 1 h 30 min, after NanoDa | accepted, about 22 min | rejected at the named theorem, as required, 31 s | `verify_below_exponent.py --local`, 2026-11-27: both kernels in 1 h 52 min 11 s, 1 h 54 min 18 s in all, peak memory 13.9 GB |
+| `71290e0`, export `ec6dbaad` | v4.37.0-rc1 | clean, 16 min 48 s, 2026-11-27; the three boundary audits, `check.py` and Palomar's file rules pass, and both side samples and the axis bank regenerate byte for byte | accepted, about 1 h 30 min, after NanoDa | accepted, about 22 min | rejected at the named theorem, as required, 31 s | `verify_below_exponent.py --local`, 2026-11-27: both kernels in 1 h 52 min 11 s, 1 h 54 min 18 s in all, peak memory 13.9 GB; a second run the same day: both kernels in 1 h 47 min 43 s, 1 h 50 min 0 s in all, peak memory 13.8 GB, `backtoback-20261127.log`, SHA-256 `ad9ed4ec` |
 
 CI builds the whole repository on GitHub's standard runner in seven jobs:
 one for the library, the statements and the smaller certificate groups,

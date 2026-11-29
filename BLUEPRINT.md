@@ -361,9 +361,9 @@ gives the stable law. A fractional moment formula gives c_p.
 - The exact 2D trace-norm identity (‖T‖₁² = ‖T‖₂² + 2 normDet(T)) is
   specific to 2 × 2 matrices; in higher dimensions the p = 1 obstruction
   follows by embedding the 2 × 2 family via zero-padding (not formalized).
-- The p = ∞ witness uses 3 × 3 diagonal matrices because every
-  two-dimensional real normed space satisfies Hlawka; three diagonal
-  coordinates are the minimum needed for a counterexample.
+- The p = ∞ witness uses signed 3 × 3 diagonal matrices. Among real
+  diagonal witnesses, three coordinates are the minimum, because every
+  two-dimensional real normed space satisfies Hlawka.
 
 #### Sharp diagonal constant
 
@@ -405,12 +405,16 @@ gives the stable law. A fractional moment formula gives c_p.
 
 ## Code mapping
 
-Edges show direct imports; see import headers for Mathlib dependencies.
+The existence and diagonal diagrams below are schematic: a line follows the order of the
+argument and need not be a direct import, and the notes under each diagram name further
+imports. The below-exponent diagram has its own legend. The import headers give the exact
+imports, including Mathlib's.
 The boundary namespaces `PalomarHlawkaSchatten` (existence) and
 `PalomarHlawkaSchatten.ConstructionDiagonal` differ from the library
 namespace `HlawkaSchatten.DiagonalConstruction`.
 
-The third boundary retains the mission's declaration name,
+The third boundary keeps the mission's namespace, `HlawkaSchatten.LpThreshold`, and adds
+`_exponent` to the mission's theorem name `hlawka_holds_below`:
 `HlawkaSchatten.LpThreshold.hlawka_holds_below_exponent`. Its Solution states it from
 [the unconditional theorem](HlawkaSchatten/BelowExponent/Complete.lean),
 `HlawkaSchatten.BelowExponent.hlawka_holds_below_exponent`. The two refined vertex
@@ -485,7 +489,8 @@ ScalarBounds ← ScalarBregman, DiagonalNorm ← HermitianDilation.
 
 The existence entry point is `Classification.lean`; the diagonal entry
 point is `HlawkaSchatten/DiagonalConstruction.lean`. The top-level
-`HlawkaSchatten.lean` aggregates both libraries.
+`HlawkaSchatten.lean` aggregates both libraries. It does not import the below-exponent
+library, whose root `HlawkaSchatten/BelowExponent.lean` the third Solution imports.
 
 ### Below-exponent proof library
 
@@ -544,14 +549,18 @@ and tip prisms in G2. The written argument's separate edge-junction and
 vertex-edge cases are covered in Lean by the balanced edge limit and the
 overlapping vertex charts. The balanced edge and facet strip use
 slab bounds. At the vertex, the middle, band and side proofs join curvature
-estimates to checked outer points. The side also uses a packed near-cone
-cover. The G3 corner joins its head, low and central charts. The
+estimates to checked outer points. The side also uses a near-cone
+cover whose 510 cells cite a shared bank of 85 checked axis bounds.
+The G3 corner joins its head, low and central charts. The
 [certificate guide](scripts/certificates/README.md) gives the inputs,
 regeneration commands and final row theorem for each of the eleven regions.
 
-The library uses explicit binders and Mathlib's standard linters. The
-below-exponent modules keep the settings they were written under, set at
+The library uses explicit binders and Mathlib's standard linters. Most
+generated below-exponent modules keep the settings they were written under, set at
 the top of each file: implicit auto-bound names on and, where Mathlib is in
 reach, Mathlib's standard linter set off, since the generated data files
-have long literal lines. `Complete.lean` uses the library defaults. The maintained
+have long literal lines. Some maintained modules keep the library defaults instead:
+`Complete.lean` uses them, `G3PowerCore.lean` sets no options and inherits the Lake
+configuration, and `Vertex/SideCutCorners/CoarseComplete.lean` restores them after its
+generated header. The maintained
 vertex-side assembly scopes its recursion setting to its single theorem. [Lake configuration](lakefile.toml)

@@ -16,7 +16,8 @@ public import HlawkaSchatten.BelowExponent.Vertex.SideCutCorners.CoarseComplete
 
 The middle, band and side theorems supply the three vertex hypotheses of
 `HlawkaSchatten.BelowExponent.rowAt_of_three_vertex_regions`. This gives the critical row
-inequality on the ordered simplex at `criticalP = log 3 / log (3 / 2)`. In every finite
+inequality on the ordered simplex at the dual exponent `criticalQ = log 3 / log 2`, which
+yields Hlawka's inequality at `criticalP = log 3 / log (3 / 2)`. In every finite
 dimension, `HlawkaSchatten.BelowExponent.hlawka_below_of_regions` combines that endpoint with
 the Euclidean case at `p = 2` and uses the stable-law transfer for `2 < p < criticalP`.
 -/

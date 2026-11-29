@@ -63,5 +63,7 @@ for family in ('VC','SC'):
         records.append(f'⟨{json.dumps(label)}, ⟨{box_str}⟩, ![{roots_str}], {volume}, #v[{old_str}], #v[{corners}]⟩')
     array_groups(f'{family.lower()}CutCells', 'CurvatureCutInput', records)
 array_groups('vcCutRoots', 'Fin 3 → RatBounds', [f'vcOuterP{i:03}Roots' for i in range(882)])
-source.append((HERE / 'vertex-curvature-cut-search.lean').read_text())
+# The committed fragment starts with `module`, as every committed Lean file must; the generated
+# program is not a module and has its own header, so that line is dropped when appending.
+source.append((HERE / 'vertex-curvature-cut-search.lean').read_text().removeprefix('module\n'))
 arguments.output.write_text('\n'.join(source))

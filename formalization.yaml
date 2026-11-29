@@ -192,7 +192,8 @@ status:
     whether K_p bounds every triple in real dimension three from that
     threshold through 4. The lower endpoint follows from the third result
     and K_p >= 1. The external Prove2Me theorem
-    HlawkaSchatten.DiagonalCutoff4.cutoff4 covers p = 4, leaving
+    HlawkaSchatten.DiagonalCutoff4.cutoff4 covers p >= 4, including the
+    endpoint p = 4, leaving
     log(3)/log(3/2) < p < 4 open.
   sorry_count: 0
   sorry_in_definitions: 0
@@ -308,11 +309,12 @@ review:
     Landrun shim, default Lean kernel), and both negative controls.
     Protected Landrun/NanoDa validation deferred to Palomar submission.
     For the third result the agents reviewed the written regional proofs,
-    the joins and the published statement. On November 26, 2026, a clean
-    local build with Lean 4.37.0-rc1, the boundary and axiom audit and the
-    byte-for-byte regeneration of the certificates passed. The stock Lean
-    and NanoDa checks of this version and a run within the verification
-    budget are still to be recorded.
+    the joins and the published statement. At 71290e0, on November 27, 2026,
+    the three boundary audits, the certificate regeneration, both side
+    samples, the axis bank and Palomar's file rules passed; NanoDa and stock
+    Lean accepted the Solution export (ec6dbaad), and the strengthened
+    Challenge was rejected at the named theorem. These are local runs; the
+    protected run within Palomar's 5.5-hour budget is still to be recorded.
     The two historical registry entries concern their respective commits.
 
 alignment:

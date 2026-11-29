@@ -68,10 +68,10 @@ private def walkFailures (demands : Array (Vector ℚ 3)) (points : Array SideCo
         if m == earlier then pure verdict
         else do
           replayed := replayed + 1
-          pure (outerSearchQuadrants (outerWideRectOK (.atPoint p.a p.b p.eta m r)) skip).isSome
+          pure (outerSearchQuadrants (outerWideRectOKInt (.atPoint p.a p.b p.eta m r)) skip).isSome
       else do
         replayed := replayed + 1
-        pure (outerSearchQuadrants (outerWideRectOK (.atPoint p.a p.b p.eta m r)) skip).isSome
+        pure (outerSearchQuadrants (outerWideRectOKInt (.atPoint p.a p.b p.eta m r)) skip).isSome
     next := next.push (m,possible)
     failed := failed.push (!possible)
   return (next,failed,replayed)
