@@ -1,0 +1,771 @@
+/-
+Copyright (c) 2026 Ezzeri Esa. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ezzeri Esa
+-/
+module
+public import HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000
+public import HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001
+public import HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002
+public import HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003
+public import HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004
+public import HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005
+public import HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006
+public import HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007
+/-! Original complete8floor payloads, with every315paid correspondence and scalar check. -/
+@[expose] public section
+namespace HlawkaSchatten.AboveExponent.Checks.MainFloor
+open HlawkaSchatten.AboveExponent.Checks.Support
+structure FloorCellPayload where
+  vertexCount : ℕ
+  parameters : Fin vertexCount → FloorParameters
+  rows : Fin vertexCount → Fin 5 → Row
+  xyz : Fin 3 → ℚ
+  bindings : ∀ v k,(parameters v).check k (rows v k)=true
+  rowChecks : ∀ v k,(rows v k).check=true
+  sameXYZ : ∀ v,(parameters v).xyz=xyz
+def floorCellPayload000 : FloorCellPayload where
+  vertexCount := 8
+  parameters := ![HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.params0, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.params1, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.params2, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.params3, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.params4, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.params5, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.params6, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.params7]
+  rows := ![![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow361.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow362.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow363.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow364.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow365.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow366.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow367.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow368.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow369.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow370.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow371.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow372.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow373.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow374.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow375.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow376.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow377.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow378.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow379.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow380.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow381.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow382.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow383.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow384.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow385.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow386.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow387.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow388.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow389.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow390.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow391.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow392.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow393.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow394.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow395.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow396.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow397.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow398.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow399.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow400.row]]
+  xyz := HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.xyz
+  bindings := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked361
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked362
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked363
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked364
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked365
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked366
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked367
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked368
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked369
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked370
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked371
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked372
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked373
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked374
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked375
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked376
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked377
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked378
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked379
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked380
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked381
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked382
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked383
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked384
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked385
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked386
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked387
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked388
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked389
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked390
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked391
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked392
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked393
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked394
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked395
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked396
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked397
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked398
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked399
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell000.checked400
+  rowChecks := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow361.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow362.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow363.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow364.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow365.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow366.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow367.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow368.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow369.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow370.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow371.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow372.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow373.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow374.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow375.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow376.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow377.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow378.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow379.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow380.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow381.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow382.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow383.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow384.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow385.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow386.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow387.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow388.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow389.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow390.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow391.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow392.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow393.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow394.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow395.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow396.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow397.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow398.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow399.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow400.checked
+  sameXYZ := by
+    intro v
+    fin_cases v <;> rfl
+def floorCellPayload001 : FloorCellPayload where
+  vertexCount := 8
+  parameters := ![HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.params0, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.params1, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.params2, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.params3, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.params4, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.params5, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.params6, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.params7]
+  rows := ![![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow401.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow402.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow403.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow404.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow405.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow406.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow407.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow408.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow409.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow410.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow411.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow412.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow413.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow414.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow415.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow416.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow417.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow418.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow419.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow420.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow421.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow422.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow423.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow424.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow425.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow426.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow427.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow428.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow429.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow430.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow431.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow432.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow433.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow434.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow435.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow436.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow437.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow438.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow439.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow440.row]]
+  xyz := HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.xyz
+  bindings := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked401
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked402
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked403
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked404
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked405
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked406
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked407
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked408
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked409
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked410
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked411
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked412
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked413
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked414
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked415
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked416
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked417
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked418
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked419
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked420
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked421
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked422
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked423
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked424
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked425
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked426
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked427
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked428
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked429
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked430
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked431
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked432
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked433
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked434
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked435
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked436
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked437
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked438
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked439
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell001.checked440
+  rowChecks := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow401.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow402.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow403.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow404.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow405.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow406.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow407.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow408.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow409.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow410.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow411.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow412.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow413.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow414.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow415.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow416.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow417.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow418.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow419.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow420.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow421.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow422.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow423.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow424.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow425.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow426.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow427.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow428.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow429.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow430.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow431.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow432.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow433.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow434.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow435.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow436.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow437.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow438.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow439.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow440.checked
+  sameXYZ := by
+    intro v
+    fin_cases v <;> rfl
+def floorCellPayload002 : FloorCellPayload where
+  vertexCount := 8
+  parameters := ![HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.params0, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.params1, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.params2, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.params3, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.params4, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.params5, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.params6, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.params7]
+  rows := ![![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow441.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow442.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow443.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow444.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow445.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow446.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow447.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow448.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow449.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow450.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow451.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow452.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow453.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow454.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow455.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow456.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow457.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow458.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow459.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow460.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow461.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow462.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow463.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow464.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow465.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow466.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow467.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow468.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow469.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow470.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow471.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow472.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow473.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow474.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow475.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow476.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow477.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow478.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow479.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow480.row]]
+  xyz := HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.xyz
+  bindings := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked441
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked442
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked443
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked444
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked445
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked446
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked447
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked448
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked449
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked450
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked451
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked452
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked453
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked454
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked455
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked456
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked457
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked458
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked459
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked460
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked461
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked462
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked463
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked464
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked465
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked466
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked467
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked468
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked469
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked470
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked471
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked472
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked473
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked474
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked475
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked476
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked477
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked478
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked479
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell002.checked480
+  rowChecks := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow441.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow442.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow443.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow444.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow445.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow446.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow447.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow448.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow449.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow450.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow451.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow452.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow453.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow454.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow455.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow456.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow457.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow458.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow459.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow460.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow461.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow462.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow463.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow464.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow465.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow466.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow467.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow468.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow469.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow470.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow471.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow472.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow473.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow474.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow475.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow476.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow477.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow478.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow479.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow480.checked
+  sameXYZ := by
+    intro v
+    fin_cases v <;> rfl
+def floorCellPayload003 : FloorCellPayload where
+  vertexCount := 6
+  parameters := ![HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.params0, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.params1, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.params2, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.params3, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.params4, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.params5]
+  rows := ![![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow481.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow482.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow483.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow484.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow485.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow486.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow487.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow488.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow489.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow490.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow491.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow492.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow493.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow494.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow495.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow496.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow497.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow498.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow499.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow500.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow501.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow502.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow503.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow504.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow505.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow506.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow507.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow508.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow509.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow510.row]]
+  xyz := HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.xyz
+  bindings := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked481
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked482
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked483
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked484
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked485
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked486
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked487
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked488
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked489
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked490
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked491
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked492
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked493
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked494
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked495
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked496
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked497
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked498
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked499
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked500
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked501
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked502
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked503
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked504
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked505
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked506
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked507
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked508
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked509
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell003.checked510
+  rowChecks := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow481.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow482.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow483.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow484.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow485.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow486.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow487.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow488.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow489.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow490.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow491.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow492.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow493.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow494.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow495.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow496.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow497.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow498.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow499.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow500.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow501.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow502.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow503.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow504.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow505.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow506.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow507.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow508.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow509.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow510.checked
+  sameXYZ := by
+    intro v
+    fin_cases v <;> rfl
+def floorCellPayload004 : FloorCellPayload where
+  vertexCount := 8
+  parameters := ![HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.params0, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.params1, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.params2, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.params3, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.params4, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.params5, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.params6, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.params7]
+  rows := ![![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow511.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow512.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow513.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow514.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow515.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow516.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow517.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow518.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow519.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow520.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow521.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow522.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow523.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow524.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow525.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow526.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow527.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow528.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow529.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow530.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow531.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow532.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow533.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow534.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow535.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow536.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow537.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow538.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow539.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow540.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow541.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow542.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow543.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow544.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow545.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow546.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow547.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow548.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow549.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow550.row]]
+  xyz := HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.xyz
+  bindings := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked511
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked512
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked513
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked514
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked515
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked516
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked517
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked518
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked519
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked520
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked521
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked522
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked523
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked524
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked525
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked526
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked527
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked528
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked529
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked530
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked531
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked532
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked533
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked534
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked535
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked536
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked537
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked538
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked539
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked540
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked541
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked542
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked543
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked544
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked545
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked546
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked547
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked548
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked549
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell004.checked550
+  rowChecks := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow511.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow512.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow513.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow514.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow515.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow516.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow517.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow518.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow519.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow520.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow521.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow522.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow523.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow524.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow525.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow526.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow527.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow528.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow529.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow530.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow531.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow532.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow533.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow534.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow535.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow536.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow537.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow538.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow539.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow540.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow541.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow542.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow543.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow544.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow545.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow546.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow547.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow548.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow549.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow550.checked
+  sameXYZ := by
+    intro v
+    fin_cases v <;> rfl
+def floorCellPayload005 : FloorCellPayload where
+  vertexCount := 10
+  parameters := ![HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params0, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params1, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params2, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params3, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params4, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params5, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params6, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params7, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params8, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params9]
+  rows := ![![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow551.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow552.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow553.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow554.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow555.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow556.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow557.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow558.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow559.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow560.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow561.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow562.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow563.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow564.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow565.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow566.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow567.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow568.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow569.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow570.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow571.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow572.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow573.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow574.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow575.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow576.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow577.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow578.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow579.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow580.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow581.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow582.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow583.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow584.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow585.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow586.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow587.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow588.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow589.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow590.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow591.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow592.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow593.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow594.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow595.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow596.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow597.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow598.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow599.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow600.row]]
+  xyz := HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.xyz
+  bindings := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked551
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked552
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked553
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked554
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked555
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked556
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked557
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked558
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked559
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked560
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked561
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked562
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked563
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked564
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked565
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked566
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked567
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked568
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked569
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked570
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked571
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked572
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked573
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked574
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked575
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked576
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked577
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked578
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked579
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked580
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked581
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked582
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked583
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked584
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked585
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked586
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked587
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked588
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked589
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked590
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked591
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked592
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked593
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked594
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked595
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked596
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked597
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked598
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked599
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.checked600
+  rowChecks := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow551.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow552.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow553.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow554.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow555.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow556.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow557.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow558.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow559.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow560.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow561.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow562.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow563.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow564.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow565.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow566.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow567.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow568.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow569.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow570.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow571.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow572.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow573.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow574.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow575.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow576.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow577.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow578.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow579.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow580.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow581.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow582.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow583.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow584.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow585.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow586.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow587.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow588.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow589.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow590.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow591.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow592.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow593.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow594.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow595.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow596.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow597.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow598.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow599.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow600.checked
+  sameXYZ := by
+    intro v
+    fin_cases v <;> rfl
+def floorCellPayload006 : FloorCellPayload where
+  vertexCount := 8
+  parameters := ![HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.params0, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.params1, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.params2, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.params3, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.params4, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.params5, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.params6, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.params7]
+  rows := ![![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow601.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow602.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow603.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow604.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow605.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow606.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow607.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow608.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow609.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow610.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow611.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow612.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow613.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow614.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow615.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow616.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow617.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow618.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow619.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow620.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow621.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow622.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow623.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow624.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow625.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow626.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow627.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow628.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow629.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow630.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow631.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow632.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow633.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow634.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow635.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow636.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow637.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow638.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow639.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow640.row]]
+  xyz := HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.xyz
+  bindings := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked601
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked602
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked603
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked604
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked605
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked606
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked607
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked608
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked609
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked610
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked611
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked612
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked613
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked614
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked615
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked616
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked617
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked618
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked619
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked620
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked621
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked622
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked623
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked624
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked625
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked626
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked627
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked628
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked629
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked630
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked631
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked632
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked633
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked634
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked635
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked636
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked637
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked638
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked639
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell006.checked640
+  rowChecks := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow601.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow602.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow603.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow604.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow605.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow606.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow607.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow608.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow609.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow610.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow611.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow612.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow613.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow614.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow615.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow616.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow617.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow618.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow619.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow620.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow621.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow622.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow623.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow624.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow625.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow626.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow627.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow628.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow629.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow630.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow631.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow632.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow633.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow634.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow635.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow636.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow637.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow638.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow639.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow640.checked
+  sameXYZ := by
+    intro v
+    fin_cases v <;> rfl
+def floorCellPayload007 : FloorCellPayload where
+  vertexCount := 7
+  parameters := ![HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.params0, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.params1, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.params2, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.params3, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.params4, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.params5, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.params6]
+  rows := ![![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow641.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow642.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow643.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow644.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow645.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow646.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow647.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow648.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow649.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow650.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow651.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow652.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow653.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow654.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow655.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow656.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow657.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow658.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow659.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow660.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow661.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow662.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow663.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow664.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow665.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow666.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow667.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow668.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow669.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow670.row], ![HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow671.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow672.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow673.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow674.row, HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow675.row]]
+  xyz := HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.xyz
+  bindings := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked641
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked642
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked643
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked644
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked645
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked646
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked647
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked648
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked649
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked650
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked651
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked652
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked653
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked654
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked655
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked656
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked657
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked658
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked659
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked660
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked661
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked662
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked663
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked664
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked665
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked666
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked667
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked668
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked669
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked670
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked671
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked672
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked673
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked674
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell007.checked675
+  rowChecks := by
+    intro v k
+    fin_cases v <;> fin_cases k
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow641.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow642.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow643.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow644.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow645.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow646.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow647.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow648.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow649.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow650.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow651.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow652.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow653.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow654.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow655.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow656.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow657.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow658.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow659.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow660.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow661.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow662.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow663.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow664.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow665.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow666.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow667.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow668.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow669.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow670.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow671.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow672.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow673.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow674.checked
+    · exact HlawkaSchatten.AboveExponent.Checks.MainFinal.MainRow675.checked
+  sameXYZ := by
+    intro v
+    fin_cases v <;> rfl
+def floorCellPayloads : Fin 8 → FloorCellPayload :=
+  ![floorCellPayload000, floorCellPayload001, floorCellPayload002, floorCellPayload003, floorCellPayload004, floorCellPayload005, floorCellPayload006, floorCellPayload007]
+end HlawkaSchatten.AboveExponent.Checks.MainFloor
