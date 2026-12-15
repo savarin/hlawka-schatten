@@ -5,7 +5,8 @@ keywords = ["math"]
 defaultTargets = [
   "HlawkaSchatten", "ExistenceChallenge", "ExistenceSolution",
   "ConstructionDiagonalChallenge", "ConstructionDiagonalSolution",
-  "ConstructionDiagonalBelowExponentChallenge", "ConstructionDiagonalBelowExponentSolution"
+  "ConstructionDiagonalBelowExponentChallenge", "ConstructionDiagonalBelowExponentSolution",
+  "ConstructionDiagonalAboveExponentChallenge", "ConstructionDiagonalAboveExponentSolution"
 ]
 
 [leanOptions]
@@ -39,3 +40,9 @@ name = "ConstructionDiagonalBelowExponentChallenge"
 
 [[lean_lib]]
 name = "ConstructionDiagonalBelowExponentSolution"
+
+[[lean_lib]]
+name = "ConstructionDiagonalAboveExponentChallenge"
+
+[[lean_lib]]
+name = "ConstructionDiagonalAboveExponentSolution"

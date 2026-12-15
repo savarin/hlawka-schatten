@@ -1,0 +1,10 @@
+{
+  "challenge_module": "ConstructionDiagonalAboveExponentChallenge",
+  "solution_module": "ConstructionDiagonalAboveExponentSolution",
+  "theorem_names": [
+    "HlawkaSchatten.LpThreshold.hlawka_cyclic_above_exponent",
+    "HlawkaSchatten.LpThreshold.best_constant_every_exponent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
