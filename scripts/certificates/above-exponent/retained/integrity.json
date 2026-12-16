@@ -24,13 +24,13 @@
     "render_curve.py": "5e43c26462cc562f65cea4f57001cd7be76b4e3205e95bb480ea641812e25bbf",
     "render_dispatch.py": "57b98cb0b9f3c053a1dada29708edce4f6117d117734e043e1fcec474e26a709",
     "render_high.py": "77cb626bff1df8d4cac132d6dd4c8b16c0657dfeefb6612d055ed7faecef695b",
-    "render_hulls.py": "0d4d0db99a489f188af79c8607160cbb4dd0165ef7d94a12ce65c2289505a958",
+    "render_hulls.py": "42928b724de7186901aa4f75e634deee34ce5ba4c2a0bc54b9b00d611b7bf827",
     "render_lower_fixed.py": "cca75ebbb055cc2ebf5a97d23143c32e4850c479993ff3092b043952f8f8f797",
     "render_main.py": "db99ff8410faf02213ada5258198fe07928b84e817f66799954d61e015f6a939",
     "render_mixed.py": "71679f57506fe11cfd62fab19d207a355202444d7c83f190ed69cbf30e2c6408",
     "render_payloads.py": "4463a285237eeede0d4083aa7ac54dab454ac10e9db6392d069045c4d2848a7a",
     "render_upper_fixed.py": "d851fab17041fc6f403a3a3c9a5e6b6603c4821390287151f334a738faf92fb0",
-    "retained-catalog.json": "8394b8e3ad1dcfa7c1a15dae7edf18d1656151c8cd73d8fce756614b8b795c03",
+    "retained-catalog.json": "71f97be402f6bd16c829caaf9111a23f096455be2f094c5dc5adfc921c8719a0",
     "retained_reproduction.py": "34139d0b292337b0f894b0b6f4938098407061da433e0151a80970d3c0703fcd",
     "source_io.py": "b5e7df5bc0094e52d137818298b40749896e01f4614b7c19f12e48188d7bf38b"
   }

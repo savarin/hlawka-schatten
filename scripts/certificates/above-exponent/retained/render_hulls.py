@@ -67,6 +67,8 @@ def corner_hull_source(g):
     guards = [f'h{i}' for i in range(len(rows))]
     params_text = ',\n      '.join(params)
     params_vector = ', '.join(params)
+    point_vector = ', '.join('⟨'+z3([v.numerator for v in p])+','+
+                             z3([v.denominator for v in p])+'⟩' for p in points)
     return f'''/-
 Copyright (c) 2026 Ezzeri Esa. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
@@ -76,7 +78,7 @@ module
 public import HlawkaSchatten.AboveExponent.Checks.Main{family}Payloads
 public import HlawkaSchatten.AboveExponent.Checks.CornerHull.Geometry
 
-/-! Same indexed payload hull, certified by integer plane triples. Uncompiled source draft. -/
+/-! Same indexed payload hull, certified by integer plane triples. -/
 @[expose] public section
 namespace {namespace}
 open HlawkaSchatten.AboveExponent.Checks.Main{family}
@@ -95,10 +97,15 @@ set_option maxHeartbeats 0 in
 private theorem corners_checked : cornerCheck cornerRows cornerPoints=true := by
   decide +kernel
 
+private theorem indexed_points (v : Fin {len(points)}) : cornerPoints.get v=
+    (![{point_vector}] : Fin {len(points)} → QPoint) v := by
+  fin_cases v <;> rfl
+
 private theorem payload_points (v : Fin {len(points)}) (j : Fin 3) :
     (cornerPoints.get v).real j=(({payload}.parameters v).point j:ℝ) := by
   change (cornerPoints.get v).real j=
     (((![{params_vector}] : Fin {len(points)} → {family}Parameters) v).point j:ℝ)
+  rw [indexed_points v]
   fin_cases v <;> fin_cases j <;>
     norm_num [cornerPoints,QPoint.real,{payload},
       {params_text}]
