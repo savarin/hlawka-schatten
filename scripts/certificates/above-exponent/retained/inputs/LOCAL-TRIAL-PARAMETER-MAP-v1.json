@@ -1,0 +1,81 @@
+{
+  "scope": "read-only exact data audit, NOT arithmetic or Lean acceptance",
+  "reference": 544,
+  "nodes": 257,
+  "modes": [
+    {
+      "cells": [
+        541,
+        542
+      ],
+      "length": 140
+    },
+    {
+      "cells": [
+        543
+      ],
+      "length": 151
+    },
+    {
+      "cells": [
+        544,
+        849
+      ],
+      "length": 257
+    }
+  ],
+  "variable_rational_nodes": {
+    "114": "l",
+    "115": "u",
+    "116": "A",
+    "117": "B",
+    "2": "inv_E",
+    "10": "inv_e",
+    "16": "A",
+    "18": "E",
+    "24": "inv_E",
+    "28": "A",
+    "30": "e",
+    "36": "inv_e",
+    "40": "zA",
+    "42": "E",
+    "51": "inv_E",
+    "55": "zA",
+    "57": "e",
+    "66": "inv_e",
+    "70": "A",
+    "77": "Eminus1",
+    "81": "A",
+    "88": "eminus1",
+    "92": "zA",
+    "99": "Eminus1",
+    "103": "zA",
+    "110": "eminus1",
+    "151": "B",
+    "153": "E",
+    "159": "inv_E",
+    "163": "B",
+    "165": "e",
+    "171": "inv_e",
+    "175": "zB",
+    "177": "E",
+    "186": "inv_E",
+    "190": "zB",
+    "192": "e",
+    "201": "inv_e",
+    "205": "B",
+    "212": "Eminus1",
+    "216": "B",
+    "223": "eminus1",
+    "227": "zB",
+    "234": "Eminus1",
+    "238": "zB",
+    "245": "eminus1"
+  },
+  "forced_source_parameter_nodes": {
+    "114": "l",
+    "115": "u",
+    "116": "A",
+    "117": "B"
+  }
+}

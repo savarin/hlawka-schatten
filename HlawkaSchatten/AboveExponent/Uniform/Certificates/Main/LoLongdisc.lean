@@ -1,0 +1,47 @@
+/-
+Copyright (c) 2026. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
+module
+public import HlawkaSchatten.AboveExponent.Uniform.Data.MainDefinitions
+public import HlawkaSchatten.AboveExponent.Uniform.Analysis.SharedEvaluation
+/-! A quantitative closed-interval sign with all coefficient/identity obligations paid. -/
+@[expose] public section
+namespace HlawkaSchatten.AboveExponent.Uniform.Certificates.Main.LoLongdisc
+open PolynomialBernstein PolynomialCoefficientArithmetic
+set_option maxRecDepth 65536
+set_option maxHeartbeats 0
+def checkedCoefficients : List ℚ := Data.mainCoefficients .loLongdisc
+def bernsteinList : List ℚ := [(30746480093453978398197371561067877003156099 / 3906250000000000000000000000000000000000000000), (1107628209045828838031752402086795163087087007449 / 108000000000000000000000000000000000000000000000000), (6760077894019142691857731191136492574151226987993 / 550800000000000000000000000000000000000000000000000), (204652986443584221905767532022489122155103866851301 / 14688000000000000000000000000000000000000000000000000), (839923937244396000153743184630528507258059435694379 / 55080000000000000000000000000000000000000000000000000), (139106626366878269052582600924864357706423267307951 / 8568000000000000000000000000000000000000000000000000), (2825073469048446750318057273038181546884423957753617 / 167076000000000000000000000000000000000000000000000000), (550108616042166361987563775672395076330919649807517 / 31824000000000000000000000000000000000000000000000000), (526618800225369038030552091117615945203053742404871 / 30294000000000000000000000000000000000000000000000000), (5022843522042159215234629999954719216267575689645949 / 291720000000000000000000000000000000000000000000000000), (13235814080686924306214697508330401136775053116031057 / 787644000000000000000000000000000000000000000000000000), (3084862259082771356940247313773936882481208401306027 / 190944000000000000000000000000000000000000000000000000), (243198018862321224854392940985035617718269426330483 / 15912000000000000000000000000000000000000000000000000), (273696178733781700467945603182194820601152222023 / 19278000000000000000000000000000000000000000000000), (88829112726660361135053378622157397217342123 / 6885000000000000000000000000000000000000000000), (1308136531858214562701417167926615986851 / 114750000000000000000000000000000000000000), (833962329953441294221838549856427559 / 86062500000000000000000000000000000000), (1310743900873058078131970701494241 / 168750000000000000000000000000000000), (1756743531006775513499066991343 / 312500000000000000000000000000000)]
+def coefficient (i : Fin 19) : ℚ := bernsteinList[i.val]?.getD 0
+theorem identity_coefficients :
+    checkedCoefficients ++ List.replicate 0 (0 : ℚ) =
+      bernsteinCoefficientsFrom 18 0 (List.ofFn coefficient) ++
+        List.replicate 0 (0 : ℚ) := by decide +kernel
+theorem identity_polynomial : ofPowerCoeffs checkedCoefficients =
+    PolynomialBernstein.bernsteinPolynomial 18 coefficient := by
+  rw [← polynomial_bernstein_from_ofFn_self 18 coefficient,
+    ← of_bernstein_from 18 0 (List.ofFn coefficient)]
+  calc
+    ofPowerCoeffs checkedCoefficients =
+        ofPowerCoeffs (checkedCoefficients ++ List.replicate 0 (0 : ℚ)) :=
+      (of_append_zeros checkedCoefficients 0).symm
+    _ = ofPowerCoeffs
+        (bernsteinCoefficientsFrom 18 0 (List.ofFn coefficient) ++
+          List.replicate 0 (0 : ℚ)) := congrArg ofPowerCoeffs identity_coefficients
+    _ = ofPowerCoeffs (bernsteinCoefficientsFrom 18 0 (List.ofFn coefficient)) :=
+      of_append_zeros (bernsteinCoefficientsFrom 18 0 (List.ofFn coefficient)) 0
+theorem coefficient_bounds : ∀ i : Fin 19,
+    ((1756743531006775513499066991343 / 312500000000000000000000000000000) : ℚ) ≤ coefficient i := by decide +kernel
+theorem checked_lower {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1) :
+    ((1756743531006775513499066991343 / 312500000000000000000000000000000) : ℝ) ≤ analysisValue checkedCoefficients x := by
+  have h := PolynomialBernstein.eval_lower_bound checkedCoefficients 18 coefficient
+    (1756743531006775513499066991343 / 312500000000000000000000000000000) identity_polynomial coefficient_bounds hx
+  simpa only [sharedEvaluation_eq_analysisValue, Rat.cast_div, Rat.cast_ofNat, Rat.cast_one] using h
+theorem lower {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1) :
+    ((1756743531006775513499066991343 / 312500000000000000000000000000000) : ℝ) ≤ analysisValue (Data.mainCoefficients .loLongdisc) x := by
+  exact checked_lower hx
+theorem positive {x : ℝ} (hx : x ∈ Set.Icc (0 : ℝ) 1) :
+    0 < analysisValue (Data.mainCoefficients .loLongdisc) x :=
+  lt_of_lt_of_le (by norm_num : (0 : ℝ) < (1756743531006775513499066991343 / 312500000000000000000000000000000)) (lower hx)
+end HlawkaSchatten.AboveExponent.Uniform.Certificates.Main.LoLongdisc

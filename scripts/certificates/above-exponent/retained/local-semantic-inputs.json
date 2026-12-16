@@ -1,0 +1,17 @@
+{
+  "trial": {
+    "path": "inputs/local-trial544.json",
+    "sha256": "bf3708b035d1c457859ff2515016b6d59fbb450d099ce301cea94aafb6040f49",
+    "bytes": 398287
+  },
+  "map": {
+    "path": "inputs/LOCAL-TRIAL-PARAMETER-MAP-v1.json",
+    "sha256": "badc82680c459ee0c8d2b1cdb5b22b40953e07bdc64d69d7c2b6644bb0dff946"
+  },
+  "provenance": {
+    "original_gzip_sha256": "bb70e32e448ec187a448d1fb74932e92fe6e7dada8e84a93a70843b91b94913c",
+    "original_record": 544,
+    "original_math_commit": "c692cbe96cc6928b499fe9c681a56bd714f66aa1"
+  },
+  "repair": "The same reviewed goal214 denominator uses173, not203; output file retainsV2."
+}

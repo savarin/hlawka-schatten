@@ -1,0 +1,10 @@
+{
+  "path": "inputs/curve-rows.json",
+  "sha256": "844fa51dd455eac31fab4ca0a0e28a7e001a52aa30aa391ad46d2ec0e9ab68f9",
+  "bytes": 10242,
+  "original_constructor": {
+    "path": "emit_curve_trials_v1.py",
+    "sha256": "773ca9e438a7336cf4c67085679a45e3b7ecb6d46a72732efcf7d163bc10aec5"
+  },
+  "recovered": "row wrappers and16-way aggregation from uniform proof pattern; no Lean inputs"
+}

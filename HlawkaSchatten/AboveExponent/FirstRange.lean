@@ -6,6 +6,7 @@ Authors: Ezzeri Esa
 module
 
 public import HlawkaSchatten.AboveExponent.Checks.FirstCutReciprocalClose
+public import HlawkaSchatten.AboveExponent.Comparison.GlobalClose
 public import HlawkaSchatten.AboveExponent.Geometry.ActualPhysicalNormalization
 public import HlawkaSchatten.AboveExponent.Optimality.BelowThreshold
 

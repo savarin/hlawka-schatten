@@ -7,8 +7,33 @@ Authors: Ezzeri Esa
 module
 
 public import HlawkaSchatten.BelowExponent.G3HeadDataCore
+public import Mathlib.Tactic.FinCases
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U0J00
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U0J01
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U0J02
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U0J03
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U0J04
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U0J05
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U0J06
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U0J07
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U0J08
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U0J09
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U0J10
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U0J11
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U1J00
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U1J01
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U1J02
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U1J03
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U1J04
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U1J05
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U1J06
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U1J07
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U1J08
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U1J09
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U1J10
+public import HlawkaSchatten.BelowExponent.G3HeadDepths.MemorySplit.Band1.U1J11
 
-/-! Exact endpoint comparisons for depth band 1 of the G3 head chart. -/
+/-! Exhaustive finite assembly of every original Boolean/index case. -/
 
 set_option autoImplicit true
 set_option relaxedAutoImplicit true
@@ -17,12 +42,34 @@ set_option linter.mathlibStandardSet false
 public section
 
 namespace HlawkaSchatten.BelowExponent
-
 open G3HeadData
 
-set_option maxRecDepth 16000 in
-set_option maxHeartbeats 0 in
 theorem headCornerChecksBand1 : ∀ upper j, headPairOK 1 upper j := by
-  decide +kernel
+  intro upper j
+  cases upper <;> fin_cases j
+  · exact G3HeadData.MemorySplit.Band1.U0J00.checked
+  · exact G3HeadData.MemorySplit.Band1.U0J01.checked
+  · exact G3HeadData.MemorySplit.Band1.U0J02.checked
+  · exact G3HeadData.MemorySplit.Band1.U0J03.checked
+  · exact G3HeadData.MemorySplit.Band1.U0J04.checked
+  · exact G3HeadData.MemorySplit.Band1.U0J05.checked
+  · exact G3HeadData.MemorySplit.Band1.U0J06.checked
+  · exact G3HeadData.MemorySplit.Band1.U0J07.checked
+  · exact G3HeadData.MemorySplit.Band1.U0J08.checked
+  · exact G3HeadData.MemorySplit.Band1.U0J09.checked
+  · exact G3HeadData.MemorySplit.Band1.U0J10.checked
+  · exact G3HeadData.MemorySplit.Band1.U0J11.checked
+  · exact G3HeadData.MemorySplit.Band1.U1J00.checked
+  · exact G3HeadData.MemorySplit.Band1.U1J01.checked
+  · exact G3HeadData.MemorySplit.Band1.U1J02.checked
+  · exact G3HeadData.MemorySplit.Band1.U1J03.checked
+  · exact G3HeadData.MemorySplit.Band1.U1J04.checked
+  · exact G3HeadData.MemorySplit.Band1.U1J05.checked
+  · exact G3HeadData.MemorySplit.Band1.U1J06.checked
+  · exact G3HeadData.MemorySplit.Band1.U1J07.checked
+  · exact G3HeadData.MemorySplit.Band1.U1J08.checked
+  · exact G3HeadData.MemorySplit.Band1.U1J09.checked
+  · exact G3HeadData.MemorySplit.Band1.U1J10.checked
+  · exact G3HeadData.MemorySplit.Band1.U1J11.checked
 
 end HlawkaSchatten.BelowExponent

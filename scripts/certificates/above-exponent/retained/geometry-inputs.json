@@ -1,0 +1,37 @@
+{
+  "inputs": [
+    {
+      "family": "low",
+      "path": "inputs/low-geometry.json",
+      "sha256": "e1d4dfc05a4868e66db7bdcd1aa9495653585da1bfe117dfbd36c1758b4f591a",
+      "bytes": 18405
+    },
+    {
+      "family": "floor",
+      "path": "inputs/floor-geometry.json",
+      "sha256": "12c12aa59c4870666f3b3919e1a5f1bbb482d3e727379080b6b7b08d5993c745",
+      "bytes": 6173
+    },
+    {
+      "family": "peaks",
+      "path": "inputs/peaks-geometry.json",
+      "sha256": "ce9677340d22a23b5f872be75b4584bca1ac081b64a1dc47c3dadbf18d0c4c62",
+      "bytes": 3476
+    }
+  ],
+  "original_constructors": [
+    {
+      "path": "produce_main_geometry.py",
+      "sha256": "a282c5a8f9337c4506c95aa6229658e4a6df8b378baceb928f8a529193589c60"
+    },
+    {
+      "path": "produce_main_geometry_shared.py",
+      "sha256": "6fc9c127548089315dddadcaa421a7b0f7ec103e94186296fda6de12be4973df"
+    },
+    {
+      "path": "split_main_low9_final_v1.py",
+      "sha256": "094dd53b3d10c61a650a21daea1f7b4454ede03decbb99f65f5f2179c30d2bd5"
+    }
+  ],
+  "adapter": "same shared renderer for Low0 without later general-family docstring; actual constructor equivalence must be byte-checked"
+}

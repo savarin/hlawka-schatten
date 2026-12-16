@@ -1,0 +1,15 @@
+{
+  "files": {
+    "catalog.json": "9970d33b254f20a8acddb2ade034d1892e8d92abedf859a1fd1732c98319a11c",
+    "check.py": "17b18ae1a207137b368af9b1424e0062a65ac9d76c19a6728c142f3d9ba6819a",
+    "inputs/G3HeadDepths/Band0.lean.txt": "b8608a56086e05f36c247c844b7f98fc38e2f5bef4956993ebe81a28e62d2333",
+    "inputs/G3HeadDepths/Band1.lean.txt": "8374c1daaa31abe731552a5bbc6990122002bea9faac292e51cb311010cce03f",
+    "inputs/G3HeadDepths/Band2.lean.txt": "79caac9bc842ca201077b086dd9da97ca6514752f8dfa6d30d0b96ef2861f7a4",
+    "inputs/G3HeadDepths/Band3.lean.txt": "eb7c8a0858d96d79e9eef53ce0a14659ab2581e34592fb208732d5299f9758c2",
+    "inputs/G3PCertBands/Low0H0NegPart1.lean.txt": "f3ddfa3e44845a5ab741264651dfb2becfabd0f8db4a685a73f1c574da8d5b3f",
+    "inputs/G3PCertBands/Low0H0NegPart2.lean.txt": "3ef26f1fe3dc25cfe85e6a47aab9a70fe5e182394b8d431a3259af90e3c79a87",
+    "inputs/G3PCertBands/Low0H0Pos.lean.txt": "2f36f357430d95a7c94ab31823da5da60b9e07351b8f2bc4743e3437eb6f3a15",
+    "render_g3_split.py": "51ae02e711cf78a44b85ca366e0be99a355963a5e761bb86159f080d4b7cfc63",
+    "render_head_split.py": "fb2ff28d4bec3b114b5507781a66f393f7a75bcfd72bfbd298e65e1bfff5c948"
+  }
+}

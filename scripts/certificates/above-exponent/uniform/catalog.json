@@ -1,0 +1,1179 @@
+{
+  "status": "STAGED current exact numeric-source specification; not regenerated",
+  "generated_sources": 193,
+  "jobs": [
+    "powers",
+    "main",
+    "paired"
+  ],
+  "counts": {
+    "powers": 109,
+    "main": 67,
+    "paired": 17
+  },
+  "canonical_authored_exclusions": [
+    "Five reviewed real-composition large sign wrappers",
+    "Generic Polynomial.ListBlocks",
+    "Other Analysis/Comparison/Trial/Adapters/Polynomial helpers and7 axiom queries"
+  ],
+  "sources": [
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoAllocation1.lean",
+      "job": "main",
+      "sha256": "b52c9577b396ef389dffaf0cc5aa51e74c9733d05f74419603ea1a4c2a8fa071",
+      "bytes": 3059
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoAllocation2.lean",
+      "job": "main",
+      "sha256": "415bafec7d2a8c80cf6f4d219bd73d210d3d93e674f163f441a455cb76460255",
+      "bytes": 3051
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoBQ.lean",
+      "job": "main",
+      "sha256": "c96a2a6a9854ae819492bc2b99aff2dc7f47d6b0dcf2723d5e06cf8a08631d38",
+      "bytes": 3021
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoBracketMax.lean",
+      "job": "main",
+      "sha256": "0e1c83f9a49bc81e6bbf03a890e95c8379b445670cb524fefda9ecc01dfa0418",
+      "bytes": 2743
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoCw.lean",
+      "job": "main",
+      "sha256": "93ba686bf4e585e7cd89012121b3e409076e416c234fc24280866164d9656467",
+      "bytes": 10326
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoF.lean",
+      "job": "main",
+      "sha256": "6eb8fa099f630444927c218321646c909e8682b01829183563d0956cdd452d18",
+      "bytes": 7022
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoFminus.lean",
+      "job": "main",
+      "sha256": "3c1042efb5c0c8de4783f7648ec49305e0531b4f38c7a469c908f362c3f497bf",
+      "bytes": 5031
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoFplus.lean",
+      "job": "main",
+      "sha256": "69d425c25c65b549d3389757ce4a59571cd674a219235bb685a02124bd99ad41",
+      "bytes": 5147
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoGuard.lean",
+      "job": "main",
+      "sha256": "16367341eff5cd77456de36b0a3994a19bf3c5a4aa78971ab9b56734fa9f94e9",
+      "bytes": 4492
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoLongcd.lean",
+      "job": "main",
+      "sha256": "3412bdd27e72d60eea28ca2e1931600c17da34df519dc35e6e50c4afd4bf46b0",
+      "bytes": 7780
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoLongco.lean",
+      "job": "main",
+      "sha256": "e4d8f89fa1bc19acf96afb0ffd2703eaa128744aadca7c35e1cf5f3668cbf868",
+      "bytes": 5473
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoLongdisc.lean",
+      "job": "main",
+      "sha256": "237757a537727ce335eae060c4d39f10fd4d22cea1841245865f04d0c60701d7",
+      "bytes": 4878
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoM.lean",
+      "job": "main",
+      "sha256": "3339f4f238cc104024628b290d8ea4271788270c6bc9cf614b873cbb220d8761",
+      "bytes": 2944
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoPowerMax.lean",
+      "job": "main",
+      "sha256": "0ba696bb1dad09fc0ba4c8b7ef110bb8d53cb80c764c61582ed640256df4da35",
+      "bytes": 3170
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoQdomain.lean",
+      "job": "main",
+      "sha256": "024b6079f7aa589b229d8b1f1c58322f320500e30e0034f14f38a2deead72639",
+      "bytes": 3337
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoQpow.lean",
+      "job": "main",
+      "sha256": "667adab32c91f850f63104f769271ed46f1814a77715853a0e5cdaf4becf1c53",
+      "bytes": 2978
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoRNegative.lean",
+      "job": "main",
+      "sha256": "023e77b5c42bc732631be4685c2f217aceb1ff7ec17058ca0d3d70cf9626c184",
+      "bytes": 2742
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoRPositive.lean",
+      "job": "main",
+      "sha256": "c575ade9c0b8d8f4b19261906bef54b04a279831fc8b8591ab387f2b16484232",
+      "bytes": 2730
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoRevQ.lean",
+      "job": "main",
+      "sha256": "43124bd8ffabe674f6dc0b3e24a2a38070de8f24eee698eca96d30a0671833fe",
+      "bytes": 5578
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoRevV.lean",
+      "job": "main",
+      "sha256": "f238dae4cbf06253057fbf89b172a2dbe29846c4ada9fbaf1c6017dbac9eec92",
+      "bytes": 5444
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoShortcd.lean",
+      "job": "main",
+      "sha256": "982ee62fcb864e1d8c15379237b81289dd29db1adfbaa4acc682ad2f211268e6",
+      "bytes": 7226
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoShortco.lean",
+      "job": "main",
+      "sha256": "24d0dfb685374aec4c24e1a9c9bdeb1cde81e1b0736941c3d40fa75ea89949a7",
+      "bytes": 5057
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoShortdisc.lean",
+      "job": "main",
+      "sha256": "923321d50158295df9a91f490833b4374a4966e422281cb11e0bf7f10470a045",
+      "bytes": 4063
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoSign.lean",
+      "job": "main",
+      "sha256": "7a0bfb021e6c7639b08a73be8ebedb2843507feb7498214567325607b993d8d3",
+      "bytes": 3398
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoSmallJ.lean",
+      "job": "main",
+      "sha256": "e932d06832b3ed1900f3bf82019cf3f3aa9a89fa2ec28e2f1367f998e3af8789",
+      "bytes": 3934
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoSmallR.lean",
+      "job": "main",
+      "sha256": "689c17728011c00fa2fbd36dbd384a83969c42762efe35737849e3dc1bbdbbb0",
+      "bytes": 4030
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoThirdupper.lean",
+      "job": "main",
+      "sha256": "32552336898ad31ccccc8a4eefc787e3b82c09ca8286d131020e1165bf8e1acc",
+      "bytes": 3670
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/LoWdisc.lean",
+      "job": "main",
+      "sha256": "dee2384c4fbb4be54af53d5d67f127591210de47d03b95724ad8a0fc0895750c",
+      "bytes": 12710
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpAllocation1.lean",
+      "job": "main",
+      "sha256": "4106bddabd9f89fe454345b9a56cf135078975eb3c2908f70ef318fe79af3fc6",
+      "bytes": 3147
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpAllocation2.lean",
+      "job": "main",
+      "sha256": "2d938e914898a1dd732b75689ea76e9e20df5915ca515dd7cb506ca8453a0d94",
+      "bytes": 3252
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpBQ.lean",
+      "job": "main",
+      "sha256": "00faef3f718e1bbe50e1dbe9895a7c8e4e5aa6cbdedadbd2a742d879fd5debfb",
+      "bytes": 3122
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpBracketMax.lean",
+      "job": "main",
+      "sha256": "a19c9d88c86250ee94cf9e5df74bf28b25826ca8137a89f0c87c06684b49ba96",
+      "bytes": 2762
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpCw.lean",
+      "job": "main",
+      "sha256": "08a4a27e5b7259b6316a06a22742b35f6d928409ec81bfa608f6a77495f67faf",
+      "bytes": 3737
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpD.lean",
+      "job": "main",
+      "sha256": "f25c27e077638c3da9b07e62004dbb81cab548a4a46d9e8261c7637d57e5f69d",
+      "bytes": 5252
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpDmin.lean",
+      "job": "main",
+      "sha256": "7479aceaf066da2b1298cde2c6d3fb2d5cbad560987d1acc9abddecec6e9692b",
+      "bytes": 2695
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpF.lean",
+      "job": "main",
+      "sha256": "42ee521ed7056fae4a89eca4a8135062125fc2e160776972318bb37ceb3bc5e4",
+      "bytes": 7282
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpFminus.lean",
+      "job": "main",
+      "sha256": "693f0505304b80b67852a251bfa0c4f3e125a24917e1c626ffbcfdb74d4ac374",
+      "bytes": 5216
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpFplus.lean",
+      "job": "main",
+      "sha256": "21ac483742eeab0441139acffd4e3389bf98b7e2660bb6298a0f982735da2cb4",
+      "bytes": 5070
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpGuard.lean",
+      "job": "main",
+      "sha256": "f14102dac5e724039394e9de5c20dc4b4bdb5c2bfcbd194412a0fb6adc5636a1",
+      "bytes": 4823
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpLong.lean",
+      "job": "main",
+      "sha256": "63340686dd1e094466f9512b57b9ab1e06cb8569d528d4d848cdf88bdd27d231",
+      "bytes": 2652
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpLongcd.lean",
+      "job": "main",
+      "sha256": "cfe5628a95e0cb0208675e86f836368f674835c7c8f39957fe8d493685bf35b6",
+      "bytes": 7535
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpLongco.lean",
+      "job": "main",
+      "sha256": "cbae1d8acd554892906ba59fd51df7429fbc22676e92ca2294c60e92216ed30b",
+      "bytes": 5334
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpM.lean",
+      "job": "main",
+      "sha256": "afad9a55a55e5bb72e9d663c717bc0c87cc253b197090016ee9df4063dd0ee55",
+      "bytes": 3031
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpO.lean",
+      "job": "main",
+      "sha256": "8a8fa6d1c6c112f7cce27e1d9564efa60a42d18359039ee3dd8c8391ad24dd44",
+      "bytes": 5141
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpOned.lean",
+      "job": "main",
+      "sha256": "fbbcb90da0d207a6d72567ec22d06a30642266878af5da152ebd146a625ce93d",
+      "bytes": 12199
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpOneo.lean",
+      "job": "main",
+      "sha256": "c5ebe731397058065a01918e691ba692c043831e7b8b7b6b0740c5efcbbabdd5",
+      "bytes": 11641
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpPowerMax.lean",
+      "job": "main",
+      "sha256": "c931e857aa505324c3aa5398dcd2ac9c306292e3fb087dd09d52d32e791347bf",
+      "bytes": 3185
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpQdomain.lean",
+      "job": "main",
+      "sha256": "7b2b156f320aca4e3b5afdbc84eefd8c6037aee84e149624269862cfbfdf5175",
+      "bytes": 3475
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpQpow.lean",
+      "job": "main",
+      "sha256": "678b3c536ff30a59af1d876ef33e97e8b4f3a6b308a096ee873361ac48028a13",
+      "bytes": 3035
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpRNegative.lean",
+      "job": "main",
+      "sha256": "d21240d95dc8158795e62ee64247d5c2a2e2b36d324d980cb4a0bdef524e34bb",
+      "bytes": 2771
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpRPositive.lean",
+      "job": "main",
+      "sha256": "be93be20f2c0eb4988b63a4517b48882081531809be16056ccbafa19289123ba",
+      "bytes": 2773
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpRevA.lean",
+      "job": "main",
+      "sha256": "58ad9c934da7d2365e3f7480f8c3aa349069dd829b3433d5a285f23d6df117ad",
+      "bytes": 6298
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpRevQ.lean",
+      "job": "main",
+      "sha256": "4f6ce44b4741db63d5b119f323fa58520df705268dfff9beaa0f22d3dd453687",
+      "bytes": 6329
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpRevV.lean",
+      "job": "main",
+      "sha256": "e25de90fbe4de0e2b37291663b5af14e22844c7e383af60134f190c22c5b9d15",
+      "bytes": 6377
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpShortcd.lean",
+      "job": "main",
+      "sha256": "27576f6a5630fff6ce6d5690b90d1a39e2d3ae3e9a6107838c8703e048531aaa",
+      "bytes": 7526
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpShortco.lean",
+      "job": "main",
+      "sha256": "4081f537c084e78552a59da43938db4e06aaf24167936b69d507b471b7f7322d",
+      "bytes": 5358
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpSign.lean",
+      "job": "main",
+      "sha256": "7674f0fe3aa2fb3831df8fc4c471a81341f0cb9f327f5aa2551a8ff419320f1e",
+      "bytes": 3512
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpSmallJ.lean",
+      "job": "main",
+      "sha256": "b707cf403b9bb72cdf9c20940365b1047a3d5427278eba2f6d901148d5a8ee5d",
+      "bytes": 4177
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpSmallR.lean",
+      "job": "main",
+      "sha256": "4caa6f9d82e5a5b10d6e4e028c46ddb0697bda37776201ea8b8deac84ca18ef3",
+      "bytes": 4284
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpSmallv.lean",
+      "job": "main",
+      "sha256": "51b9259ab177f004f5db98638942fd8789f36d7cbf26316be6cfb5c61613901e",
+      "bytes": 2662
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Main/UpTotal.lean",
+      "job": "main",
+      "sha256": "feef3817efb5f09897febb18dbbd505f977b619dff0593150df66fb36f8b2d7a",
+      "bytes": 3886
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/MemorySplit/UpCw/Bounds.lean",
+      "job": "main",
+      "sha256": "f469f73df1e2600b879ea12c1cce964e93628bbddf0608f7f73396984c478cc9",
+      "bytes": 847
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/MemorySplit/UpCw/Data.lean",
+      "job": "main",
+      "sha256": "57935135455937c0f7cf8dcf0c0bc3b2f4d6f579c8030ea3a6fde72224f2f7ea",
+      "bytes": 12909
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/MemorySplit/UpCw/Identity0.lean",
+      "job": "main",
+      "sha256": "09e66b761885a50feeaaa153db4ed70ea73d096d0b86cbc81f1c5f64838b7188",
+      "bytes": 716
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/MemorySplit/UpCw/Identity1.lean",
+      "job": "main",
+      "sha256": "1c70441d5872a85dbcda22a6fab5fbcb96c5dd7917fade585ee8e7699e69a5df",
+      "bytes": 736
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/MemorySplit/UpCw/Identity2.lean",
+      "job": "main",
+      "sha256": "806ec14e81aa8cfa913fce3b789a2f1b201025d8740dfb2a067e4d7121256fab",
+      "bytes": 716
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/LoQA1Full.lean",
+      "job": "paired",
+      "sha256": "8eecaa86bab6d31e8c44b79217dd861536ec49423f1b4ffd4f2e1419fefecf69",
+      "bytes": 5203
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/LoQFirst.lean",
+      "job": "paired",
+      "sha256": "8f663f4b78d53230ecc4d4a99b2f67d1829937219697b3ebedf8ffe94d4e78d0",
+      "bytes": 5379
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/LoQSecond.lean",
+      "job": "paired",
+      "sha256": "f5e5098e753d63ac075e566415cf0e3a1918ffd3a5eac043223dc20ed84f43ed",
+      "bytes": 5662
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/LoVA1Full.lean",
+      "job": "paired",
+      "sha256": "a1b94c37b8f45b86bb17646f48b8c80d86b9286d4abb74eb1293e0d35df66700",
+      "bytes": 5266
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/LoVFirst.lean",
+      "job": "paired",
+      "sha256": "131234e46cf15f5246e460cef53424f63bbdd8e895c9e86bb249dd9ad2034b1d",
+      "bytes": 5421
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/LoVSecond.lean",
+      "job": "paired",
+      "sha256": "cd6bd051bb67742d5244bc75ab75263f0a3b32dd407b2be014bded5755c84868",
+      "bytes": 5571
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/UpAA1Full.lean",
+      "job": "paired",
+      "sha256": "11cd84e765a02461ac9cd9b7c6e5de408639ddd9cefa07eea37455c0afed6b27",
+      "bytes": 5436
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/UpAA1Restricted.lean",
+      "job": "paired",
+      "sha256": "50d67107a782e52a3086cab1ba4b45fe783ad5c9d5fb436ff583381c4f2cad01",
+      "bytes": 6664
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/UpAFirst.lean",
+      "job": "paired",
+      "sha256": "c9599c9eb412bd095658d77d4de49ab78320e4859038a74a50664c5a55170587",
+      "bytes": 6984
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/UpASecond.lean",
+      "job": "paired",
+      "sha256": "ede20501bd0865e3fb807146be2b75b0efc981dafe20ce767dde16e97ea9d7be",
+      "bytes": 8241
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/UpQA1Full.lean",
+      "job": "paired",
+      "sha256": "c642482ee23085496e369d054f59b7c4e7f487d0f988d41b816724ffd22ddaf1",
+      "bytes": 5378
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/UpQFirst.lean",
+      "job": "paired",
+      "sha256": "b7408e994847d01fe5d5980ac4d6f2aadb6cefc0653b7305ebb87584c27d091d",
+      "bytes": 5527
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/UpQSecond.lean",
+      "job": "paired",
+      "sha256": "8292abdeb34d3a3d10bc047b2035624a036745a55c6bd2403806dade902772b3",
+      "bytes": 6691
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/UpVA1Full.lean",
+      "job": "paired",
+      "sha256": "c4761bab211fdfc60a622124b65374071afeb7abe56de353a1ea65b244faef28",
+      "bytes": 5443
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/UpVFirst.lean",
+      "job": "paired",
+      "sha256": "49afa4c8c12ae265e1a669d8a06e5ca37067805d323dfefeadf7d5d2331da06d",
+      "bytes": 5544
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/PairSplit/UpVSecond.lean",
+      "job": "paired",
+      "sha256": "6e140dd1a13b754a850ac2754feec4dcd60cebfed17d3adc616ef0852cfc7f89",
+      "bytes": 6648
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoBQ.lean",
+      "job": "powers",
+      "sha256": "b678b38705fec49501341c81acfee0d6ed3ea6b8d988466ca167cc772486bc3b",
+      "bytes": 1424
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoBQBounds.lean",
+      "job": "powers",
+      "sha256": "793ab1c630c33b71bd0ba5fa81c361e7e649dfd7bf02ceb161bffeb5ddec61cf",
+      "bytes": 3921
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoBQChecks.lean",
+      "job": "powers",
+      "sha256": "875f944eec33d2ef2876706e181ac55b6617d6c57a9e05772e126ebe4844e26b",
+      "bytes": 2540
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoBV.lean",
+      "job": "powers",
+      "sha256": "702b265c4a467aeb27fd884e56be7bc0fdaead0f8f42ecb103a9113f384fdc54",
+      "bytes": 1424
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoBVBounds.lean",
+      "job": "powers",
+      "sha256": "1cd62da7fb591de2e5b53b96c79f67c3be2451fa56c968d4e4cb6fda7a6bffcc",
+      "bytes": 3870
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoBVChecks.lean",
+      "job": "powers",
+      "sha256": "e2f17b7c42615f8e3b87effc512605e235ed1eb680c5a711fc8368ab19157847",
+      "bytes": 2540
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoBase.lean",
+      "job": "powers",
+      "sha256": "198aa3b45c2530f510e77baf1ea7ceca7e3257b15be9ebda09eb732134ce336c",
+      "bytes": 1454
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoBaseBounds.lean",
+      "job": "powers",
+      "sha256": "e29397d7137b0c955f8110a9332b20dfa292b509ca8e832baf2139b34740ac0c",
+      "bytes": 3677
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoBaseChecks.lean",
+      "job": "powers",
+      "sha256": "455a3ca7c0e8f4f6f4af7836a3c04fce89aec84da64ea71dc490ff29a36fe07c",
+      "bytes": 2548
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoQ.lean",
+      "job": "powers",
+      "sha256": "fce55b28c2136a37c8febc9f69475b63cb6b1fe43403c1a16eeb0534bfb2c232",
+      "bytes": 1409
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoQBounds.lean",
+      "job": "powers",
+      "sha256": "85f5cc20d6b85f03bfef5b99c1a9ebb9d1d4616e91d1ac3ce1f560490d727166",
+      "bytes": 3637
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoQChecks.lean",
+      "job": "powers",
+      "sha256": "775ef101890f3538ae04ffe5a9496b4fb68d2ef4cae6214658a952e4cbb84361",
+      "bytes": 2536
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoThi.lean",
+      "job": "powers",
+      "sha256": "8d3b543d4e5abe27113be1c2096b038f2d2d13f9b8feee5f209fb3b431594e8a",
+      "bytes": 1439
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoThiBounds.lean",
+      "job": "powers",
+      "sha256": "3e188a081cea9fc2801e7785d070559c3431c88986046ab9a6f91da8e3c8fd4e",
+      "bytes": 3843
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoThiChecks.lean",
+      "job": "powers",
+      "sha256": "9e426baa8a8cc03810f12210134ee06a790c315c6d1586a9c8c662cbfd858b85",
+      "bytes": 2544
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoThree.lean",
+      "job": "powers",
+      "sha256": "586894d7bea057020c90b657bf6fc04415978ad9c3238ec238e200a3c086961e",
+      "bytes": 1469
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoThreeBounds.lean",
+      "job": "powers",
+      "sha256": "39565bc436c5d4b9c3ca333bee20f8d3560c1d7ecb292d2c03f9436b9157ea9f",
+      "bytes": 3714
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoThreeChecks.lean",
+      "job": "powers",
+      "sha256": "0e873ecffb701988df2aa4ad738412a042c5883f63accc7164ae178c7383fece",
+      "bytes": 2552
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoTlo.lean",
+      "job": "powers",
+      "sha256": "8899096d19e743a9b1efcf35844288f0a715be69548b65f5499019de192c86a3",
+      "bytes": 1439
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoTloBounds.lean",
+      "job": "powers",
+      "sha256": "4139389e375e722fdd3aee5261ef28c6c0dc63f8352a1a8e7471e57ead428de1",
+      "bytes": 3844
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoTloChecks.lean",
+      "job": "powers",
+      "sha256": "db12c4362c8237f71ec3e91f5b41cd8d4f5de9ead05297b05cb141a797484bb6",
+      "bytes": 2544
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoTwo.lean",
+      "job": "powers",
+      "sha256": "aecdd023fc2837dd033863327eb61c7840084ca1a0d8a22c853ba3fc0d9677eb",
+      "bytes": 1439
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoTwoBounds.lean",
+      "job": "powers",
+      "sha256": "acf87e4debc0ff1f7e11dc0f43dcca9b31a8d7f8b90493c1e16b3b8adbcd75de",
+      "bytes": 3676
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoTwoChecks.lean",
+      "job": "powers",
+      "sha256": "60b491a07b01cced435678465b20465c098cd0f2fb70fe53074a8e93c10b53f1",
+      "bytes": 2544
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoV.lean",
+      "job": "powers",
+      "sha256": "1dadefca2d85ea518e8bd699487034fbe6b9fe911ee8fd209342be45a91bab2b",
+      "bytes": 1409
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoVBounds.lean",
+      "job": "powers",
+      "sha256": "e8594cf09aeb3e5589ca3664acb7c2d36f53dc632b77599f71b029e2701d91d4",
+      "bytes": 3621
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoVChecks.lean",
+      "job": "powers",
+      "sha256": "f4999c3faf0828a7e004d9a51c33f831e20bd2fad2918a12dc50f706023a8a3f",
+      "bytes": 2536
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoWhi.lean",
+      "job": "powers",
+      "sha256": "76abd7a0b6e23463fbe71a38b7cf6a29303de13a52337400f58898ad9ffb4f47",
+      "bytes": 1439
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoWhiBounds.lean",
+      "job": "powers",
+      "sha256": "668108a2b06b931f806b524ce45a875d2323bfe9db7d40eb9e3b05b6d23c97cf",
+      "bytes": 4524
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoWhiChecks.lean",
+      "job": "powers",
+      "sha256": "7cf0e4a474c658997adca016031d0f5b1864dedad8896797644305adedfc6324",
+      "bytes": 2544
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoWlo.lean",
+      "job": "powers",
+      "sha256": "ee0028ab5890523bb575e34297d4724dc260ab11aaffc3437cab702d8e39fcfa",
+      "bytes": 1439
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoWloBounds.lean",
+      "job": "powers",
+      "sha256": "8a48b61164579f1233d7459843032b77ec3a524b581fdf35b7073c471c4563c9",
+      "bytes": 4521
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/LoWloChecks.lean",
+      "job": "powers",
+      "sha256": "575bffb2c995535773f1f3e692673b31fd2e433459a94956b398f6b2c4fe6c6e",
+      "bytes": 2544
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpA.lean",
+      "job": "powers",
+      "sha256": "86b0f1acc15aaccc27ab5ba5b92a461501832543e73786d61c954732fefe117e",
+      "bytes": 1409
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpABounds.lean",
+      "job": "powers",
+      "sha256": "ed0eab1361c12beb34f1dbbc628404c3d237bdd281259077a802c4c1ba7c87ef",
+      "bytes": 3675
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpAChecks.lean",
+      "job": "powers",
+      "sha256": "be4f6f7b481c660b319a026d6d36322b5297de10d6c2be3a828f0e4753097a2c",
+      "bytes": 2536
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpBA.lean",
+      "job": "powers",
+      "sha256": "7976a89bc3cd437920e836825f51d559176ee8729e87396739fb791a52c49b16",
+      "bytes": 1424
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpBABounds.lean",
+      "job": "powers",
+      "sha256": "dcbab5f4562ed4297b542b7901c7ec359468eadf67ab0f00d6ae1c0ce323f078",
+      "bytes": 4004
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpBAChecks.lean",
+      "job": "powers",
+      "sha256": "75203971a950beb3f600867a98311b4392ddc4caf34dfdb9ce223471e7fe5e7f",
+      "bytes": 2540
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpBQ.lean",
+      "job": "powers",
+      "sha256": "49fd2963d614a42030f97aa3294984cbb99bbeabceae5cde04b4eadefdfc4402",
+      "bytes": 1424
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpBQBounds.lean",
+      "job": "powers",
+      "sha256": "7b457c2067cf896bd965dbf43509f8d037d78897784e4ab30d0ef953ef989e1c",
+      "bytes": 4036
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpBQChecks.lean",
+      "job": "powers",
+      "sha256": "388d70b66171dc27d85a7053b7ea4a6e12c68ad686c24d1c331956d725989ab1",
+      "bytes": 2540
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpBV.lean",
+      "job": "powers",
+      "sha256": "85db9a463d040d5bb05315f1e2311490f63cd86b7601f1e8db70252642ea2905",
+      "bytes": 1424
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpBVBounds.lean",
+      "job": "powers",
+      "sha256": "137074b5c39cb5802d68eef0310ef5a55788105fac7f20ec8b03ba40e70bae2f",
+      "bytes": 4028
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpBVChecks.lean",
+      "job": "powers",
+      "sha256": "93c68669cc894c1bf13b7694b2d376020c7742805a03be518af16e6ed0e4f4b2",
+      "bytes": 2540
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpQ.lean",
+      "job": "powers",
+      "sha256": "164d30416958ff54cce1476da90376ee01e1946947b29adb65896ec8f1aa9791",
+      "bytes": 1409
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpQBeta.lean",
+      "job": "powers",
+      "sha256": "8ecbdfbf34d5a55006783053a3711c2f29ede9d315ec6c4d437c4a46ea9f0c4a",
+      "bytes": 1469
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpQBetaBounds.lean",
+      "job": "powers",
+      "sha256": "9d87097649fb2e98a29d367e300db6aedf5e21b65a0405cb9091e89c75695442",
+      "bytes": 3730
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpQBetaChecks.lean",
+      "job": "powers",
+      "sha256": "29ea194d6a9c15ffd3f76f3f07c396b315c887712fe986e3117048bebbcc98b0",
+      "bytes": 2552
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpQBounds.lean",
+      "job": "powers",
+      "sha256": "677027f3ccef0ca32db8f5c64650caef82aa1266f1a3d1239c29866e7e820d84",
+      "bytes": 3708
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpQChecks.lean",
+      "job": "powers",
+      "sha256": "901bc47978a1e413d47c0e47c948f893171dda7e525c7c4ac8f4dd9344711acb",
+      "bytes": 2536
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpRBeta.lean",
+      "job": "powers",
+      "sha256": "604e26e172348f80a6ce45abf96d234c8c8e6474e92f4eaae83c1d33e13637ce",
+      "bytes": 1469
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpRBetaBounds.lean",
+      "job": "powers",
+      "sha256": "82343096ba77583d0cb62751080c2a1dae2908c0369f72a93a70acfdc67d3bee",
+      "bytes": 3889
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpRBetaChecks.lean",
+      "job": "powers",
+      "sha256": "449ad958d5c982d9165ab19b4f5d83a45b9e9a644a7a373dc16d6095eae5d217",
+      "bytes": 2552
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpRhi.lean",
+      "job": "powers",
+      "sha256": "ef7940266dbb72de28236292e7562c95cccc86515ed44771c03df8b1f9f09d0e",
+      "bytes": 1439
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpRhiBounds.lean",
+      "job": "powers",
+      "sha256": "39a10177ef6e00274391421da7e61554018c232a5505bb4a729a11270916b503",
+      "bytes": 3872
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpRhiChecks.lean",
+      "job": "powers",
+      "sha256": "6f0b4fe2697c5256f2736ccbd6cad7d9d202277d23c08eb2aa9e1c3d4ea5d947",
+      "bytes": 2544
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpRlo.lean",
+      "job": "powers",
+      "sha256": "0019ef353fb60b320839b5f5ad1266a74c276579c867e42c528fc41191b599fe",
+      "bytes": 1439
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpRloBounds.lean",
+      "job": "powers",
+      "sha256": "8b567d0df4878414e8f43fa1250c0846a05b5b44df03d0233c502fbd81f25d53",
+      "bytes": 3863
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpRloChecks.lean",
+      "job": "powers",
+      "sha256": "1beedd5e5847d0d15fc01558a65b57611129819335894c96e562ae43a084e2ea",
+      "bytes": 2544
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpThi.lean",
+      "job": "powers",
+      "sha256": "a934134711b73203b087c69912ae9ce8136f31239a1c3d8acbfd074e50f6724f",
+      "bytes": 1439
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpThiBounds.lean",
+      "job": "powers",
+      "sha256": "09503838aadc8f7803df78bfecabc51edb45d83a629e6f21db178e00415e96aa",
+      "bytes": 3866
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpThiChecks.lean",
+      "job": "powers",
+      "sha256": "4835b21998c1e95b939bdbb900274d3a3f54777ce1ca60a7f47536d92380b00e",
+      "bytes": 2544
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpThree.lean",
+      "job": "powers",
+      "sha256": "a3a05d46da0ae21f6ca13dea631e145b6445087625eff3c304c5fccec25edee2",
+      "bytes": 1469
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpThreeBounds.lean",
+      "job": "powers",
+      "sha256": "3f17c60d14f49dd962b71c91a2ace1a78fb80085ff3e2ed6e5c23ee022c2552e",
+      "bytes": 3716
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpThreeChecks.lean",
+      "job": "powers",
+      "sha256": "6d7d7629dc429adad093094bc95a0b6820d110681157d614bb5302c3f0513ee6",
+      "bytes": 2552
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpTlo.lean",
+      "job": "powers",
+      "sha256": "9a1949594d258fa9e496681a9abf8b498bf210d7ac5de41a2d7176323586207a",
+      "bytes": 1439
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpTloBounds.lean",
+      "job": "powers",
+      "sha256": "1006a904aed240558ab5f12e399759adc0880294bc1f2936d36767418adb8e95",
+      "bytes": 3861
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpTloChecks.lean",
+      "job": "powers",
+      "sha256": "3f596b2528361a2eaf4d5345d42b17b98fba9fb26bcdacb4bd689b775cef2488",
+      "bytes": 2544
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpTwo.lean",
+      "job": "powers",
+      "sha256": "ccf3160b4aa6c49a59a47cb9ad9bfac1589d652b770f7377fb6a2184c408d41a",
+      "bytes": 1439
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpTwoBounds.lean",
+      "job": "powers",
+      "sha256": "cf9371dc01a89f434f6ec6fe9a55bb258f69f1428c0c2db94c8f178a0f5466f8",
+      "bytes": 3692
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpTwoChecks.lean",
+      "job": "powers",
+      "sha256": "ebdd5520a2344859d3c949084bc597898f8e419a187186a6e7fc2af623976b58",
+      "bytes": 2544
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpV.lean",
+      "job": "powers",
+      "sha256": "50c73e55808f4ed2e71921fe5e6673d083cd0b4009dc6889ada044225af9546e",
+      "bytes": 1409
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpVBounds.lean",
+      "job": "powers",
+      "sha256": "53f860ec2f9953775f588107169e57736aac4555758bf0dde4f315b16ffb2970",
+      "bytes": 3692
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpVChecks.lean",
+      "job": "powers",
+      "sha256": "1afbbfa522cc8d40ec72c9c93bc8b2e01e9be9133d7c02a963a0fc793019f691",
+      "bytes": 2536
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpWhi.lean",
+      "job": "powers",
+      "sha256": "6aae641d2bcfe87a503f7a37a956ddb3bbe172ae84415e1559cf076385a0b080",
+      "bytes": 1439
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpWhiBounds.lean",
+      "job": "powers",
+      "sha256": "bd2ee8080ca90712c02303668fd27e4ad17e897bb1e5baa0132b1b50afb7ce07",
+      "bytes": 4581
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpWhiChecks.lean",
+      "job": "powers",
+      "sha256": "ceba161b44bd03e0c293d1da2ef7b2616549ab296aa4f9e4a8b3bb9079bb6176",
+      "bytes": 2544
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpWlo.lean",
+      "job": "powers",
+      "sha256": "c1fab9d065daba39be1c9344da27228b1fe7ae7d26764a2836d3536d40159d7a",
+      "bytes": 1439
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpWloBounds.lean",
+      "job": "powers",
+      "sha256": "8e6b6fd3f4d41d1f9f409b3b8041daaedac9e27f76589ce8864e15d3359afa15",
+      "bytes": 4564
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Certificates/Power/UpWloChecks.lean",
+      "job": "powers",
+      "sha256": "e7954303accc2989675d7bdb0f8c4baf13489bd450de31283611c1a0425dcb53",
+      "bytes": 2544
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/MainDefinitions.lean",
+      "job": "main",
+      "sha256": "e4bda0a99379cd16cdd01a299e2723cabbc83bf831f9fae6de81a5c22314669d",
+      "bytes": 32259
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/PairSplitDefinitions.lean",
+      "job": "paired",
+      "sha256": "ebb2e63f017af7bce10169f5c467734a917ec79b887d7680838c626ecfba8143",
+      "bytes": 3545
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/PowerDefinitions.lean",
+      "job": "powers",
+      "sha256": "e2467d6be739d82199bb2351c83c772e896986b6f0ce19b7b1960fe9059dc8d6",
+      "bytes": 25998
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/LoBQ.lean",
+      "job": "powers",
+      "sha256": "fa9d86272fe02993a2c344020811bcf0cd750a1911b1cd004a9c32e6d64d824b",
+      "bytes": 5873
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/LoBV.lean",
+      "job": "powers",
+      "sha256": "08cdd6b5cee6f58ae28a12671286b466a27fb32a77078264df1a0fe725983e5f",
+      "bytes": 5805
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/LoBase.lean",
+      "job": "powers",
+      "sha256": "5a50a335badb9cbd8184577b6a50ce64ed77e0302ba30d008e8a0f84b0964a9e",
+      "bytes": 3569
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/LoQ.lean",
+      "job": "powers",
+      "sha256": "e89b5b518aa817179b8c54e26283b2e1c8003edfc86ffe0ec8d6b844c3ea367f",
+      "bytes": 3366
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/LoThi.lean",
+      "job": "powers",
+      "sha256": "c21757279f530e8b214fccc9225ef8752dbd81c5c8a550cb16f49fa5fc10de04",
+      "bytes": 4741
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/LoThree.lean",
+      "job": "powers",
+      "sha256": "62356441c97f9fc8f7916d26b18f4f33923ad9bf6ff1911d0802feb500b52209",
+      "bytes": 3331
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/LoTlo.lean",
+      "job": "powers",
+      "sha256": "80158c745297cc6aee2ba6dfaf51e8043d2ecb48c5f4e447a9768781e07afa5e",
+      "bytes": 4729
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/LoTwo.lean",
+      "job": "powers",
+      "sha256": "eae4e484bf2405b9b75fc79e44e8ab73c12db54b51ba0648065554105e318633",
+      "bytes": 3420
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/LoV.lean",
+      "job": "powers",
+      "sha256": "58edf4d872b5d42f929bbe7b015deb05da345bfdbf91cbda61df434f553500d7",
+      "bytes": 3295
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/LoWhi.lean",
+      "job": "powers",
+      "sha256": "70d493200fa1c6f231499f780fdaaeb201ff8e2d494e1a9688970167cf66fa64",
+      "bytes": 7705
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/LoWlo.lean",
+      "job": "powers",
+      "sha256": "0ee5ae1683ec327bc6271c0360576ed5351c97c5bfbd361e3d23c4d37b22d509",
+      "bytes": 7719
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpA.lean",
+      "job": "powers",
+      "sha256": "a7bee9fd2b3048d5e1391718176283234b8c9805538de206258f96a7f5ce7dd0",
+      "bytes": 3407
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpBA.lean",
+      "job": "powers",
+      "sha256": "b52c9ff27f911be2b9c45afda79be0520d78d1a93df4857f9a00087e67c29066",
+      "bytes": 6267
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpBQ.lean",
+      "job": "powers",
+      "sha256": "58a2bbdf904d8a155d26062406d482c76c22b3fd61733d40d24749dbd7ec313a",
+      "bytes": 5708
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpBV.lean",
+      "job": "powers",
+      "sha256": "166c7460cb5d072f6775e2de32a5326fe35f246312750d5ba78915a6b4b8f8e0",
+      "bytes": 6200
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpQ.lean",
+      "job": "powers",
+      "sha256": "079692206e544ae4b361ca4a7b33c78b3360a6414f79c44ccb54b156852c8958",
+      "bytes": 3491
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpQBeta.lean",
+      "job": "powers",
+      "sha256": "bd8c9a8c29f3af1b175133d12a480106737972373c3ab14032d357481726b185",
+      "bytes": 3853
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpRBeta.lean",
+      "job": "powers",
+      "sha256": "e3e8f0d7deeed654da655ea4edebe1f7be98ff1f617631db44af6a73535710c6",
+      "bytes": 5320
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpRhi.lean",
+      "job": "powers",
+      "sha256": "5b8a63371c0784d18701c38c708e2fddd7b216c518fd83e38328e4ba78cb5664",
+      "bytes": 5285
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpRlo.lean",
+      "job": "powers",
+      "sha256": "75c56a2263ea31805ee339362e03619f69ac6203af8b349db97b0c3023945c3e",
+      "bytes": 5304
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpThi.lean",
+      "job": "powers",
+      "sha256": "f082be5b2e6f5dc7a87705a99b6e5dbc4bbd08520c4be734a5ba2d0048ccdec5",
+      "bytes": 4934
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpThree.lean",
+      "job": "powers",
+      "sha256": "ade747fffc5ee2ad50ff78e49d831b65f635d41104347a756a17998bbae947be",
+      "bytes": 3685
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpTlo.lean",
+      "job": "powers",
+      "sha256": "cb73baf7b9ebd7b655cfbac3ce05dd9ec6d389b168f6ca1ad303e4d17abcb571",
+      "bytes": 4980
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpTwo.lean",
+      "job": "powers",
+      "sha256": "2c005224447d343b51062acb9e573f101697423686749ed80647cdfd0c1fed19",
+      "bytes": 3498
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpV.lean",
+      "job": "powers",
+      "sha256": "53920e7490e7466892bd7b8ca58d3401339c7587f6516638b6a73206ea7e5a14",
+      "bytes": 3429
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpWhi.lean",
+      "job": "powers",
+      "sha256": "e637f00842502952281e181cc43e5a8955c150578b07455a928f3d0c22ad9aea",
+      "bytes": 8019
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Uniform/Data/Powers/UpWlo.lean",
+      "job": "powers",
+      "sha256": "a5e84622008176947ae0358118dbe679fceb9e7b07994facab75ac554def9f11",
+      "bytes": 8042
+    }
+  ]
+}

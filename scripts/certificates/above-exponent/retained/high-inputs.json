@@ -1,0 +1,13 @@
+{
+  "path": "inputs/higher-nodes.json",
+  "sha256": "00bc906818eea4434950eb7cd768b556e3a742a444b64c802497fb18fb3efd68",
+  "bytes": 27152,
+  "entries": 114,
+  "source_constructor": {
+    "path": "produce_high_nodes.py",
+    "sha256": "d0c3fb781dc3603e0260767e68339cdec80eaf1b881cbdf39f4a0c38738bbf0f"
+  },
+  "outputs": [
+    "HlawkaSchatten/AboveExponent/Checks/HighFinal/HigherNodes.lean"
+  ]
+}
