@@ -58,8 +58,8 @@ def check_job(root, job):
     identity = verify_integrity()
     catalog = json.loads((HERE / 'retained-catalog.json').read_text())
     assert catalog['job_count'] == len(set(catalog['jobs'])) == 38
-    assert catalog['generated_files'] == len(catalog['sources']) == 200
-    assert len({r['path'] for r in catalog['sources']}) == 200
+    assert catalog['generated_files'] == len(catalog['sources']) == 348
+    assert len({r['path'] for r in catalog['sources']}) == 348
     assert job in catalog['jobs']
     entries = [r for r in catalog['sources'] if r['job'] == job]
     expected = {r['path']: r for r in entries}

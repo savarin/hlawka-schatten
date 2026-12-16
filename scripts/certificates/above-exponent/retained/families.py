@@ -29,6 +29,15 @@ def emit_geometry(output, family, cell):
         text = geometry_source(data)
         outputs = (split_low9_source(text) if (family, cell) == ('low', 9)
                    else {family.title() + f'Cell{cell}Final.lean': text})
+    config_path=HERE/'geometry-memory.json'
+    if config_path.exists():
+        config=json.loads(config_path.read_text())
+        assert config['format']==1 and config['max_nodes']==100
+        if [family,cell] in config['cells']:
+            from split_geometry_memory import memory_geometry_outputs
+            raw=outputs['LowCell0V4.lean'] if (family,cell)==('low',0) else text
+            filename='LowCell0V4.lean' if (family,cell)==('low',0) else family.title()+f'Cell{cell}Final.lean'
+            outputs=memory_geometry_outputs(raw,filename)
     for name, text in outputs.items():
         write(output, 'MainGeometryFinal/' + name, text)
 

@@ -6,10 +6,10 @@
   "classification_note": "authored means canonical, not emitted here; no claim of human authorship.",
   "source_equality_is_not_lean_verification": true,
   "counts": {
-    "sources": 1296,
-    "generated": 550,
+    "sources": 1444,
+    "generated": 698,
     "authored": 746,
-    "tools": 70
+    "tools": 72
   },
   "sources": [
     {
@@ -1201,9 +1201,86 @@
       "job": "retained:geometry:floor:4"
     },
     {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/FloorCell5DataMemoryV1.lean",
+      "bytes": 1048,
+      "sha256": "e9494816c8ec27714b138cac466a2f517b7b1d2561e9ec64b914e1e91924937e",
+      "kind": "generated",
+      "job": "retained:geometry:floor:5"
+    },
+    {
       "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/FloorCell5Final.lean",
-      "bytes": 287976,
-      "sha256": "dfa0e3781b4bc7762be5629fe0207786c266f9eedf9a43d5136144dd21551d89",
+      "bytes": 4654,
+      "sha256": "fe7b17fe963e763defdedfbe936077943c45fc74fcfe1de546009adf3af0e863",
+      "kind": "generated",
+      "job": "retained:geometry:floor:5"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/FloorCell5HelpersMemoryV1.lean",
+      "bytes": 26078,
+      "sha256": "0cff813f84e7affb6cb92a338431763ae8570b4ea505a1aadabe51a41889551c",
+      "kind": "generated",
+      "job": "retained:geometry:floor:5"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/FloorCell5Part000MemoryV1.lean",
+      "bytes": 19153,
+      "sha256": "38b217e312e9a289eeee564e30ee791c7fb8178df22cbeb329b1feeaa1325a94",
+      "kind": "generated",
+      "job": "retained:geometry:floor:5"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/FloorCell5Part001MemoryV1.lean",
+      "bytes": 38866,
+      "sha256": "395d205b538189f6794460ac94612730129b144d9cbc5af454dbfb8a820976ca",
+      "kind": "generated",
+      "job": "retained:geometry:floor:5"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/FloorCell5Part002MemoryV1.lean",
+      "bytes": 27172,
+      "sha256": "07077e99dd0c2438ffd3a2dfd31c9405e8c05a6e4d6f5f4cd33d7bb2bd4f5074",
+      "kind": "generated",
+      "job": "retained:geometry:floor:5"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/FloorCell5Part003MemoryV1.lean",
+      "bytes": 36957,
+      "sha256": "0b50a20d814747abb4100ef2809a7124a989109ddd26abdb4f8004a2b90b5962",
+      "kind": "generated",
+      "job": "retained:geometry:floor:5"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/FloorCell5Part004MemoryV1.lean",
+      "bytes": 20246,
+      "sha256": "147fb737fa928ecf1a7c10e129788fbf15c08ae4f3c41c572632c4d419398ee5",
+      "kind": "generated",
+      "job": "retained:geometry:floor:5"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/FloorCell5Part005MemoryV1.lean",
+      "bytes": 22385,
+      "sha256": "a8001471d8eeb66af0193ca78c817ad080aa9fb3ef38229225051b34ce20b518",
+      "kind": "generated",
+      "job": "retained:geometry:floor:5"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/FloorCell5Part006MemoryV1.lean",
+      "bytes": 37829,
+      "sha256": "045ce833a8f76554174a5e0eb72c886b3bbc7ae2876e27cd9dfb245c5f2233d0",
+      "kind": "generated",
+      "job": "retained:geometry:floor:5"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/FloorCell5Part007MemoryV1.lean",
+      "bytes": 15799,
+      "sha256": "321cac4acf2546dd7478c95072422226633b45a61b1630c9c43c4acb2992efd3",
+      "kind": "generated",
+      "job": "retained:geometry:floor:5"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/FloorCell5Part008MemoryV1.lean",
+      "bytes": 36216,
+      "sha256": "010604bd99ab489df3beaca21406a8caca3bc5c5e81a9d644eee537decae9490",
       "kind": "generated",
       "job": "retained:geometry:floor:5"
     },
@@ -1222,23 +1299,219 @@
       "job": "retained:geometry:floor:7"
     },
     {
-      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell0V4.lean",
-      "bytes": 89541,
-      "sha256": "f5974041503b6de00c6a72993d3fd7a2fa8da5207a3ab30ebf72de721a0f2569",
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell0DataMemoryV1.lean",
+      "bytes": 873,
+      "sha256": "6f217732f0382ceac3acb757b2e4c55b3def6c3c8b27f0b14ddf43e4342fe257",
       "kind": "generated",
       "job": "retained:geometry:low:0"
     },
     {
-      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell10Final.lean",
-      "bytes": 236560,
-      "sha256": "7fad5553de57ba19a1730f02f61742c3611d6271edc9ad1ad2817212187635a4",
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell0HelpersMemoryV1.lean",
+      "bytes": 21445,
+      "sha256": "553ca4a98adf0090902b40cd35dbed7808d57448670b3a19bdfaa50ade497bec",
+      "kind": "generated",
+      "job": "retained:geometry:low:0"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell0Part000MemoryV1.lean",
+      "bytes": 35473,
+      "sha256": "1cd324b9888ad7b39404395b888afc8daab3235607e1c862c8e9244825a4ebfd",
+      "kind": "generated",
+      "job": "retained:geometry:low:0"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell0Part001MemoryV1.lean",
+      "bytes": 32486,
+      "sha256": "da006ebad765b6c8558078b7ea72444567abb1d7ce7fae9bf9a73bfc2907dedf",
+      "kind": "generated",
+      "job": "retained:geometry:low:0"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell0V4.lean",
+      "bytes": 1974,
+      "sha256": "e1b49c45b4970af9badfc392067e678b7c055f5866e7edb5f194f00ef05272c6",
+      "kind": "generated",
+      "job": "retained:geometry:low:0"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell10DataMemoryV1.lean",
+      "bytes": 1033,
+      "sha256": "29404310d15471f7ba4dc2ac52bd8ec430d8d2ed37e4975223afef3db0ec568c",
       "kind": "generated",
       "job": "retained:geometry:low:10"
     },
     {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell10Final.lean",
+      "bytes": 4748,
+      "sha256": "1b3b875bc5b00038faf1e7267960a9a9457c8275f47f88b3267c3af890aa5a8a",
+      "kind": "generated",
+      "job": "retained:geometry:low:10"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell10HelpersMemoryV1.lean",
+      "bytes": 27500,
+      "sha256": "50342bfe13ce7ea04645e38ee926e46aac1213af94259523f300714df35991c6",
+      "kind": "generated",
+      "job": "retained:geometry:low:10"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell10Part000MemoryV1.lean",
+      "bytes": 30056,
+      "sha256": "ec287b2630f66023a5361ae6aae521a75d881f679719f59f7376ebd354879f4a",
+      "kind": "generated",
+      "job": "retained:geometry:low:10"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell10Part001MemoryV1.lean",
+      "bytes": 14643,
+      "sha256": "dc24800874dfa7fc3b6586d8deeee983ef7ad12a5512e25fff0b8808f83ab8e2",
+      "kind": "generated",
+      "job": "retained:geometry:low:10"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell10Part002MemoryV1.lean",
+      "bytes": 34465,
+      "sha256": "00721aaaf2ea235518b170830873dedcc7fc81fe7109c88293532fe6ba0c3e93",
+      "kind": "generated",
+      "job": "retained:geometry:low:10"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell10Part003MemoryV1.lean",
+      "bytes": 17044,
+      "sha256": "20a8acbac4cf39a7ac764b3dd5f47963e50b92492bafc31b77cf2e693bc2d1ef",
+      "kind": "generated",
+      "job": "retained:geometry:low:10"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell10Part004MemoryV1.lean",
+      "bytes": 27854,
+      "sha256": "7f3ca3597a7707865ad75a65e16b120aecdaa55c6657aebf20fb7613af4a46dc",
+      "kind": "generated",
+      "job": "retained:geometry:low:10"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell10Part005MemoryV1.lean",
+      "bytes": 31011,
+      "sha256": "cbb6c2fca140123e0a218c57f8c98091c5c8f36f7d8ee6f5b6a40c54a1cae944",
+      "kind": "generated",
+      "job": "retained:geometry:low:10"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell10Part006MemoryV1.lean",
+      "bytes": 10236,
+      "sha256": "3922d7eaec8c5519daec81b0aa66b2232f23e0a43ffc1bcdc74fb730b70de2b1",
+      "kind": "generated",
+      "job": "retained:geometry:low:10"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell10Part007MemoryV1.lean",
+      "bytes": 41239,
+      "sha256": "aa3bffe62ad7e3b1e217302396b3cdc9c510b3b2e1086ff77cfa950c4d3dbd42",
+      "kind": "generated",
+      "job": "retained:geometry:low:10"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11DataMemoryV1.lean",
+      "bytes": 1064,
+      "sha256": "1dc3436603933a368992f163c675581190f814966b5fe9c210b9fa10e50e6691",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
       "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11Final.lean",
-      "bytes": 273894,
-      "sha256": "bfce3d0b039045cce21d0f7a489a5fabdcef6bafb607c41c6354a8a2c482ef1d",
+      "bytes": 6056,
+      "sha256": "395bff236279669189f6c4236f5cf807f26e3c0327ba133e4778b7dec26e4ba2",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11HelpersMemoryV1.lean",
+      "bytes": 27393,
+      "sha256": "779d7eeda946ad16bd9420ecfc985f290d26f3ac1867824777d5c5294b40121d",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11Part000MemoryV1.lean",
+      "bytes": 2809,
+      "sha256": "3571020339c97dcf555f6f4346b8b4d4fae0035fc2e1af099451956dc915f8fb",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11Part001MemoryV1.lean",
+      "bytes": 25967,
+      "sha256": "e5527577c0e53f53627cbf903a2ad283827293374d9bfd65f3d93617ef239da6",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11Part002MemoryV1.lean",
+      "bytes": 17509,
+      "sha256": "b8e48cc91671cfc29d09049d4d1283a128687ad9b305a02faa8b071a763b7c2c",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11Part003MemoryV1.lean",
+      "bytes": 18778,
+      "sha256": "bd24d01a4d64c1dd888b8412c34a22bfc0e853916e9fa90feb72fe54808d23ad",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11Part004MemoryV1.lean",
+      "bytes": 10806,
+      "sha256": "3946c7eea349ac1c7765f6d139f68814c53e98186049788bc88cad8d5df806c8",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11Part005MemoryV1.lean",
+      "bytes": 7335,
+      "sha256": "4f80df4bd364a099da0ec254ce5c226164c3ed46a8423fe0d194d8fa78e20941",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11Part006MemoryV1.lean",
+      "bytes": 36438,
+      "sha256": "04f149c72155990ee85858d9058b9b269b8f169b39a7a6030227fc266ce9929b",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11Part007MemoryV1.lean",
+      "bytes": 12499,
+      "sha256": "9919b76db6b7f9b2dbed62d2e507f4f4ef7ab5643193155399aebfdf7cb6ee9d",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11Part008MemoryV1.lean",
+      "bytes": 31861,
+      "sha256": "6870f156a9a678a028578e534677baa651a00ccd3771d755deda18eb530844db",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11Part009MemoryV1.lean",
+      "bytes": 22162,
+      "sha256": "4ba480cad056916d425a81d6003e03bea33d8e60abb7c03a19f7ab44314aa118",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11Part010MemoryV1.lean",
+      "bytes": 39690,
+      "sha256": "9e1f2c9333cc644d7897abdf529b4af4370e5e1189fc0a00040f6587ab380967",
+      "kind": "generated",
+      "job": "retained:geometry:low:11"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell11Part011MemoryV1.lean",
+      "bytes": 18822,
+      "sha256": "a8681266f69ced2cddbcdd96570e69eae4b577f5791e084ca47a0dd0e8580e62",
       "kind": "generated",
       "job": "retained:geometry:low:11"
     },
@@ -1250,37 +1523,303 @@
       "job": "retained:geometry:low:12"
     },
     {
-      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell13Final.lean",
-      "bytes": 104194,
-      "sha256": "a4a152a025c76c02ba6c159a106f8c040d860e3653872829b6fefd16446f7b63",
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell13DataMemoryV1.lean",
+      "bytes": 940,
+      "sha256": "311460cf8ad44871eb5edf880ee5893379db3f33495a5b8f4c5aa785755889b8",
       "kind": "generated",
       "job": "retained:geometry:low:13"
     },
     {
-      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell14Final.lean",
-      "bytes": 224536,
-      "sha256": "f6757a6690013a9ff6c56ff3cee0d3b61c39fed0bc8090cccdb639c1d0231091",
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell13Final.lean",
+      "bytes": 2295,
+      "sha256": "bb97a34fb7d571d6d450370e763808e6687554386dd1e54a95bb6f5346461a5f",
+      "kind": "generated",
+      "job": "retained:geometry:low:13"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell13HelpersMemoryV1.lean",
+      "bytes": 19904,
+      "sha256": "bab868c71abab19717dbaec3dd53d5140f20831b4a591d48b18e643d6402537f",
+      "kind": "generated",
+      "job": "retained:geometry:low:13"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell13Part000MemoryV1.lean",
+      "bytes": 36186,
+      "sha256": "aa56ea7baff4778ebd7ddc706c14d47e2dbb84b59c825c645d2d5cf55ba353bf",
+      "kind": "generated",
+      "job": "retained:geometry:low:13"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell13Part001MemoryV1.lean",
+      "bytes": 15855,
+      "sha256": "7615836b4cf6204a117e11fda0ae0b1033c1a91d7dd9f298e487fe8918e097d8",
+      "kind": "generated",
+      "job": "retained:geometry:low:13"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell13Part002MemoryV1.lean",
+      "bytes": 32359,
+      "sha256": "b2fce6c12960495ee966e651f308fa51394d8479f4219bdab1ee56b21b31a41a",
+      "kind": "generated",
+      "job": "retained:geometry:low:13"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell14DataMemoryV1.lean",
+      "bytes": 1025,
+      "sha256": "bb20df06f018c5b75693decf97371d3d9d4691e28b4f07232a52f8c2a9d98214",
       "kind": "generated",
       "job": "retained:geometry:low:14"
     },
     {
-      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell15Final.lean",
-      "bytes": 250190,
-      "sha256": "12365edaab62ddc441a841a5ebd1da6e3ed7a34c4839036f827bd6a803c91137",
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell14Final.lean",
+      "bytes": 5038,
+      "sha256": "29ddec8feb8822d56067010a4ebf669d8544c53dd084d4704ec8dd91459e85c5",
+      "kind": "generated",
+      "job": "retained:geometry:low:14"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell14HelpersMemoryV1.lean",
+      "bytes": 30182,
+      "sha256": "a54d8d29a780a1d4bd2373361c3ba4b27bf7625d5a8a12c3cc5453d7529e0b7d",
+      "kind": "generated",
+      "job": "retained:geometry:low:14"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell14Part000MemoryV1.lean",
+      "bytes": 11477,
+      "sha256": "0d78cfed04954828649502b5a83e0dc0445808df101608f07ed894ecdbd3e0df",
+      "kind": "generated",
+      "job": "retained:geometry:low:14"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell14Part001MemoryV1.lean",
+      "bytes": 25235,
+      "sha256": "e32f5312e0ebc69c65e6da7711f9a2f65a82d7b2d633b213445cd8155dbb6b93",
+      "kind": "generated",
+      "job": "retained:geometry:low:14"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell14Part002MemoryV1.lean",
+      "bytes": 20262,
+      "sha256": "fb6fda1c218b32e51e7a7b6653262efb82dec408c0e004d87689878d5a25c412",
+      "kind": "generated",
+      "job": "retained:geometry:low:14"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell14Part003MemoryV1.lean",
+      "bytes": 37120,
+      "sha256": "eed38fb15be06607b1856ed0bccac07d10f7fa7a23a1b0c0092ad6a41391f7e8",
+      "kind": "generated",
+      "job": "retained:geometry:low:14"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell14Part004MemoryV1.lean",
+      "bytes": 20836,
+      "sha256": "8f81ed3eddd050fde7ab87179f40ec862855176d86006c0e139a056640a94f0f",
+      "kind": "generated",
+      "job": "retained:geometry:low:14"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell14Part005MemoryV1.lean",
+      "bytes": 18701,
+      "sha256": "9234d1dcb7e69a9298916e894a3aef4ba4a2697678bfa0a0a10ebc8b31bda32c",
+      "kind": "generated",
+      "job": "retained:geometry:low:14"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell14Part006MemoryV1.lean",
+      "bytes": 12918,
+      "sha256": "7adebe28016e5af7c041648ba3c45c44ea20d07062ab93475ffabf7e957321b5",
+      "kind": "generated",
+      "job": "retained:geometry:low:14"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell14Part007MemoryV1.lean",
+      "bytes": 16817,
+      "sha256": "22a3a526df3044b545144d058a55967c8d405ad843cc801e20800fac794ce0cc",
+      "kind": "generated",
+      "job": "retained:geometry:low:14"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell14Part008MemoryV1.lean",
+      "bytes": 30992,
+      "sha256": "63ae3e77d30029c49408c81789e30852521649af91574514a6a022d3d7a59f10",
+      "kind": "generated",
+      "job": "retained:geometry:low:14"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell15DataMemoryV1.lean",
+      "bytes": 1056,
+      "sha256": "a967ae14e1fc580151d09636c0d7aa0c7442b11e3afd9da39fbdd5f20b74b095",
       "kind": "generated",
       "job": "retained:geometry:low:15"
     },
     {
-      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell16Final.lean",
-      "bytes": 85575,
-      "sha256": "c4bfb82be932111f6bde0d3603df4b0ce2f8fdf12bf5d67a96b1b52005a23a58",
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell15Final.lean",
+      "bytes": 4996,
+      "sha256": "3a977576dde264cc6f9bdfc01cd6fa5780fd4571f64982d1275395f2e16e74ff",
+      "kind": "generated",
+      "job": "retained:geometry:low:15"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell15HelpersMemoryV1.lean",
+      "bytes": 27244,
+      "sha256": "b2f7d38922379e076f07176324465ce97240255b1f38de44adb8088bd7bd37d8",
+      "kind": "generated",
+      "job": "retained:geometry:low:15"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell15Part000MemoryV1.lean",
+      "bytes": 28150,
+      "sha256": "8af9f86e440d657f729bc6bfe86096f5aa40f1ffe95823de325290cd5eb66aff",
+      "kind": "generated",
+      "job": "retained:geometry:low:15"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell15Part001MemoryV1.lean",
+      "bytes": 34193,
+      "sha256": "16875b49551da133f955555b876222888baf888188fc72f6f6dbcb6236567682",
+      "kind": "generated",
+      "job": "retained:geometry:low:15"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell15Part002MemoryV1.lean",
+      "bytes": 18803,
+      "sha256": "70dde6dfe32f25745d850318f48f7be2305171e8bd551e362f87c487c4716755",
+      "kind": "generated",
+      "job": "retained:geometry:low:15"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell15Part003MemoryV1.lean",
+      "bytes": 15259,
+      "sha256": "88bbe762d9be75c5a3702e716d013eb2956ab780bde71a19213a0853061639e2",
+      "kind": "generated",
+      "job": "retained:geometry:low:15"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell15Part004MemoryV1.lean",
+      "bytes": 41661,
+      "sha256": "251ab7822b993cd4c273fe63f876f9e8521896989601856302ec612c0bd3e227",
+      "kind": "generated",
+      "job": "retained:geometry:low:15"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell15Part005MemoryV1.lean",
+      "bytes": 26509,
+      "sha256": "65d5de7a7e1f1a3a185a2c99285bb97c7dffd1a3e557c03ba3718b61774ae906",
+      "kind": "generated",
+      "job": "retained:geometry:low:15"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell15Part006MemoryV1.lean",
+      "bytes": 9523,
+      "sha256": "82d50facc5ae19da098ed43435af5f008d4a50137ca4d5f576c502d5eebd36c0",
+      "kind": "generated",
+      "job": "retained:geometry:low:15"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell15Part007MemoryV1.lean",
+      "bytes": 26173,
+      "sha256": "6da096743e179ffa0c74a3bf4ab610ebb2ff4a109e853e8af5ede60fab04d431",
+      "kind": "generated",
+      "job": "retained:geometry:low:15"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell15Part008MemoryV1.lean",
+      "bytes": 19114,
+      "sha256": "6f1a89c07ddcce8aca4afd91c9ccbe20a7e52bf745bfe662bfc8f8617f51051c",
+      "kind": "generated",
+      "job": "retained:geometry:low:15"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell16DataMemoryV1.lean",
+      "bytes": 941,
+      "sha256": "9aac656a2eaf9b42bcd534dcd813a3e6c88fbf7bc35adcc82cc73c89bb086490",
       "kind": "generated",
       "job": "retained:geometry:low:16"
     },
     {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell16Final.lean",
+      "bytes": 2569,
+      "sha256": "a5f111f35c42fc293445d7cd020619a04b79d2b7c03bdd07a0c8e9962d09bb9f",
+      "kind": "generated",
+      "job": "retained:geometry:low:16"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell16HelpersMemoryV1.lean",
+      "bytes": 17969,
+      "sha256": "3a9d6198ff0429d8a14722d2cfa0b5e850071f992bd31e1d4e7021106d2d965c",
+      "kind": "generated",
+      "job": "retained:geometry:low:16"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell16Part000MemoryV1.lean",
+      "bytes": 18273,
+      "sha256": "3d585561cb600829e8d666adc36afdb4eb2f83d4532af88dd5296b41767bdff8",
+      "kind": "generated",
+      "job": "retained:geometry:low:16"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell16Part001MemoryV1.lean",
+      "bytes": 26240,
+      "sha256": "6ea07777a4b41dea634dd4845d0260ca6563cd445bad7390124cbdab7109b040",
+      "kind": "generated",
+      "job": "retained:geometry:low:16"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell16Part002MemoryV1.lean",
+      "bytes": 16367,
+      "sha256": "9d365cef3698f1c80e4161a0fc91ce542bdacaf5a6d22aea78ce3a691fec8381",
+      "kind": "generated",
+      "job": "retained:geometry:low:16"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell16Part003MemoryV1.lean",
+      "bytes": 7785,
+      "sha256": "185b520ab86035d396c1baf2a8b6ea58f6d0d9701a39ba674a255ebc02c86152",
+      "kind": "generated",
+      "job": "retained:geometry:low:16"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell17DataMemoryV1.lean",
+      "bytes": 928,
+      "sha256": "ccb362bde4758ba311d16d77d3ad87e5fd03ff0a170f3e6f639427d341a060cc",
+      "kind": "generated",
+      "job": "retained:geometry:low:17"
+    },
+    {
       "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell17Final.lean",
-      "bytes": 78271,
-      "sha256": "9bb0d2ac4f59b8b88e46da110041b64952b2b238df4ce5d7d56fbf6cdf57b0da",
+      "bytes": 2249,
+      "sha256": "7b813ec184c91f3fe1da0adb051cf6be60002a5dadbbaa3cbcdf54994e7260ab",
+      "kind": "generated",
+      "job": "retained:geometry:low:17"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell17HelpersMemoryV1.lean",
+      "bytes": 16807,
+      "sha256": "f8707571ef295790cac29d469cbe323aa860c6b58527c1c73e98ea13d7b9a1fe",
+      "kind": "generated",
+      "job": "retained:geometry:low:17"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell17Part000MemoryV1.lean",
+      "bytes": 19877,
+      "sha256": "fc543ccd03cce857429db339ba8bb9a0ce0784b4c148fbd2c285ce9620c76cce",
+      "kind": "generated",
+      "job": "retained:geometry:low:17"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell17Part001MemoryV1.lean",
+      "bytes": 30996,
+      "sha256": "d096e51a87d8822c7acd3060406f270c0a86f7b5db57c5b0e9beebbc8fee3381",
+      "kind": "generated",
+      "job": "retained:geometry:low:17"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell17Part002MemoryV1.lean",
+      "bytes": 10758,
+      "sha256": "bddac12dd783fae93250aa9294921ec72cfd30cc5e433b52b349cbe63ee99929",
       "kind": "generated",
       "job": "retained:geometry:low:17"
     },
@@ -1292,23 +1831,233 @@
       "job": "retained:geometry:low:18"
     },
     {
-      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell19Final.lean",
-      "bytes": 287263,
-      "sha256": "10e155ae0238f7acb0b8606e949bb4961a61871df525479b4da5731b86030501",
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell19DataMemoryV1.lean",
+      "bytes": 1032,
+      "sha256": "593281725407a1145e441175f3bccac6bb265f16ffab7b5b879c6086d796d0d5",
       "kind": "generated",
       "job": "retained:geometry:low:19"
     },
     {
-      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Final.lean",
-      "bytes": 278417,
-      "sha256": "6b4e78e1b989f35604f2f46eac6ea6d0eb2bf6ce58b81c61dc73effd4f889b9f",
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell19Final.lean",
+      "bytes": 7114,
+      "sha256": "71924243f2c49f3d33fa06830f93ae76a93a04d19a4e650e954d534fe373bc70",
+      "kind": "generated",
+      "job": "retained:geometry:low:19"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell19HelpersMemoryV1.lean",
+      "bytes": 26515,
+      "sha256": "4aafdf4a52a914cabb6c61d7d75089b980ee08ea42383e40895c129ff3fd230a",
+      "kind": "generated",
+      "job": "retained:geometry:low:19"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell19Part000MemoryV1.lean",
+      "bytes": 21926,
+      "sha256": "654b368456537250066b2165a850824a89f9678550bb01d0b7f06673ef4c3d45",
+      "kind": "generated",
+      "job": "retained:geometry:low:19"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell19Part001MemoryV1.lean",
+      "bytes": 35988,
+      "sha256": "863756cc2efc2bfa34bfc9e3ee754e6b05fe6c8b4c5ddd0d6022cbf406fc87b7",
+      "kind": "generated",
+      "job": "retained:geometry:low:19"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell19Part002MemoryV1.lean",
+      "bytes": 34749,
+      "sha256": "7fba192b49db16fa998ff6519d0b5d7fd5c73b379e07fc71419ba71dea0651d9",
+      "kind": "generated",
+      "job": "retained:geometry:low:19"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell19Part003MemoryV1.lean",
+      "bytes": 23076,
+      "sha256": "5b0bc42e52300e5bcd2625b18bd8366b04b402621aa89e36bbcd34ae017c66a3",
+      "kind": "generated",
+      "job": "retained:geometry:low:19"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell19Part004MemoryV1.lean",
+      "bytes": 32154,
+      "sha256": "b824272596204f5cddbde21ecabfdcaa593dfa5dff3b68bb201a4072d3197fcf",
+      "kind": "generated",
+      "job": "retained:geometry:low:19"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell19Part005MemoryV1.lean",
+      "bytes": 28802,
+      "sha256": "1c47968acd0a26cc23bf88c4fd507418bf62b196ee52ae8ee848a2a6e3ce4bdd",
+      "kind": "generated",
+      "job": "retained:geometry:low:19"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell19Part006MemoryV1.lean",
+      "bytes": 16491,
+      "sha256": "76cb0dcd58ef8895852a4ca96c3b639da90d58db36dd6f4c1b8d166e423acea7",
+      "kind": "generated",
+      "job": "retained:geometry:low:19"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell19Part007MemoryV1.lean",
+      "bytes": 30280,
+      "sha256": "566fd38f14720717e1280751dac27c0d9a38fcfe72acda9664f0f66faa302d47",
+      "kind": "generated",
+      "job": "retained:geometry:low:19"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell19Part008MemoryV1.lean",
+      "bytes": 28046,
+      "sha256": "57381e8411b928caa23296c1a278c1a8332de140ea415a0b8bfdd86879665c00",
+      "kind": "generated",
+      "job": "retained:geometry:low:19"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1DataMemoryV1.lean",
+      "bytes": 1054,
+      "sha256": "aeb1cb20e8682b4b43887c7e5345f548a8572b04540dfa28f4cd50979299d78e",
       "kind": "generated",
       "job": "retained:geometry:low:1"
     },
     {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Final.lean",
+      "bytes": 9945,
+      "sha256": "6c439f8d56f4761365416f38dd9aedf2c4ebfa38eb09820a8ad83ab2affd2777",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1HelpersMemoryV1.lean",
+      "bytes": 28988,
+      "sha256": "ea5eabf7be9ec191528f02c8fd155e3dc971282e87b126c9bbed8620b6d83a49",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Part000MemoryV1.lean",
+      "bytes": 17480,
+      "sha256": "9a0aa2e8774423ffbe3b20c5d725698f51e307e399884913cf05cd71b4461dd5",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Part001MemoryV1.lean",
+      "bytes": 10818,
+      "sha256": "c3958a57924bcccfc7b70c77483855210659196955973d8bc63a5ec7ca9ceaec",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Part002MemoryV1.lean",
+      "bytes": 25991,
+      "sha256": "941b6cdb6b6214b2f699228d39629935a482d94ebf99b83e0c8e1d86dd695c88",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Part003MemoryV1.lean",
+      "bytes": 23124,
+      "sha256": "1d2d1f0014dc7846e64d853bcb12c44eec0d456f283f3d1a4c66751285a1c72f",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Part004MemoryV1.lean",
+      "bytes": 23898,
+      "sha256": "0c2368478095e955ac4e8cf485c1dd071a97c13f68b2ab3ee617fce988e00725",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Part005MemoryV1.lean",
+      "bytes": 23203,
+      "sha256": "56608e20778990cd2c956ef60e148ca57658111ad88bdc2d52ef926d95dd7c59",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Part006MemoryV1.lean",
+      "bytes": 12700,
+      "sha256": "00a70baf817adece7eef7f09c69ee82ecd8b52130f00e1888c13dc8b2ced194e",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Part007MemoryV1.lean",
+      "bytes": 18353,
+      "sha256": "6ce9350a150ddc5e0b8884fb68f39317ac7deb9b9dea38a78b17e3f8eaeb62c7",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Part008MemoryV1.lean",
+      "bytes": 26047,
+      "sha256": "e5b35b00444fbdd48e222e8f79ef3245d7d15d006091c3bcd29d74cb812cdc92",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Part009MemoryV1.lean",
+      "bytes": 18046,
+      "sha256": "2ed0391145a334c3643f8ac209bf1fb0f0b4a05675fd4cd4b145a22678654f2e",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Part010MemoryV1.lean",
+      "bytes": 30949,
+      "sha256": "d3026d724c5ef3251465251bfb78a1e4df5dc1ae4e99d0fc9606bb2af97cf6e1",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell1Part011MemoryV1.lean",
+      "bytes": 12767,
+      "sha256": "a72b90fb6fe45358debc16de2aee26f70d704458ec9e493d9b0e2148de86cefd",
+      "kind": "generated",
+      "job": "retained:geometry:low:1"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell20DataMemoryV1.lean",
+      "bytes": 908,
+      "sha256": "dd6860b5a7f62a538c0fae784076808f9139f1898e8d712e5ddd6622d1c33226",
+      "kind": "generated",
+      "job": "retained:geometry:low:20"
+    },
+    {
       "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell20Final.lean",
-      "bytes": 79939,
-      "sha256": "3cc1e9e6d13abafe88ed68b8336b26f7591b78428564a98973418dbb96d1eda9",
+      "bytes": 2247,
+      "sha256": "471e10e8a6652748eae004271bb7f86cb897ec0f571a1bf5a42d52ccd0bdea50",
+      "kind": "generated",
+      "job": "retained:geometry:low:20"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell20HelpersMemoryV1.lean",
+      "bytes": 17154,
+      "sha256": "1258412066a70df226a6512fa6badf5883796534ce06b9f778aace98335a3cf7",
+      "kind": "generated",
+      "job": "retained:geometry:low:20"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell20Part000MemoryV1.lean",
+      "bytes": 20349,
+      "sha256": "4298435e8a808c4a4750cf03af375b5f6d571b2f67acb095113903ad3976ae9f",
+      "kind": "generated",
+      "job": "retained:geometry:low:20"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell20Part001MemoryV1.lean",
+      "bytes": 31645,
+      "sha256": "006bedd316d6e0ef0cf5bb294f25ed19cf8d45bc3cb37099f36ba7b02a7ea674",
+      "kind": "generated",
+      "job": "retained:geometry:low:20"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell20Part002MemoryV1.lean",
+      "bytes": 10971,
+      "sha256": "55585b009f2adc6a93bae25b6eb20a19fe8f715f54bb1d70c93621fe18870d38",
       "kind": "generated",
       "job": "retained:geometry:low:20"
     },
@@ -1327,9 +2076,100 @@
       "job": "retained:geometry:low:3"
     },
     {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4DataMemoryV1.lean",
+      "bytes": 1035,
+      "sha256": "def81a773cfe110d62755a4168614eff64b7a3b0ec867241f546b3be848d4f25",
+      "kind": "generated",
+      "job": "retained:geometry:low:4"
+    },
+    {
       "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4Final.lean",
-      "bytes": 272300,
-      "sha256": "cf0cbd7b1458c2339568a40c4fb0048797fe23649e531a9e3cf7cf9c861db3c7",
+      "bytes": 9601,
+      "sha256": "8fdd2a1d681a98cacd3c1495c26864c31cb826372ffe77dda12203cbe4e521b8",
+      "kind": "generated",
+      "job": "retained:geometry:low:4"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4HelpersMemoryV1.lean",
+      "bytes": 29324,
+      "sha256": "574e08491bf7c9d567a0164615812b29d37a4874c660d0b6fd77c327bf82727d",
+      "kind": "generated",
+      "job": "retained:geometry:low:4"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4Part000MemoryV1.lean",
+      "bytes": 10459,
+      "sha256": "b017d649cae7fab785ef9b7961b58bbd79ee537002cebc4d305b52dd3cb83b99",
+      "kind": "generated",
+      "job": "retained:geometry:low:4"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4Part001MemoryV1.lean",
+      "bytes": 12549,
+      "sha256": "d7b1e9ff0db70848861fd59925f24c8c0d0c2973a33b3d6adc5c91d3e23cc9d9",
+      "kind": "generated",
+      "job": "retained:geometry:low:4"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4Part002MemoryV1.lean",
+      "bytes": 19589,
+      "sha256": "e996422c93fbc863365d717d83d3529280d8a8f0d5124babb345f567d990f4d6",
+      "kind": "generated",
+      "job": "retained:geometry:low:4"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4Part003MemoryV1.lean",
+      "bytes": 29118,
+      "sha256": "b467dc33090b8dd47f69809fa1888b4c0c084b4dbba11e7880e5c814efaf0256",
+      "kind": "generated",
+      "job": "retained:geometry:low:4"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4Part004MemoryV1.lean",
+      "bytes": 30770,
+      "sha256": "21b0876f92044f074c28cde99de84cb84d2bc4f1b0aee3e05e7d46000f33368d",
+      "kind": "generated",
+      "job": "retained:geometry:low:4"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4Part005MemoryV1.lean",
+      "bytes": 24401,
+      "sha256": "37f3f20414e1dd8919694d8e8a722d621ab3c1b77dfdce01944f4379ad5a5222",
+      "kind": "generated",
+      "job": "retained:geometry:low:4"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4Part006MemoryV1.lean",
+      "bytes": 15048,
+      "sha256": "6dc21f46e56cf3b17872516ec622f9a384277a87b0d7aac32b6fc2f27247ffa7",
+      "kind": "generated",
+      "job": "retained:geometry:low:4"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4Part007MemoryV1.lean",
+      "bytes": 23333,
+      "sha256": "19a48e767c606f21673e2d9e87a7f7a1e8c53ba9e0d9f98471890cd93b7588e8",
+      "kind": "generated",
+      "job": "retained:geometry:low:4"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4Part008MemoryV1.lean",
+      "bytes": 20393,
+      "sha256": "9e5dfe5468bbca9881eb4f7477cd4b816af90cb7e129c0fcf7f460c23f571722",
+      "kind": "generated",
+      "job": "retained:geometry:low:4"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4Part009MemoryV1.lean",
+      "bytes": 10189,
+      "sha256": "fb20f8295084632b0eb06234699f1a443a066d39ae5db412b1f760643763cdb7",
+      "kind": "generated",
+      "job": "retained:geometry:low:4"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell4Part010MemoryV1.lean",
+      "bytes": 39372,
+      "sha256": "501da8d074515f022ce287928957a72c22b8e6e8d52b9fa6c05136b572c257ee",
       "kind": "generated",
       "job": "retained:geometry:low:4"
     },
@@ -1348,16 +2188,86 @@
       "job": "retained:geometry:low:6"
     },
     {
-      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell7Final.lean",
-      "bytes": 96112,
-      "sha256": "92a272be927524e9e927fee406813f01ab782f80231a1d96b1bf98c0d64a1336",
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell7DataMemoryV1.lean",
+      "bytes": 937,
+      "sha256": "1dc3d9af8ca753ce11b67b27d45171f17b449943373e6ad4f6103aeb6ed8abaf",
       "kind": "generated",
       "job": "retained:geometry:low:7"
     },
     {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell7Final.lean",
+      "bytes": 2588,
+      "sha256": "536854584a40b6264ce035a33c99b1c53fe556387ee2f35b3ed8a6b20bcf317e",
+      "kind": "generated",
+      "job": "retained:geometry:low:7"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell7HelpersMemoryV1.lean",
+      "bytes": 18379,
+      "sha256": "c7087dcb67a7cdd9d55456de40e0593fbd61ef1213fe4d61b7d89479eea18114",
+      "kind": "generated",
+      "job": "retained:geometry:low:7"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell7Part000MemoryV1.lean",
+      "bytes": 15179,
+      "sha256": "2b4112bab3fe2a2945c86bd1ba0c425f12908ec82b48d3567583700ced59d051",
+      "kind": "generated",
+      "job": "retained:geometry:low:7"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell7Part001MemoryV1.lean",
+      "bytes": 15630,
+      "sha256": "9c6a1ea2b327773c8ce9199326d207a98e553a6785e6e20dc4b871bcc87ec349",
+      "kind": "generated",
+      "job": "retained:geometry:low:7"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell7Part002MemoryV1.lean",
+      "bytes": 32977,
+      "sha256": "177a577f963ef483a39c7a3e7bcaae145195a60095a7f719d4fa89a461956bfd",
+      "kind": "generated",
+      "job": "retained:geometry:low:7"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell7Part003MemoryV1.lean",
+      "bytes": 14412,
+      "sha256": "ea96a6ff057823a7d482ec9ea5261242476f2467b108efad84344533c3209595",
+      "kind": "generated",
+      "job": "retained:geometry:low:7"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell8DataMemoryV1.lean",
+      "bytes": 925,
+      "sha256": "fd1a8b40bc8d3ce9b404368737f139369af7b76452ca364026abb385ef482fc8",
+      "kind": "generated",
+      "job": "retained:geometry:low:8"
+    },
+    {
       "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell8Final.lean",
-      "bytes": 90579,
-      "sha256": "333c5e2473e810ff5243dbd8b2e0c02eaa3739137ea161c35c89bbb9c5645791",
+      "bytes": 1969,
+      "sha256": "57f31257a90ddd5b5b4e259a4c8039dc564f621fdebb07ec0352394d29896ff8",
+      "kind": "generated",
+      "job": "retained:geometry:low:8"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell8HelpersMemoryV1.lean",
+      "bytes": 21254,
+      "sha256": "f36e4e6b3c156cb15a6d884fedd2642d1e099aacaa0142447edf0293a4847a2e",
+      "kind": "generated",
+      "job": "retained:geometry:low:8"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell8Part000MemoryV1.lean",
+      "bytes": 33576,
+      "sha256": "db78e344fd1d34b6ab7ba6b3c4f2881ed12fc23f38f302ccc769cfd443089eae",
+      "kind": "generated",
+      "job": "retained:geometry:low:8"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell8Part001MemoryV1.lean",
+      "bytes": 35523,
+      "sha256": "a345ce361a16ca7ad27296a72fa7d33d5ccbc3805882fc26d344e85a4f790827",
       "kind": "generated",
       "job": "retained:geometry:low:8"
     },
@@ -1370,8 +2280,8 @@
     },
     {
       "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9FinalSplitV1.lean",
-      "bytes": 6043,
-      "sha256": "7488dc26991fabe9510d5bf9127c210270bc0e1e92d28f9a69b760d34880fdff",
+      "bytes": 13689,
+      "sha256": "7130ae3540e8e1042b5968f372e4489758494839bada101cf4aeafb43eb0090d",
       "kind": "generated",
       "job": "retained:geometry:low:9"
     },
@@ -1383,9 +2293,23 @@
       "job": "retained:geometry:low:9"
     },
     {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part000MemoryV1.lean",
+      "bytes": 21704,
+      "sha256": "e7dbbc2f80dea2b36d62b211bf2399333865ddb6c12f9adf4e7add30581dddfb",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
       "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part000SplitV1.lean",
       "bytes": 21698,
       "sha256": "f345a19d76c07b8c8c9741d08cbdeab957c1a30380d27b5288ec854ead614892",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part001MemoryV1.lean",
+      "bytes": 9235,
+      "sha256": "f7d79f961b1c9668845b25c4afd7c551debfa8fae4121f35ff6a83b50887a959",
       "kind": "generated",
       "job": "retained:geometry:low:9"
     },
@@ -1397,9 +2321,23 @@
       "job": "retained:geometry:low:9"
     },
     {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part002MemoryV1.lean",
+      "bytes": 20303,
+      "sha256": "5ab183ab3111e59ea092c7d96bfe2bd4f6ba6d49af614e0a6760052dca5dc542",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
       "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part002SplitV1.lean",
       "bytes": 88077,
       "sha256": "8df15068177cb1577ce64d9f4ed53e3aa569619050b7e89c48815e33d973eaf5",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part003MemoryV1.lean",
+      "bytes": 41159,
+      "sha256": "634c310f46dfb3576c1c6c995ad13949130897f043a472d720c429df89cdb5d3",
       "kind": "generated",
       "job": "retained:geometry:low:9"
     },
@@ -1411,9 +2349,23 @@
       "job": "retained:geometry:low:9"
     },
     {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part004MemoryV1.lean",
+      "bytes": 13947,
+      "sha256": "42113b2abd8aa1746c9ba6530ddf9c62b518bfbdd973af30df5b9aa4eae973c2",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
       "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part004SplitV1.lean",
       "bytes": 53843,
       "sha256": "8a1789cd04f837fcb072c7cf777d68217bc1d1b4a47f53afc0bedda86c796626",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part005MemoryV1.lean",
+      "bytes": 20859,
+      "sha256": "ac6729e4640400f1f5e531985d13c6895025fa13f55e5c1164a36450521fc3d5",
       "kind": "generated",
       "job": "retained:geometry:low:9"
     },
@@ -1425,6 +2377,13 @@
       "job": "retained:geometry:low:9"
     },
     {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part006MemoryV1.lean",
+      "bytes": 39114,
+      "sha256": "6656e4b321c20269ca2b98a50d6e6d3cad1855f9fe9894163d12bd48f787f9aa",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
       "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part006SplitV1.lean",
       "bytes": 43730,
       "sha256": "e8de4c0c4929b7a660ed8d4073b834c1fe38bf2d58adb65a284c16d381156f50",
@@ -1432,9 +2391,86 @@
       "job": "retained:geometry:low:9"
     },
     {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part007MemoryV1.lean",
+      "bytes": 24776,
+      "sha256": "0f50247007e8dc9c063b8bc904225a846bb175fff582b631a03ed408a82d1224",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
       "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part007SplitV1.lean",
       "bytes": 55816,
       "sha256": "a5cc94a32f3e62319c9c3262a43fd43466b1bfd69ca2cbf3ddaef8c8d4404655",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part008MemoryV1.lean",
+      "bytes": 27778,
+      "sha256": "68c036c37ed255c361720da183b3864875b10143da319d04d7701fd5dc39001a",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part009MemoryV1.lean",
+      "bytes": 9185,
+      "sha256": "5849b7e26575ecd136944647a13a80d31e9f078e6865b2a94b23709a222997a2",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part010MemoryV1.lean",
+      "bytes": 40928,
+      "sha256": "8d2e0d40d80ff3a2ca3b019451d529b2451dd0bd0c9dc9658b4ccb6f551da1e4",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part011MemoryV1.lean",
+      "bytes": 5896,
+      "sha256": "53abd6c8406743f644771c7ac715a53efbfdd00565c03e47a20ca89514b20180",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part012MemoryV1.lean",
+      "bytes": 3487,
+      "sha256": "015dbdacac819b1a63c64b3bff6d2488952db6ace996bdf6722ce1c0e850b224",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part013MemoryV1.lean",
+      "bytes": 47244,
+      "sha256": "aaba942474b40188a83e19f8066f32aaea8a3f4a07e065e53bc4ef1cb1d83de3",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part014MemoryV1.lean",
+      "bytes": 19790,
+      "sha256": "f89cdfdc85e4492d499dd7c9c6859c8df35a2f63e0bf0afac38d3bb4995674cb",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part015MemoryV1.lean",
+      "bytes": 25352,
+      "sha256": "747c8b46f4fe493822aeb78cac8265c3b705c59827fe7628c92c9ce103656d74",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part016MemoryV1.lean",
+      "bytes": 22785,
+      "sha256": "fd96fd0e6f5f4ebc1cb0d7ae58ece41ef1de0dea3102b6586cb7bc6139c78690",
+      "kind": "generated",
+      "job": "retained:geometry:low:9"
+    },
+    {
+      "path": "HlawkaSchatten/AboveExponent/Checks/MainGeometryFinal/LowCell9Part017MemoryV1.lean",
+      "bytes": 33989,
+      "sha256": "95d40e1c9784421661ee72003c0e0a219549a3f6755a4fa85be6ded1943564fd",
       "kind": "generated",
       "job": "retained:geometry:low:9"
     },
@@ -8343,7 +9379,7 @@
     {
       "path": "README.md",
       "bytes": 1833,
-      "sha256": "320e5482f4e854b229ce45766c595da96e76f667c59c8ddbdca96ec41083d6b7"
+      "sha256": "a0de361d62372c83235e257afa1d9a21b64e9dc7ee038807c3719827c4e2e402"
     },
     {
       "path": "below-split/README.md",
@@ -8428,7 +9464,7 @@
     {
       "path": "reproduce.py",
       "bytes": 7807,
-      "sha256": "0a1b73f1fad5741e8cc3fafba16ed8472d716379d72ed6b5a0f9a48238eed778"
+      "sha256": "9c79d39f99fa6c96dbc816543e1887c17c18b0d1646f181c883a1f22d120d7ca"
     },
     {
       "path": "retained/README.md",
@@ -8467,13 +9503,18 @@
     },
     {
       "path": "retained/families.py",
-      "bytes": 4584,
-      "sha256": "97f5f8852a528ef084f1f5b5280d6ea4042f629e556c69116ea2c9c99b75e4aa"
+      "bytes": 5137,
+      "sha256": "e51582e308369e20a446594d59103c298f822ce95e43ec2f775f6962dacb308e"
     },
     {
       "path": "retained/geometry-inputs.json",
       "bytes": 1171,
       "sha256": "43f4943d429cd44d218e19f3b2fda5079bd3b5a368d28b3d261d6f3eadab8502"
+    },
+    {
+      "path": "retained/geometry-memory.json",
+      "bytes": 610,
+      "sha256": "b2fa9b99a000016651ba94ed2793520cebec3f4b3d0c71b064670fc7b1bcc4b8"
     },
     {
       "path": "retained/high-inputs.json",
@@ -8532,8 +9573,8 @@
     },
     {
       "path": "retained/integrity.json",
-      "bytes": 3511,
-      "sha256": "c9e04ce93754230b94e20e2437289229ce421cc432aad90d21e15e26a4f15c69"
+      "bytes": 3707,
+      "sha256": "7885fed5cca8b4c5ae020af2bb2322f2e78c0c516863c24adc1ee0ed05d884b8"
     },
     {
       "path": "retained/local-semantic-inputs.json",
@@ -8612,13 +9653,13 @@
     },
     {
       "path": "retained/retained-catalog.json",
-      "bytes": 85503,
-      "sha256": "2b27b6e72689a38063fc634f3b00dbe139b6ee229ec71f327cea690254aa5740"
+      "bytes": 141635,
+      "sha256": "f5d6ef28f6a6bcda54f9542fc924925370dbca956efb4a8786c51c54ff7f5651"
     },
     {
       "path": "retained/retained_reproduction.py",
       "bytes": 4876,
-      "sha256": "4796663a984b602faa1d191c74cdf305036c55f0f5e5c52a5c3b1d7ba43c742a"
+      "sha256": "1d5d5002dcae340262c8ce53d337cb5d9ffa0647feb770a677a924f56539cfca"
     },
     {
       "path": "retained/source_io.py",
@@ -8629,6 +9670,11 @@
       "path": "retained/split_geometry.py",
       "bytes": 4292,
       "sha256": "9bb60afa032d2c756364b464eb20c2fb34edddad4e4668e22ee20fd7359b387e"
+    },
+    {
+      "path": "retained/split_geometry_memory.py",
+      "bytes": 4977,
+      "sha256": "ed59b032f63e05a1749279ac9838e16c7e795656b396d282444a9336b640efcd"
     },
     {
       "path": "uniform/README.md",
