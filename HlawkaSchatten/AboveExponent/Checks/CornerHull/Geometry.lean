@@ -162,7 +162,7 @@ theorem extreme_active_triple (rows : List Row) (x : R3)
     have hz := congrFun he 2
     apply hbd
     simp [Z3.real,Z3.cross] at hz
-    simp only [linear,d,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two]
+    simp [linear,d]
     nlinarith
   obtain ⟨c,hc,hcx,hcd⟩ := active_detects rows x hx (a.normal.cross b.normal).real hcross
   refine ⟨a,ha,b,hb,c,hc,?_,hax,hbx,hcx⟩
@@ -212,7 +212,7 @@ theorem checked_extreme_is_listed (rows : List Row) (points : List QPoint)
     have hy0 := hy 0
     have hy1 := hy 1
     have hy2 := hy 2
-    simp only [Z3.real,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two] at hy0 hy1 hy2
+    simp [Z3.real] at hy0 hy1 hy2
     have hident : (determinant a b c:ℝ) *
         ((r.normal.dot (numerator a b c):ℤ)-r.bound*determinant a b c) =
         (determinant a b c:ℝ)^2*(linear r x-r.bound) := by
@@ -242,7 +242,7 @@ theorem checked_mem_convexHull (rows : List Row) (points : List QPoint)
     intro y hy
     obtain ⟨v,hv,rfl⟩ := checked_extreme_is_listed rows points hc y hy
     obtain ⟨i,hi⟩ := List.mem_iff_get.mp hv
-    exact ⟨i,by simp [V,hi]⟩
+    exact ⟨i,congrArg QPoint.real hi⟩
   have hcHull : IsClosed (convexHull ℝ (range V)) :=
     (Set.finite_range V).isClosed_convexHull ℝ
   have hin : poly rows ⊆ convexHull ℝ (range V) := by

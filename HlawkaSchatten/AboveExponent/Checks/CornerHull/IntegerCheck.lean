@@ -45,14 +45,14 @@ def numerator (a b c : Row) : Z3 :=
 
 def outside (d : ℤ) (y : Z3) (r : Row) : Bool :=
   decide (d * (r.normal.dot y - r.bound*d) < 0)
-def matches (d : ℤ) (y : Z3) (v : QPoint) : Bool :=
+def pointMatch (d : ℤ) (y : Z3) (v : QPoint) : Bool :=
   decide (y.x*v.den.x=d*v.num.x ∧ y.y*v.den.y=d*v.num.y ∧ y.z*v.den.z=d*v.num.z)
 
 /-- A singular triple, an infeasible intersection, or a listed point. -/
 def cornerPass (rows : List Row) (points : List QPoint) (a b c : Row) : Bool :=
   let d := determinant a b c
   let y := numerator a b c
-  decide (d=0) || rows.any (outside d y) || points.any (matches d y)
+  decide (d=0) || rows.any (outside d y) || points.any (pointMatch d y)
 
 def pairCheck (f : Row → Row → Bool) : List Row → Bool
   | [] => true
@@ -82,8 +82,8 @@ theorem outside_neg (d : ℤ) (y : Z3) (r : Row) : outside (-d) y.neg r = outsid
   have h : (-d)*(r.normal.dot y.neg-r.bound*(-d)) = d*(r.normal.dot y-r.bound*d) := by
     simp only [Z3.dot,Z3.neg]; ring
   simp only [outside,h]
-theorem matches_neg (d : ℤ) (y : Z3) (v : QPoint) : matches (-d) y.neg v = matches d y v := by
-  simp only [matches,Z3.neg,neg_mul,neg_inj]
+theorem pointMatch_neg (d : ℤ) (y : Z3) (v : QPoint) : pointMatch (-d) y.neg v = pointMatch d y v := by
+  simp only [pointMatch,Z3.neg,neg_mul,neg_inj]
 theorem cornerPass_rotate (rows points) (a b c : Row) :
     cornerPass rows points b c a = cornerPass rows points a b c := by
   simp only [cornerPass,determinant_rotate a b c,numerator_rotate a b c]
@@ -92,9 +92,9 @@ theorem cornerPass_swap (rows points) (a b c : Row) :
   have ho : outside (-(determinant a b c)) (numerator a b c).neg =
       outside (determinant a b c) (numerator a b c) :=
     funext fun r => outside_neg _ _ r
-  have hm : matches (-(determinant a b c)) (numerator a b c).neg =
-      matches (determinant a b c) (numerator a b c) :=
-    funext fun v => matches_neg _ _ v
+  have hm : pointMatch (-(determinant a b c)) (numerator a b c).neg =
+      pointMatch (determinant a b c) (numerator a b c) :=
+    funext fun v => pointMatch_neg _ _ v
   simp only [cornerPass,determinant_swap a b c,numerator_swap a b c,neg_eq_zero,
     ho,hm]
 theorem cornerPass_repeat (rows points) (a b : Row) :
