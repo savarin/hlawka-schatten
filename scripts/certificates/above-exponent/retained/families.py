@@ -18,32 +18,14 @@ def geometry_inputs():
 
 
 def emit_geometry(output, family, cell):
-    from render_geometry import geometry_source
-    from render_low0 import low0_source
-    from split_geometry import split_low9_source
+    from render_hulls import corner_hull_source
     output = new_output(output)
     data = geometry_inputs()[family][cell]
-    if (family, cell) == ('low', 0):
-        outputs = {'LowCell0V4.lean': low0_source(data)}
-    else:
-        text = geometry_source(data)
-        outputs = (split_low9_source(text) if (family, cell) == ('low', 9)
-                   else {family.title() + f'Cell{cell}Final.lean': text})
-    config_path=HERE/'geometry-memory.json'
-    if config_path.exists():
-        config=json.loads(config_path.read_text())
-        assert config['format']==1 and config['max_nodes']==100
-        if [family,cell] in config['cells']:
-            from split_geometry_memory import memory_geometry_outputs
-            raw=outputs['LowCell0V4.lean'] if (family,cell)==('low',0) else text
-            filename='LowCell0V4.lean' if (family,cell)==('low',0) else family.title()+f'Cell{cell}Final.lean'
-            outputs=memory_geometry_outputs(raw,filename)
-    for name, text in outputs.items():
-        write(output, 'MainGeometryFinal/' + name, text)
+    title = {'low':'Low', 'floor':'Floor', 'peaks':'Peak'}[family]
+    write(output, f'Main{title}Hulls/Cell{cell:03d}.lean', corner_hull_source(data))
 
 
 def emit_misc(output):
-    from render_hulls import low_hull_source, floor_hull_source, peak_hull_source
     from render_high import higher_nodes_source
     from render_curve import curve_data_source, curve_row_source, curve_all_source
     from render_corner import corner_source
@@ -54,12 +36,6 @@ def emit_misc(output):
     from render_dispatch import dispatch_source
     from emit_main import main_rows
     output = new_output(output)
-    for family, directory, renderer in [
-        ('low', 'MainLowHulls', low_hull_source),
-        ('floor', 'MainFloorHulls', floor_hull_source),
-        ('peaks', 'MainPeakHulls', peak_hull_source)]:
-        for item in geometry_inputs()[family]:
-            write(output, f'{directory}/Cell{item["cell"]:03d}.lean', renderer(item))
     pin = json.loads((HERE / 'high-inputs.json').read_text())
     path = HERE / pin['path']
     assert hashlib.sha256(path.read_bytes()).hexdigest() == pin['sha256']

@@ -86,7 +86,7 @@ def verify_catalog(root):
             assert {k: expected[key][k] for k in ['bytes', 'sha256']} == {
                 k: row[k] for k in ['bytes', 'sha256']}
     assert generated == local_generated
-    assert len(generated) == 698
+    assert len(generated) == 505
     tools = catalog['tools']
     assert len({r['path'] for r in tools}) == len(tools)
     actual_tools = files_under(HERE)
