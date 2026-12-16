@@ -86,7 +86,7 @@ theorem matches_neg (d : ℤ) (y : Z3) (v : QPoint) : matches (-d) y.neg v = mat
   simp only [matches,Z3.neg,neg_mul,neg_inj]
 theorem cornerPass_rotate (rows points) (a b c : Row) :
     cornerPass rows points b c a = cornerPass rows points a b c := by
-  simp only [cornerPass,determinant_rotate,numerator_rotate]
+  simp only [cornerPass,determinant_rotate a b c,numerator_rotate a b c]
 theorem cornerPass_swap (rows points) (a b c : Row) :
     cornerPass rows points a c b = cornerPass rows points a b c := by
   have ho : outside (-(determinant a b c)) (numerator a b c).neg =
@@ -95,7 +95,7 @@ theorem cornerPass_swap (rows points) (a b c : Row) :
   have hm : matches (-(determinant a b c)) (numerator a b c).neg =
       matches (determinant a b c) (numerator a b c) :=
     funext fun v => matches_neg _ _ v
-  simp only [cornerPass,determinant_swap,numerator_swap,neg_eq_zero,
+  simp only [cornerPass,determinant_swap a b c,numerator_swap a b c,neg_eq_zero,
     ho,hm]
 theorem cornerPass_repeat (rows points) (a b : Row) :
     cornerPass rows points a a b = true ∧ cornerPass rows points a b a = true ∧
@@ -113,13 +113,13 @@ private theorem pairCheck_sound (f : Row → Row → Bool)
   | nil => simp
   | cons a as ih =>
     intro hc
-    simp only [pairCheck,Bool.and_eq_true] at hc
+    simp only [pairCheck,Bool.and_eq_true_iff] at hc
     intro b hb c hcc
-    rcases List.mem_cons.mp hb with rfl|hb
-    · rcases List.mem_cons.mp hcc with rfl|hcc
+    rcases (List.mem_cons.mp hb).imp_left Eq.symm with rfl|hb
+    · rcases (List.mem_cons.mp hcc).imp_left Eq.symm with rfl|hcc
       · exact hr a
       · exact List.all_eq_true.mp hc.1 c hcc
-    · rcases List.mem_cons.mp hcc with rfl|hcc
+    · rcases (List.mem_cons.mp hcc).imp_left Eq.symm with rfl|hcc
       · rw [hs]; exact List.all_eq_true.mp hc.1 b hb
       · exact ih hc.2 b hb c hcc
 
@@ -132,14 +132,14 @@ theorem tripleCheck_sound (rows points) (as : List Row)
   | nil => simp
   | cons d as ih =>
     intro hc
-    simp only [tripleCheck,Bool.and_eq_true] at hc
+    simp only [tripleCheck,Bool.and_eq_true_iff] at hc
     have hp := pairCheck_sound (cornerPass rows points d)
       (fun a b => cornerPass_swap rows points d b a)
       (fun a => (cornerPass_repeat rows points a d).2.2) as hc.1
     intro a ha b hb c hcc
-    rcases List.mem_cons.mp ha with rfl|ha <;>
-      rcases List.mem_cons.mp hb with rfl|hb <;>
-      rcases List.mem_cons.mp hcc with rfl|hcc
+    rcases (List.mem_cons.mp ha).imp_left Eq.symm with rfl|ha <;>
+      rcases (List.mem_cons.mp hb).imp_left Eq.symm with rfl|hb <;>
+      rcases (List.mem_cons.mp hcc).imp_left Eq.symm with rfl|hcc
     · exact (cornerPass_repeat rows points d d).1
     · exact (cornerPass_repeat rows points d c).1
     · exact (cornerPass_repeat rows points d b).2.1

@@ -41,6 +41,7 @@ def cornerPoints : List QPoint := [
 
 private theorem box_caps : CapCert cornerRows := by
   refine ⟨_,_,_,_,_,_,_,rfl,?_⟩
+  unfold AxisCaps
   decide +kernel
 
 set_option maxRecDepth 32768 in
@@ -50,6 +51,8 @@ private theorem corners_checked : cornerCheck cornerRows cornerPoints=true := by
 
 private theorem payload_points (v : Fin 10) (j : Fin 3) :
     (cornerPoints.get v).real j=((lowCellPayload010.parameters v).point j:ℝ) := by
+  change (cornerPoints.get v).real j=
+    (((![HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell010.params0, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell010.params1, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell010.params2, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell010.params3, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell010.params4, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell010.params5, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell010.params6, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell010.params7, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell010.params8, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell010.params9] : Fin 10 → LowParameters) v).point j:ℝ)
   fin_cases v <;> fin_cases j <;>
     norm_num [cornerPoints,QPoint.real,lowCellPayload010,
       HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell010.params0,
@@ -84,11 +87,14 @@ theorem hull (a b m : ℝ)
     intro r hr
     simp only [cornerRows,List.mem_cons,List.not_mem_nil,or_false] at hr
     rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>
-      norm_num [linear] <;> nlinarith [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12]
+      norm_num [linear] <;> linarith [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12]
   obtain ⟨w,hw,hsum,hpoint⟩ :=
     cover_of_corners cornerRows cornerPoints box_caps corners_checked (![a,b,m]:R3) hx
   refine ⟨w,hw,hsum,?_⟩
+  change ∀j : Fin 3,(∑i : Fin 10,w i*((lowCellPayload010.parameters i).point j:ℝ))=
+    (![a,b,m]:R3) j
   intro j
-  simpa only [payload_points] using hpoint j
+  have hp : (∑i : Fin 10,w i*(cornerPoints.get i).real j)=(![a,b,m]:R3) j := hpoint j
+  simpa only [payload_points] using hp
 
 end HlawkaSchatten.AboveExponent.Checks.MainLowHulls.Cell010

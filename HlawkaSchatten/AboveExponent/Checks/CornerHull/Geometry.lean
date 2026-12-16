@@ -43,7 +43,8 @@ theorem poly_closed (rows : List Row) : IsClosed (poly rows) := by
   have h : poly rows = ⋂r∈rows,{x : R3 | (r.bound:ℝ)≤linear r x} := by
     ext x; simp [poly]
   rw [h]
-  exact isClosed_biInter fun r _ => isClosed_le continuous_const (by unfold linear; fun_prop)
+  exact isClosed_iInter fun r => isClosed_iInter fun _ =>
+    isClosed_le continuous_const (by unfold linear; fun_prop)
 theorem poly_convex (rows : List Row) : Convex ℝ (poly rows) := by
   intro x hx y hy a b ha hb hab r hr
   have hx' := hx r hr
@@ -193,8 +194,8 @@ private theorem matched_coordinate (D Y n d : ℤ) (x : ℝ) (hD : D≠0) (hd : 
 theorem checked_extreme_is_listed (rows : List Row) (points : List QPoint)
     (hc : cornerCheck rows points=true) (x : R3)
     (hx : x∈(poly rows).extremePoints ℝ) : ∃v∈points,x=v.real := by
-  have hvalid : points.all QPoint.valid=true := (Bool.and_eq_true.mp hc).1
-  have htrip := tripleCheck_sound rows points rows (Bool.and_eq_true.mp hc).2
+  have hvalid : points.all QPoint.valid=true := (Bool.and_eq_true_iff.mp hc).1
+  have htrip := tripleCheck_sound rows points rows (Bool.and_eq_true_iff.mp hc).2
   obtain ⟨a,ha,b,hb,c,hc',hd,hax,hbx,hcx⟩ := extreme_active_triple rows x hx
   have hp := htrip a ha b hb c hc'
   have hy := numerator_active a b c x hax hbx hcx
