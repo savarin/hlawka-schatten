@@ -3,23 +3,53 @@ Copyright (c) 2026 Ezzeri Esa. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ezzeri Esa
 -/
-
 module
-
 public import HlawkaSchatten.AboveExponent.Checks.MainLowPayloads
-public import HlawkaSchatten.AboveExponent.Checks.MainGeometryFinal.LowCell7Final
+public import HlawkaSchatten.AboveExponent.Checks.CornerHull.Geometry
 
-/-! Exact literal-point map and original guarded hull for LOW cell 7. -/
+/-! Same indexed payload hull, certified by integer plane triples. Uncompiled source draft. -/
 @[expose] public section
 namespace HlawkaSchatten.AboveExponent.Checks.MainLowHulls.Cell007
 open HlawkaSchatten.AboveExponent.Checks.MainLow
+open HlawkaSchatten.AboveExponent.Checks.CornerHull
 
-/-- Every original literal point equals its SAME guarded-hull real vertex, at every coordinate. -/
-theorem point_identity (v : Fin 8) (j : Fin 3) :
-    ((lowCellPayload007.parameters v).point j : ℝ) = HlawkaSchatten.AboveExponent.Checks.MainGeometryFinal.LowCell7.vertices v j := by
-  change (((![HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params0, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params1, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params2, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params3, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params4, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params5, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params6, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params7] : Fin 8 → LowParameters) v).point j : ℝ) = HlawkaSchatten.AboveExponent.Checks.MainGeometryFinal.LowCell7.vertices v j
+def cornerRows : List Row := [
+  ⟨⟨25,0,0⟩,21⟩,
+  ⟨⟨(-1),0,0⟩,(-1)⟩,
+  ⟨⟨0,25,0⟩,18⟩,
+  ⟨⟨0,(-1),0⟩,(-1)⟩,
+  ⟨⟨0,0,1⟩,0⟩,
+  ⟨⟨0,0,(-50)⟩,(-23)⟩,
+  ⟨⟨1,(-1),0⟩,0⟩,
+  ⟨⟨1,1,1⟩,1⟩,
+  ⟨⟨25,25,0⟩,4⟩,
+  ⟨⟨0,25,25⟩,4⟩,
+  ⟨⟨50,(-19),(-19)⟩,(-19)⟩,
+  ⟨⟨(-19),50,(-19)⟩,(-19)⟩,
+  ⟨⟨(-19),(-19),50⟩,(-19)⟩]
+def cornerPoints : List QPoint := [
+  ⟨⟨21,18,133⟩,⟨25,25,625⟩⟩,
+  ⟨⟨21,18,23⟩,⟨25,25,50⟩⟩,
+  ⟨⟨21,21,323⟩,⟨25,25,1250⟩⟩,
+  ⟨⟨21,21,23⟩,⟨25,25,50⟩⟩,
+  ⟨⟨1,18,171⟩,⟨1,25,625⟩⟩,
+  ⟨⟨1,18,23⟩,⟨1,25,50⟩⟩,
+  ⟨⟨1,1,19⟩,⟨1,1,50⟩⟩,
+  ⟨⟨1,1,23⟩,⟨1,1,50⟩⟩]
+
+private theorem box_caps : CapCert cornerRows := by
+  refine ⟨_,_,_,_,_,_,_,rfl,?_⟩
+  decide +kernel
+
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 0 in
+private theorem corners_checked : cornerCheck cornerRows cornerPoints=true := by
+  decide +kernel
+
+private theorem payload_points (v : Fin 8) (j : Fin 3) :
+    (cornerPoints.get v).real j=((lowCellPayload007.parameters v).point j:ℝ) := by
   fin_cases v <;> fin_cases j <;>
-    norm_num [lowCellPayload007, HlawkaSchatten.AboveExponent.Checks.MainGeometryFinal.LowCell7.vertices,
+    norm_num [cornerPoints,QPoint.real,lowCellPayload007,
       HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params0,
       HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params1,
       HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params2,
@@ -29,7 +59,6 @@ theorem point_identity (v : Fin 8) (j : Fin 3) :
       HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params6,
       HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params7]
 
-/-- The original guarded hull gives every coordinate of the SAME typed literal payload. -/
 theorem hull (a b m : ℝ)
     (h0 : (21 / 25 : ℝ) ≤ (1 : ℝ) * a + (0 : ℝ))
     (h1 : (-1 : ℝ) ≤ (-1 : ℝ) * a + (0 : ℝ))
@@ -47,17 +76,15 @@ theorem hull (a b m : ℝ)
     : ∃ w : Fin lowCellPayload007.vertexCount → ℝ, (∀ i, 0 ≤ w i) ∧ (∑ i, w i) = 1 ∧
         ∀ j : Fin 3, (∑ i, w i * ((lowCellPayload007.parameters i).point j : ℝ)) =
           (![a, b, m] : Fin 3 → ℝ) j := by
-  obtain ⟨w, hw, hsum, ha, hb, hm⟩ := HlawkaSchatten.AboveExponent.Checks.MainGeometryFinal.LowCell7.coverage a b m h0 h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 h11 h12
-  refine ⟨w, hw, hsum, ?_⟩
-  change ∀ j : Fin 3, (∑ i : Fin 8, w i * (((![HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params0, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params1, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params2, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params3, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params4, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params5, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params6, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params7] : Fin 8 → LowParameters) i).point j : ℝ)) =
-    (![a, b, m] : Fin 3 → ℝ) j
-  have hpoint (i : Fin 8) (j : Fin 3) : (((![HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params0, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params1, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params2, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params3, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params4, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params5, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params6, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell007.params7] : Fin 8 → LowParameters) i).point j : ℝ) =
-      HlawkaSchatten.AboveExponent.Checks.MainGeometryFinal.LowCell7.vertices i j := point_identity i j
+  have hx : (![a,b,m]:R3)∈poly cornerRows := by
+    intro r hr
+    simp only [cornerRows,List.mem_cons,List.not_mem_nil,or_false] at hr
+    rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>
+      norm_num [linear] <;> nlinarith [h0,h1,h2,h3,h4,h5,h6,h7,h8,h9,h10,h11,h12]
+  obtain ⟨w,hw,hsum,hpoint⟩ :=
+    cover_of_corners cornerRows cornerPoints box_caps corners_checked (![a,b,m]:R3) hx
+  refine ⟨w,hw,hsum,?_⟩
   intro j
-  simp_rw [hpoint]
-  fin_cases j
-  · simpa using ha
-  · simpa using hb
-  · simpa using hm
+  simpa only [payload_points] using hpoint j
 
 end HlawkaSchatten.AboveExponent.Checks.MainLowHulls.Cell007
