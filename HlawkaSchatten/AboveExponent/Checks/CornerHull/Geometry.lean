@@ -14,10 +14,10 @@ namespace HlawkaSchatten.AboveExponent.Checks.CornerHull
 open Set Finset
 abbrev R3 := Fin 3 → ℝ
 
-def Z3.real (v : Z3) : R3 := ![(v.x:ℝ),(v.y:ℝ),(v.z:ℝ)]
-def QPoint.real (v : QPoint) : R3 :=
+noncomputable def Z3.real (v : Z3) : R3 := ![(v.x:ℝ),(v.y:ℝ),(v.z:ℝ)]
+noncomputable def QPoint.real (v : QPoint) : R3 :=
   ![(v.num.x:ℝ)/(v.den.x:ℝ),(v.num.y:ℝ)/(v.den.y:ℝ),(v.num.z:ℝ)/(v.den.z:ℝ)]
-def linear (r : Row) (x : R3) : ℝ :=
+noncomputable def linear (r : Row) (x : R3) : ℝ :=
   (r.normal.x:ℝ)*x 0 + (r.normal.y:ℝ)*x 1 + (r.normal.z:ℝ)*x 2
 def poly (rows : List Row) : Set R3 := {x | ∀r∈rows,(r.bound:ℝ)≤linear r x}
 
