@@ -8,7 +8,7 @@ public import HlawkaSchatten.AboveExponent.Checks.CornerHull.IntegerCheck
 public import Mathlib.Analysis.Convex.KreinMilman
 public import Mathlib.Analysis.Convex.Topology
 
-/-! Bounded polyhedra from feasible triple intersections. Source draft, not yet elaborated. -/
+/-! Bounded polyhedra from feasible triple intersections and indexed convex weights. -/
 @[expose] public section
 namespace HlawkaSchatten.AboveExponent.Checks.CornerHull
 open Set Finset

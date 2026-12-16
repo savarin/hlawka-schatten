@@ -8,7 +8,7 @@ public import Mathlib.Data.Int.Basic
 public import Mathlib.Data.List.Basic
 public import Mathlib.Tactic
 
-/-! Integer-only corner tests. This source draft has not yet been elaborated. -/
+/-! Integer-only tests for all three-wall intersections of a bounded cell. -/
 @[expose] public section
 namespace HlawkaSchatten.AboveExponent.Checks.CornerHull
 

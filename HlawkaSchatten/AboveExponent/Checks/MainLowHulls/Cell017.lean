@@ -7,7 +7,7 @@ module
 public import HlawkaSchatten.AboveExponent.Checks.MainLowPayloads
 public import HlawkaSchatten.AboveExponent.Checks.CornerHull.Geometry
 
-/-! Same indexed payload hull, certified by integer plane triples. Uncompiled source draft. -/
+/-! Same indexed payload hull, certified by integer plane triples. -/
 @[expose] public section
 namespace HlawkaSchatten.AboveExponent.Checks.MainLowHulls.Cell017
 open HlawkaSchatten.AboveExponent.Checks.MainLow
@@ -47,10 +47,15 @@ set_option maxHeartbeats 0 in
 private theorem corners_checked : cornerCheck cornerRows cornerPoints=true := by
   decide +kernel
 
+private theorem indexed_points (v : Fin 8) : cornerPoints.get v=
+    (![⟨⟨2,8,23⟩,⟨5,25,50⟩⟩, ⟨⟨2,8,1⟩,⟨5,25,1⟩⟩, ⟨⟨2,2,23⟩,⟨5,5,50⟩⟩, ⟨⟨2,2,1⟩,⟨5,5,1⟩⟩, ⟨⟨13,8,23⟩,⟨20,25,50⟩⟩, ⟨⟨13,8,1⟩,⟨20,25,1⟩⟩, ⟨⟨13,13,23⟩,⟨20,20,50⟩⟩, ⟨⟨13,13,1⟩,⟨20,20,1⟩⟩] : Fin 8 → QPoint) v := by
+  fin_cases v <;> rfl
+
 private theorem payload_points (v : Fin 8) (j : Fin 3) :
     (cornerPoints.get v).real j=((lowCellPayload017.parameters v).point j:ℝ) := by
   change (cornerPoints.get v).real j=
     (((![HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell017.params0, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell017.params1, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell017.params2, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell017.params3, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell017.params4, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell017.params5, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell017.params6, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell017.params7] : Fin 8 → LowParameters) v).point j:ℝ)
+  rw [indexed_points v]
   fin_cases v <;> fin_cases j <;>
     norm_num [cornerPoints,QPoint.real,lowCellPayload017,
       HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell017.params0,

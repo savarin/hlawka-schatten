@@ -7,7 +7,7 @@ module
 public import HlawkaSchatten.AboveExponent.Checks.MainLowPayloads
 public import HlawkaSchatten.AboveExponent.Checks.CornerHull.Geometry
 
-/-! Same indexed payload hull, certified by integer plane triples. Uncompiled source draft. -/
+/-! Same indexed payload hull, certified by integer plane triples. -/
 @[expose] public section
 namespace HlawkaSchatten.AboveExponent.Checks.MainLowHulls.Cell015
 open HlawkaSchatten.AboveExponent.Checks.MainLow
@@ -49,10 +49,15 @@ set_option maxHeartbeats 0 in
 private theorem corners_checked : cornerCheck cornerRows cornerPoints=true := by
   decide +kernel
 
+private theorem indexed_points (v : Fin 10) : cornerPoints.get v=
+    (![⟨⟨2,0,3⟩,⟨5,1,5⟩⟩, ⟨⟨2,57,18⟩,⟨5,1250,25⟩⟩, ⟨⟨2,7,23⟩,⟨5,50,50⟩⟩, ⟨⟨2,8,23⟩,⟨5,25,50⟩⟩, ⟨⟨2,8,18⟩,⟨5,25,25⟩⟩, ⟨⟨27,0,23⟩,⟨50,1,50⟩⟩, ⟨⟨13,209,23⟩,⟨20,5000,50⟩⟩, ⟨⟨13,703,18⟩,⟨20,5000,25⟩⟩, ⟨⟨13,8,23⟩,⟨20,25,50⟩⟩, ⟨⟨13,8,18⟩,⟨20,25,25⟩⟩] : Fin 10 → QPoint) v := by
+  fin_cases v <;> rfl
+
 private theorem payload_points (v : Fin 10) (j : Fin 3) :
     (cornerPoints.get v).real j=((lowCellPayload015.parameters v).point j:ℝ) := by
   change (cornerPoints.get v).real j=
     (((![HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell015.params0, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell015.params1, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell015.params2, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell015.params3, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell015.params4, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell015.params5, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell015.params6, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell015.params7, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell015.params8, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell015.params9] : Fin 10 → LowParameters) v).point j:ℝ)
+  rw [indexed_points v]
   fin_cases v <;> fin_cases j <;>
     norm_num [cornerPoints,QPoint.real,lowCellPayload015,
       HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell015.params0,

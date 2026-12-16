@@ -7,7 +7,7 @@ module
 public import HlawkaSchatten.AboveExponent.Checks.MainLowPayloads
 public import HlawkaSchatten.AboveExponent.Checks.CornerHull.Geometry
 
-/-! Same indexed payload hull, certified by integer plane triples. Uncompiled source draft. -/
+/-! Same indexed payload hull, certified by integer plane triples. -/
 @[expose] public section
 namespace HlawkaSchatten.AboveExponent.Checks.MainLowHulls.Cell014
 open HlawkaSchatten.AboveExponent.Checks.MainLow
@@ -49,10 +49,15 @@ set_option maxHeartbeats 0 in
 private theorem corners_checked : cornerCheck cornerRows cornerPoints=true := by
   decide +kernel
 
+private theorem indexed_points (v : Fin 10) : cornerPoints.get v=
+    (![⟨⟨2,2,21⟩,⟨25,25,25⟩⟩, ⟨⟨2,2,1⟩,⟨25,25,1⟩⟩, ⟨⟨8,76,1⟩,⟨69,1725,1⟩⟩, ⟨⟨7,7,18⟩,⟨50,50,25⟩⟩, ⟨⟨4,0,21⟩,⟨25,1,25⟩⟩, ⟨⟨7,0,18⟩,⟨25,1,25⟩⟩, ⟨⟨2,57,18⟩,⟨5,1250,25⟩⟩, ⟨⟨2,19,1⟩,⟨5,125,1⟩⟩, ⟨⟨2,2,18⟩,⟨5,5,25⟩⟩, ⟨⟨2,2,1⟩,⟨5,5,1⟩⟩] : Fin 10 → QPoint) v := by
+  fin_cases v <;> rfl
+
 private theorem payload_points (v : Fin 10) (j : Fin 3) :
     (cornerPoints.get v).real j=((lowCellPayload014.parameters v).point j:ℝ) := by
   change (cornerPoints.get v).real j=
     (((![HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell014.params0, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell014.params1, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell014.params2, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell014.params3, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell014.params4, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell014.params5, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell014.params6, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell014.params7, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell014.params8, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell014.params9] : Fin 10 → LowParameters) v).point j:ℝ)
+  rw [indexed_points v]
   fin_cases v <;> fin_cases j <;>
     norm_num [cornerPoints,QPoint.real,lowCellPayload014,
       HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell014.params0,

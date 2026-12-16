@@ -7,7 +7,7 @@ module
 public import HlawkaSchatten.AboveExponent.Checks.MainLowPayloads
 public import HlawkaSchatten.AboveExponent.Checks.CornerHull.Geometry
 
-/-! Same indexed payload hull, certified by integer plane triples. Uncompiled source draft. -/
+/-! Same indexed payload hull, certified by integer plane triples. -/
 @[expose] public section
 namespace HlawkaSchatten.AboveExponent.Checks.MainLowHulls.Cell011
 open HlawkaSchatten.AboveExponent.Checks.MainLow
@@ -49,10 +49,15 @@ set_option maxHeartbeats 0 in
 private theorem corners_checked : cornerCheck cornerRows cornerPoints=true := by
   decide +kernel
 
+private theorem indexed_points (v : Fin 10) : cornerPoints.get v=
+    (![⟨⟨3,43,57⟩,⟨5,100,5000⟩⟩, ⟨⟨3,43,23⟩,⟨5,100,50⟩⟩, ⟨⟨3,3,19⟩,⟨5,5,250⟩⟩, ⟨⟨3,3,23⟩,⟨5,5,50⟩⟩, ⟨⟨63,63,247⟩,⟨100,100,2500⟩⟩, ⟨⟨63,63,23⟩,⟨100,100,50⟩⟩, ⟨⟨1,43,817⟩,⟨1,100,5000⟩⟩, ⟨⟨1,43,23⟩,⟨1,100,50⟩⟩, ⟨⟨1,63,1197⟩,⟨1,100,5000⟩⟩, ⟨⟨1,63,23⟩,⟨1,100,50⟩⟩] : Fin 10 → QPoint) v := by
+  fin_cases v <;> rfl
+
 private theorem payload_points (v : Fin 10) (j : Fin 3) :
     (cornerPoints.get v).real j=((lowCellPayload011.parameters v).point j:ℝ) := by
   change (cornerPoints.get v).real j=
     (((![HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell011.params0, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell011.params1, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell011.params2, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell011.params3, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell011.params4, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell011.params5, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell011.params6, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell011.params7, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell011.params8, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell011.params9] : Fin 10 → LowParameters) v).point j:ℝ)
+  rw [indexed_points v]
   fin_cases v <;> fin_cases j <;>
     norm_num [cornerPoints,QPoint.real,lowCellPayload011,
       HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell011.params0,

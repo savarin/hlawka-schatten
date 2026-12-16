@@ -7,7 +7,7 @@ module
 public import HlawkaSchatten.AboveExponent.Checks.MainLowPayloads
 public import HlawkaSchatten.AboveExponent.Checks.CornerHull.Geometry
 
-/-! Same indexed payload hull, certified by integer plane triples. Uncompiled source draft. -/
+/-! Same indexed payload hull, certified by integer plane triples. -/
 @[expose] public section
 namespace HlawkaSchatten.AboveExponent.Checks.MainLowHulls.Cell009
 open HlawkaSchatten.AboveExponent.Checks.MainLow
@@ -51,10 +51,15 @@ set_option maxHeartbeats 0 in
 private theorem corners_checked : cornerCheck cornerRows cornerPoints=true := by
   decide +kernel
 
+private theorem indexed_points (v : Fin 12) : cornerPoints.get v=
+    (![⟨⟨3,0,2⟩,⟨5,1,5⟩⟩, ⟨⟨3,57,23⟩,⟨5,2500,50⟩⟩, ⟨⟨3,6,4⟩,⟨5,25,25⟩⟩, ⟨⟨3,6,23⟩,⟨5,25,50⟩⟩, ⟨⟨19,6,0⟩,⟨25,25,1⟩⟩, ⟨⟨21,0,4⟩,⟨25,1,25⟩⟩, ⟨⟨21,4,0⟩,⟨25,25,1⟩⟩, ⟨⟨1,76,8⟩,⟨1,1725,69⟩⟩, ⟨⟨1,8,76⟩,⟨1,69,1725⟩⟩, ⟨⟨1,437,23⟩,⟨1,2500,50⟩⟩, ⟨⟨1,6,57⟩,⟨1,25,625⟩⟩, ⟨⟨1,6,23⟩,⟨1,25,50⟩⟩] : Fin 12 → QPoint) v := by
+  fin_cases v <;> rfl
+
 private theorem payload_points (v : Fin 12) (j : Fin 3) :
     (cornerPoints.get v).real j=((lowCellPayload009.parameters v).point j:ℝ) := by
   change (cornerPoints.get v).real j=
     (((![HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell009.params0, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell009.params1, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell009.params2, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell009.params3, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell009.params4, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell009.params5, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell009.params6, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell009.params7, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell009.params8, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell009.params9, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell009.params10, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell009.params11] : Fin 12 → LowParameters) v).point j:ℝ)
+  rw [indexed_points v]
   fin_cases v <;> fin_cases j <;>
     norm_num [cornerPoints,QPoint.real,lowCellPayload009,
       HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell009.params0,

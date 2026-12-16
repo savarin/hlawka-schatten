@@ -7,7 +7,7 @@ module
 public import HlawkaSchatten.AboveExponent.Checks.MainLowPayloads
 public import HlawkaSchatten.AboveExponent.Checks.CornerHull.Geometry
 
-/-! Same indexed payload hull, certified by integer plane triples. Uncompiled source draft. -/
+/-! Same indexed payload hull, certified by integer plane triples. -/
 @[expose] public section
 namespace HlawkaSchatten.AboveExponent.Checks.MainLowHulls.Cell019
 open HlawkaSchatten.AboveExponent.Checks.MainLow
@@ -49,10 +49,15 @@ set_option maxHeartbeats 0 in
 private theorem corners_checked : cornerCheck cornerRows cornerPoints=true := by
   decide +kernel
 
+private theorem indexed_points (v : Fin 10) : cornerPoints.get v=
+    (![⟨⟨13,23,23⟩,⟨20,100,50⟩⟩, ⟨⟨13,23,363⟩,⟨20,100,380⟩⟩, ⟨⟨13,247,1⟩,⟨20,1000,1⟩⟩, ⟨⟨13,13,23⟩,⟨20,25,50⟩⟩, ⟨⟨13,13,1⟩,⟨20,25,1⟩⟩, ⟨⟨1,23,23⟩,⟨1,100,50⟩⟩, ⟨⟨1,23,23⟩,⟨1,100,38⟩⟩, ⟨⟨1,19,1⟩,⟨1,50,1⟩⟩, ⟨⟨1,13,23⟩,⟨1,25,50⟩⟩, ⟨⟨1,13,1⟩,⟨1,25,1⟩⟩] : Fin 10 → QPoint) v := by
+  fin_cases v <;> rfl
+
 private theorem payload_points (v : Fin 10) (j : Fin 3) :
     (cornerPoints.get v).real j=((lowCellPayload019.parameters v).point j:ℝ) := by
   change (cornerPoints.get v).real j=
     (((![HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell019.params0, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell019.params1, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell019.params2, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell019.params3, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell019.params4, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell019.params5, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell019.params6, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell019.params7, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell019.params8, HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell019.params9] : Fin 10 → LowParameters) v).point j:ℝ)
+  rw [indexed_points v]
   fin_cases v <;> fin_cases j <;>
     norm_num [cornerPoints,QPoint.real,lowCellPayload019,
       HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell019.params0,

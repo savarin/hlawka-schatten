@@ -7,7 +7,7 @@ module
 public import HlawkaSchatten.AboveExponent.Checks.MainFloorPayloads
 public import HlawkaSchatten.AboveExponent.Checks.CornerHull.Geometry
 
-/-! Same indexed payload hull, certified by integer plane triples. Uncompiled source draft. -/
+/-! Same indexed payload hull, certified by integer plane triples. -/
 @[expose] public section
 namespace HlawkaSchatten.AboveExponent.Checks.MainFloorHulls.Cell005
 open HlawkaSchatten.AboveExponent.Checks.MainFloor
@@ -47,10 +47,15 @@ set_option maxHeartbeats 0 in
 private theorem corners_checked : cornerCheck cornerRows cornerPoints=true := by
   decide +kernel
 
+private theorem indexed_points (v : Fin 10) : cornerPoints.get v=
+    (![⟨⟨21,6,19⟩,⟨25,25,625⟩⟩, ⟨⟨21,6,6⟩,⟨25,25,25⟩⟩, ⟨⟨21,19,19⟩,⟨25,50,50⟩⟩, ⟨⟨21,12,76⟩,⟨25,25,625⟩⟩, ⟨⟨21,12,19⟩,⟨25,25,50⟩⟩, ⟨⟨1,6,57⟩,⟨1,25,625⟩⟩, ⟨⟨1,6,6⟩,⟨1,25,25⟩⟩, ⟨⟨1,19,19⟩,⟨1,50,50⟩⟩, ⟨⟨1,12,114⟩,⟨1,25,625⟩⟩, ⟨⟨1,12,19⟩,⟨1,25,50⟩⟩] : Fin 10 → QPoint) v := by
+  fin_cases v <;> rfl
+
 private theorem payload_points (v : Fin 10) (j : Fin 3) :
     (cornerPoints.get v).real j=((floorCellPayload005.parameters v).point j:ℝ) := by
   change (cornerPoints.get v).real j=
     (((![HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params0, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params1, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params2, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params3, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params4, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params5, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params6, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params7, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params8, HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params9] : Fin 10 → FloorParameters) v).point j:ℝ)
+  rw [indexed_points v]
   fin_cases v <;> fin_cases j <;>
     norm_num [cornerPoints,QPoint.real,floorCellPayload005,
       HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell005.params0,
