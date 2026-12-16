@@ -1,164 +1,135 @@
 #!/usr/bin/env python3
-"""Parameterized same-weight hull adapters over original planes/vertex counts.
-LOW/floor constructors recover their uniform authored pattern; no saved Lean
-output is an input. Peak uses its retained original constructor template.
+"""Render the 35 integer-corner hull wrappers from exact planes and ordered vertices.
+
+No Git history, archived Lean source, old coverage proof or corner evaluation is
+an input. Headers preserve the original public caller interface byte for byte.
 """
 from fractions import Fraction as F
-from render_geometry import condition
+from math import lcm
 
-COPYRIGHT = '''/-
+COPYRIGHT = """/-
 Copyright (c) 2026 Ezzeri Esa. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Ezzeri Esa
 -/
-'''
+"""
+
+def rat(x):
+    return f'({x.numerator} : ℝ)' if x.denominator == 1 else f'({x.numerator} / {x.denominator} : ℝ)'
+
+def condition(row):
+    a,b,m,c = row
+    terms = [f'{rat(x)} * {v}' for x,v in zip([a,b,m], 'abm') if x]
+    return f'{rat(c)} ≤ ' + ' + '.join(terms + [rat(F(0))])
 
 def guards(g):
-    planes=[(*map(F,p),F(c)) for p,c in g['planes']]
-    return ''.join(f'    (h{i} : {condition(p)})\n' for i,p in enumerate(planes))
+    rows = [(*map(F,p),F(c)) for p,c in g['planes']]
+    return ''.join(f'    (h{i} : {condition(p)})\n' for i,p in enumerate(rows))
 
-def _uniform_low_hull_source(g):
-    c=g['cell'];n=len(g['vertices']);assert g['family']=='low'
-    prefix=f'HlawkaSchatten.AboveExponent.Checks.MainLowFinal.Cell{c:03d}'
-    old=f'HlawkaSchatten.AboveExponent.Checks.MainGeometryFinal.LowCell{c}'
-    module=f'HlawkaSchatten.AboveExponent.Checks.MainLowHulls.Cell{c:03d}'
-    suffix='V4' if c==0 else ('FinalSplitV1' if c==9 else 'Final')
-    payload=f'lowCellPayload{c:03d}'
-    params='!['+', '.join(f'{prefix}.params{v}' for v in range(n))+']'
-    def point(i):return f'((({params} : Fin {n} → LowParameters) {i}).point j : ℝ)'
-    listed=',\n'.join('      '+prefix+'.params'+str(v) for v in range(n))
-    args=' '.join('h'+str(i) for i in range(len(g['planes'])))
-    return COPYRIGHT+f'''
-module
-
-public import HlawkaSchatten.AboveExponent.Checks.MainLowPayloads
-public import {old}{suffix}
-
-/-! Exact literal-point map and original guarded hull for LOW cell {c}. -/
-@[expose] public section
-namespace {module}
-open HlawkaSchatten.AboveExponent.Checks.MainLow
-
-/-- Every original literal point equals its SAME guarded-hull real vertex, at every coordinate. -/
-theorem point_identity (v : Fin {n}) (j : Fin 3) :
-    (({payload}.parameters v).point j : ℝ) = {old}.vertices v j := by
-  change {point('v')} = {old}.vertices v j
-  fin_cases v <;> fin_cases j <;>
-    norm_num [{payload}, {old}.vertices,
-{listed}]
-
-/-- The original guarded hull gives every coordinate of the SAME typed literal payload. -/
-theorem hull (a b m : ℝ)
-{guards(g)}    : ∃ w : Fin {payload}.vertexCount → ℝ, (∀ i, 0 ≤ w i) ∧ (∑ i, w i) = 1 ∧
+def hull_header(g, payload):
+    head = 'theorem hull (a b m : ℝ)\n' + guards(g)
+    if g['family'] == 'low':
+        return head + f"""    : ∃ w : Fin {payload}.vertexCount → ℝ, (∀ i, 0 ≤ w i) ∧ (∑ i, w i) = 1 ∧
         ∀ j : Fin 3, (∑ i, w i * (({payload}.parameters i).point j : ℝ)) =
-          (![a, b, m] : Fin 3 → ℝ) j := by
-  obtain ⟨w, hw, hsum, ha, hb, hm⟩ := {old}.coverage a b m {args}
-  refine ⟨w, hw, hsum, ?_⟩
-  change ∀ j : Fin 3, (∑ i : Fin {n}, w i * {point('i')}) =
-    (![a, b, m] : Fin 3 → ℝ) j
-  have hpoint (i : Fin {n}) (j : Fin 3) : {point('i')} =
-      {old}.vertices i j := point_identity i j
-  intro j
-  simp_rw [hpoint]
-  fin_cases j
-  · simpa using ha
-  · simpa using hb
-  · simpa using hm
+          (![a, b, m] : Fin 3 → ℝ) j := by"""
+    return head + f"""    : ∃ w : Fin {payload}.vertexCount → ℝ,(∀ i,0 ≤ w i) ∧ (∑ i,w i)=1 ∧
+      ∀ j : Fin 3,(∑ i,w i*(({payload}.parameters i).point j:ℝ))=(![a,b,m]:Fin 3 → ℝ) j := by"""
 
-end {module}
-'''
+def z(n):
+    return f'({n})' if n < 0 else str(n)
 
-def floor_hull_source(g):
-    c=g['cell'];n=len(g['vertices']);assert g['family']=='floor'
-    prefix=f'HlawkaSchatten.AboveExponent.Checks.MainFloorFinal.Cell{c:03d}'
-    old=f'HlawkaSchatten.AboveExponent.Checks.MainGeometryFinal.FloorCell{c}'
-    module=f'HlawkaSchatten.AboveExponent.Checks.MainFloorHulls.Cell{c:03d}'
-    payload=f'floorCellPayload{c:03d}'
-    params='!['+', '.join(f'{prefix}.params{v}' for v in range(n))+']'
-    def point(i):return f'((({params} : Fin {n} → FloorParameters) {i}).point j:ℝ)'
-    listed=',\n'.join('      '+prefix+'.params'+str(v) for v in range(n))
-    args=' '.join('h'+str(i) for i in range(len(g['planes'])))
-    return COPYRIGHT+f'''module
-public import HlawkaSchatten.AboveExponent.Checks.MainFloorPayloads
-public import {old}Final
-/-! Exact original floor cell{c} literal hull; original geometry arithmetic is not replayed. -/
+def z3(values):
+    return '⟨' + ','.join(z(n) for n in values) + '⟩'
+
+def row_source(values):
+    return f'⟨{z3(values[:3])},{z(values[3])}⟩'
+
+def corner_hull_source(g):
+    family = {'low':'Low', 'floor':'Floor', 'peaks':'Peak'}[g['family']]
+    cell = f"{g['cell']:03d}"
+    payload = f'{family.lower()}CellPayload{cell}'
+    header = hull_header(g, payload)
+    rows = []
+    for coeffs,bound in g['planes']:
+        nums = [*map(F,coeffs),F(bound)]
+        den = lcm(*(x.denominator for x in nums))
+        rows.append([int(x*den) for x in nums])
+    assert len(rows) >= 6
+    points = [list(map(F,v['point'])) for v in g['vertices']]
+    assert points and all(len(v)==3 for v in points)
+    params = [f'HlawkaSchatten.AboveExponent.Checks.Main{family}Final.Cell{cell}.params{i}'
+              for i in range(len(points))]
+    namespace = f'HlawkaSchatten.AboveExponent.Checks.Main{family}Hulls.Cell{cell}'
+    rowdata = '[\n' + ',\n'.join('  '+row_source(r) for r in rows) + ']'
+    pointdata = '[\n' + ',\n'.join('  ⟨'+z3([v.numerator for v in p])+','+
+                 z3([v.denominator for v in p])+'⟩' for p in points) + ']'
+    rcases = '|'.join('rfl' for _ in rows)
+    guards = [f'h{i}' for i in range(len(rows))]
+    params_text = ',\n      '.join(params)
+    params_vector = ', '.join(params)
+    return f'''/-
+Copyright (c) 2026 Ezzeri Esa. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Ezzeri Esa
+-/
+module
+public import HlawkaSchatten.AboveExponent.Checks.Main{family}Payloads
+public import HlawkaSchatten.AboveExponent.Checks.CornerHull.Geometry
+
+/-! Same indexed payload hull, certified by integer plane triples. Uncompiled source draft. -/
 @[expose] public section
-namespace {module}
-open HlawkaSchatten.AboveExponent.Checks.MainFloor
+namespace {namespace}
+open HlawkaSchatten.AboveExponent.Checks.Main{family}
+open HlawkaSchatten.AboveExponent.Checks.CornerHull
 
-theorem point_identity (v : Fin {n}) (j : Fin 3) :
-    (({payload}.parameters v).point j : ℝ)={old}.vertices v j := by
-  change {point('v').replace('j:ℝ', 'j : ℝ')}={old}.vertices v j
+def cornerRows : List Row := {rowdata}
+def cornerPoints : List QPoint := {pointdata}
+
+private theorem box_caps : CapCert cornerRows := by
+  refine ⟨_,_,_,_,_,_,_,rfl,?_⟩
+  unfold AxisCaps
+  decide +kernel
+
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 0 in
+private theorem corners_checked : cornerCheck cornerRows cornerPoints=true := by
+  decide +kernel
+
+private theorem payload_points (v : Fin {len(points)}) (j : Fin 3) :
+    (cornerPoints.get v).real j=(({payload}.parameters v).point j:ℝ) := by
+  change (cornerPoints.get v).real j=
+    (((![{params_vector}] : Fin {len(points)} → {family}Parameters) v).point j:ℝ)
   fin_cases v <;> fin_cases j <;>
-    norm_num [{payload},{old}.vertices,
-{listed}]
+    norm_num [cornerPoints,QPoint.real,{payload},
+      {params_text}]
 
-theorem hull (a b m : ℝ)
-{guards(g)}    : ∃ w : Fin {payload}.vertexCount → ℝ,(∀ i,0 ≤ w i) ∧ (∑ i,w i)=1 ∧
-      ∀ j : Fin 3,(∑ i,w i*(({payload}.parameters i).point j:ℝ))=(![a,b,m]:Fin 3 → ℝ) j := by
-  obtain ⟨w,hw,hsum,ha,hb,hm⟩ := {old}.coverage a b m {args}
+{header}
+  have hx : (![a,b,m]:R3)∈poly cornerRows := by
+    intro r hr
+    simp only [cornerRows,List.mem_cons,List.not_mem_nil,or_false] at hr
+    rcases hr with {rcases} <;>
+      norm_num [linear] <;> linarith [{','.join(guards)}]
+  obtain ⟨w,hw,hsum,hpoint⟩ :=
+    cover_of_corners cornerRows cornerPoints box_caps corners_checked (![a,b,m]:R3) hx
   refine ⟨w,hw,hsum,?_⟩
-  change ∀ j : Fin 3,(∑ i : Fin {n},w i*{point('i')})=(![a,b,m]:Fin 3 → ℝ) j
-  have hpoint (i : Fin {n}) (j : Fin 3) : {point('i')}={old}.vertices i j := point_identity i j
+  change ∀j : Fin 3,(∑i : Fin {len(points)},w i*(({payload}.parameters i).point j:ℝ))=
+    (![a,b,m]:R3) j
   intro j
-  simp_rw [hpoint]
-  fin_cases j
-  · simpa using ha
-  · simpa using hb
-  · simpa using hm
-end {module}
-'''
+  have hp : (∑i : Fin {len(points)},w i*(cornerPoints.get i).real j)=(![a,b,m]:R3) j := hpoint j
+  simpa only [payload_points] using hp
 
-def peak_hull_source(g):
-    c=g['cell'];n=len(g['vertices']);assert g['family']=='peaks'
-    counts={c:n}
-    prefix=f'HlawkaSchatten.AboveExponent.Checks.MainPeakFinal.Cell{c:03d}'
-    old=f'HlawkaSchatten.AboveExponent.Checks.MainGeometryFinal.PeaksCell{c}'
-    module=f'HlawkaSchatten.AboveExponent.Checks.MainPeakHulls.Cell{c:03d}'
-    params='!['+', '.join(f'{prefix}.params{v}' for v in range(n))+']'
-    pf=f'(({params} : Fin {n} → PeakParameters) v)'
-    sig='theorem hull (a b m : ℝ)\n'+guards(g)
-    return f'''module
-public import HlawkaSchatten.AboveExponent.Checks.MainPeakPayloads
-public import {old}Final
-/-! Exact original peak cell{c} hull, all3coordinates/SAMEweights; geometry not replayed. -/
-@[expose] public section
-namespace {module}
-open HlawkaSchatten.AboveExponent.Checks.MainPeak
-
-theorem point_identity (v : Fin {counts[c]}) (j : Fin 3) :
-    ((peakCellPayload{c:03d}.parameters v).point j:ℝ)={old}.vertices v j := by
-  change ({pf}.point j:ℝ)={old}.vertices v j
-  fin_cases v <;> fin_cases j <;>
-    norm_num [{old}.vertices,{','.join(prefix+'.params'+str(v) for v in range(counts[c]))}]
-
-{sig}    : ∃ w : Fin peakCellPayload{c:03d}.vertexCount → ℝ,(∀ i,0 ≤ w i) ∧ (∑ i,w i)=1 ∧
-      ∀ j : Fin 3,(∑ i,w i*((peakCellPayload{c:03d}.parameters i).point j:ℝ))=(![a,b,m]:Fin 3 → ℝ) j := by
-  obtain ⟨w,hw,hs,ha,hb,hm⟩ := {old}.coverage a b m h0 h1 h2 h3 h4 h5 h6
-  refine ⟨w,hw,hs,?_⟩
-  change ∀ j : Fin 3,(∑ v : Fin {counts[c]},w v*({pf}.point j:ℝ))=(![a,b,m]:Fin 3 → ℝ) j
-  have hp (v : Fin {counts[c]}) (j : Fin 3) : ({pf}.point j:ℝ)={old}.vertices v j := point_identity v j
-  intro j
-  simp_rw [hp]
-  fin_cases j
-  · simpa using ha
-  · simpa using hb
-  · simpa using hm
-end {module}
+end {namespace}
 '''
 
 
 def low_hull_source(g):
-    text = _uniform_low_hull_source(g)
-    c = g['cell']
-    if c >= 11:
-        kind = 'coverage' if c < 15 else 'geometry'
-        text = text.replace(f'/-! Exact literal-point map and original guarded hull for LOW cell {c}. -/',
-                            f'/-! Exact original literal points and guarded LOW hull{c}; no {kind} arithmetic replay. -/')
-        text = text.replace('/-- Every original literal point equals its SAME guarded-hull real vertex, at every coordinate. -/\n', '')
-        text = text.replace('/-- The original guarded hull gives every coordinate of the SAME typed literal payload. -/\n', '')
-    if c >= 15:
-        text = text.replace('-/\n\nmodule\n\n', '-/\nmodule\n', 1)
-        text = text.replace('\n\n/-! Exact original literal points', '\n/-! Exact original literal points', 1)
-        text = text.replace('\n\nend HlawkaSchatten.AboveExponent.Checks.MainLowHulls.', '\nend HlawkaSchatten.AboveExponent.Checks.MainLowHulls.', 1)
-    return text
+    assert g['family']=='low'
+    return corner_hull_source(g)
+
+def floor_hull_source(g):
+    assert g['family']=='floor'
+    return corner_hull_source(g)
+
+def peak_hull_source(g):
+    assert g['family']=='peaks'
+    return corner_hull_source(g)

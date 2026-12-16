@@ -1,9 +1,11 @@
-# Retained source reproduction: staged package
+# Retained source reproduction
 
-Review copy only; no constructor has been run and nothing is adopted into the Lean repository.
-Keeps 38 original jobs: main, misc, local semantics and 35 geometry cells.
-Retires endpoint graphs, frames and per-cell trials from this package.
+The 38 jobs render main data, mixed sources, local semantics and 35 integer-corner hull wrappers.
+The wrappers use the exact rational planes and ordered points in `inputs/*-geometry.json`.
+They reproduce the public hull interfaces and integer payloads without old geometry proofs or Git history.
+`CornerHull/IntegerCheck.lean` and `CornerHull/Geometry.lean` are canonical authored sources.
+No retired coverage module, archived Lean output or corner-predicate evaluation is an input to rendering.
 The retained semantic constructor uses one original data record, not retired Lean output.
-Uniform and below-exponent split reproduction, complete catalog and driver are still pending.
-All original retained Lean bytes must match a complete scratch regeneration before acceptance.
-`inputs/` contains frozen data; `constructors/` contains two retained pure source constructors.
+The catalog has 155 generated files; all 38 jobs must match every output byte before reproduction passes.
+Uniform and below-exponent reproduction remain separate jobs under the complete source driver.
+This is a source check only. Lean and independent proof replay establish the mathematical claims.
