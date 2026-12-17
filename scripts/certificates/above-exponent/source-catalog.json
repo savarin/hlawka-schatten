@@ -15,13 +15,13 @@
     {
       "path": "ConstructionDiagonalAboveExponentChallenge.lean",
       "bytes": 3722,
-      "sha256": "d176252cb5851aa6fb402485fc86d07946e17681ff443f9d633e710ef6301cb7",
+      "sha256": "b29fe43eaccecee1fd8a790e9d2abfd85d7dc88c6207a1ca4dae6dbd298e9891",
       "kind": "authored"
     },
     {
       "path": "ConstructionDiagonalAboveExponentSolution.lean",
-      "bytes": 1528,
-      "sha256": "f85afcd712ac81a08f8f54b5dd201c170ef11f3435877fc8cc1428efab81a629",
+      "bytes": 1568,
+      "sha256": "c0cd2dd7e205f291e775b18f9b30a376cddd015d693e47d960b86bd69b0b4fe4",
       "kind": "authored"
     },
     {

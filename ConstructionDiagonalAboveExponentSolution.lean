@@ -6,11 +6,12 @@ Authors: Ezzeri Esa
 module
 
 public import HlawkaSchatten.AboveExponent
+public import HlawkaSchatten.AllExponents.BestConstant
 
 /-! # Sharp Hlawka constants for finite real coordinate norms (Solution)
-The two statements are the approved Challenge statements. The library proof includes
+The two statements are the Challenge statements. The library proof includes
 the critical exponent, every finite real exponent above it, and dimension zero.
-The least-constant statement includes every exponent at least two and dimension at least three.
+The least-constant statement includes every exponent at least one and dimension at least three.
 -/
 @[expose] public section
 open HlawkaSchatten HlawkaSchatten.DiagonalConstruction
@@ -25,13 +26,12 @@ theorem hlawka_cyclic_above_exponent :
   intro p hp n
   exact AboveExponent.FullRange.cyclic_hlawka hp n
 
-/-- For every finite real exponent at least two and real dimension at least
+/-- For every finite real exponent at least one and real dimension at least
 three, the least Hlawka constant is the maximum of one and the cyclic constant. -/
 theorem best_constant_every_exponent :
-    ∀ p : ℝ, 2 ≤ p → ∀ n : ℕ, 3 ≤ n →
+    ∀ p : ℝ, 1 ≤ p → ∀ n : ℕ, 3 ≤ n →
       IsLeast {C | HasHlawkaConstant (lpNorm p : (Fin n → ℝ) → ℝ) C}
         (max 1 (cyclicConstant p)) := by
-  intro p hp n hn
-  exact AboveExponent.FullRange.least_constant hp hn
+  exact HlawkaSchatten.AllExponents.best_constant_every_exponent
 
 end HlawkaSchatten.LpThreshold

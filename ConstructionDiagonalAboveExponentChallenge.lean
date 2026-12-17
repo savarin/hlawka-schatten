@@ -17,7 +17,7 @@ For every real `p ≥ log 3 / log (3 / 2)` and every finite real dimension,
 the cyclic ratio supremum bounds the triple deficit by the sum of pair deficits.
 Both the threshold and dimension zero are included.
 
-For every real `p ≥ 2` and dimension at least three, the least admissible
+For every real `p ≥ 1` and dimension at least three, the least admissible
 constant is `max 1 (cyclicConstant p)`. This includes both the constant-one
 range and the range above the threshold. The exponent is finite and real;
 no assertion about the infinity norm or complex coordinate norms is made here.
@@ -84,10 +84,10 @@ theorem hlawka_cyclic_above_exponent :
       HasHlawkaConstant (lpNorm p : (Fin n → ℝ) → ℝ) (cyclicConstant p) := by
   sorry
 
-/-- For every finite real exponent at least two and real dimension at least
+/-- For every finite real exponent at least one and real dimension at least
 three, the least Hlawka constant is the maximum of one and the cyclic constant. -/
 theorem best_constant_every_exponent :
-    ∀ p : ℝ, 2 ≤ p → ∀ n : ℕ, 3 ≤ n →
+    ∀ p : ℝ, 1 ≤ p → ∀ n : ℕ, 3 ≤ n →
       IsLeast {C | HasHlawkaConstant (lpNorm p : (Fin n → ℝ) → ℝ) C}
         (max 1 (cyclicConstant p)) := by
   sorry
