@@ -1,5 +1,5 @@
 {
-  "status": "STAGED; not regenerated",
+  "status": "The job verifies seven frozen inputs and regenerates and compares 157 outputs",
   "inputs": [
     {
       "group": "G3PCertBands",

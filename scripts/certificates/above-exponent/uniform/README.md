@@ -1,10 +1,12 @@
-# Portable uniform source reproduction: staged
+# Uniform source reproduction
 
-No renderer imported/run and nothing adopted into the proof repository.
-Own exact rational helpers and original emission AST are retained without machine/CLI plumbing.
+Exact rational helpers and the original emission syntax trees are retained without machine or command-line plumbing.
 Frozen numeric witnesses omit old timestamps, machine paths and execution records.
-Data/certificate templates include the already-reviewed API repairs.
-The five full-product proofs are never emitted; their reviewed authored replacements stay canonical.
-The reviewed UpCw split is derived from freshly rendered numeric-template source, never archived Lean.
-Expected193 generated files:109 power,67 main-with-memory-split,17 paired.
-Canonical authored proof helpers and wrappers are fingerprinted separately in the final global catalog.
+Data and certificate templates include the API repairs.
+The five full-product proofs are never emitted; their authored replacements stay canonical.
+The UpCw split is derived from freshly rendered numeric-template source, never archived Lean.
+The note in `render.py` that this split is still pending predates its integration; the
+`uniform:main` job reproduces all six UpCw files.
+The jobs `uniform:powers`, `uniform:main` and `uniform:paired` regenerate 193 files (109 power, 67 main with the
+memory split, 17 paired) and compare them byte for byte with the committed sources ([job commands](../README.md)).
+Canonical authored proof helpers and wrappers are fingerprinted separately in `../source-catalog.json`.

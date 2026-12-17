@@ -1,5 +1,5 @@
 {
-  "status": "STAGED current exact numeric-source specification; not regenerated",
+  "status": "Exact numeric-source specification of the uniform jobs; reproduce.py regenerates and compares their outputs",
   "generated_sources": 193,
   "jobs": [
     "powers",
@@ -12,7 +12,7 @@
     "paired": 17
   },
   "canonical_authored_exclusions": [
-    "Five reviewed real-composition large sign wrappers",
+    "Five real-composition large sign wrappers",
     "Generic Polynomial.ListBlocks",
     "Other Analysis/Comparison/Trial/Adapters/Polynomial helpers and7 axiom queries"
   ],

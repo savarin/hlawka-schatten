@@ -8044,13 +8044,13 @@
     },
     {
       "path": "below-split/README.md",
-      "bytes": 501,
-      "sha256": "c3fd16317e7c55b60cf1a72cd0fc5375382a951e57cbec8a7b20903f209efcd6"
+      "bytes": 539,
+      "sha256": "cc9cb29153bddcae8e7edd9294fa39e84127f1c245defc626d16902105e3d4e1"
     },
     {
       "path": "below-split/catalog.json",
-      "bytes": 48133,
-      "sha256": "9970d33b254f20a8acddb2ade034d1892e8d92abedf859a1fd1732c98319a11c"
+      "bytes": 48187,
+      "sha256": "c1efb00fe53d4114274c631691f73df0cd965704bedec244b6a9f22bd6e57fce"
     },
     {
       "path": "below-split/check.py",
@@ -8110,7 +8110,7 @@
     {
       "path": "below-split/integrity.json",
       "bytes": 1174,
-      "sha256": "bbbece9837bcb94fd5e5e56878b5d4b8a2dc80fed180ac9c0e678cddf3b2ab46"
+      "sha256": "ee9cb3e8997915133785725ce4721cc8b6a3bbd7cd216ac2157f9986effa3cb2"
     },
     {
       "path": "below-split/render_g3_split.py",
@@ -8139,8 +8139,8 @@
     },
     {
       "path": "retained/constructors/README.md",
-      "bytes": 135,
-      "sha256": "00352188cfea60ea17aa88ee34ddbdee91870131d70a78eb69e157f9ab7ffe5b"
+      "bytes": 257,
+      "sha256": "c283518daaa150a05a1d8de962a0dcb08311933885e62fc4c6174cede07e8378"
     },
     {
       "path": "retained/constructors/prepare_local_trial_mathematics.py",
@@ -8189,8 +8189,8 @@
     },
     {
       "path": "retained/inputs/README.md",
-      "bytes": 112,
-      "sha256": "7b8ef2e06fae95f978b8c578b6afef6ea05c5ebd0171e5fa3de8696736969181"
+      "bytes": 74,
+      "sha256": "1fa1605235caec33d5d932b3792af741d8eab2a1fd6f756476406ef36673f616"
     },
     {
       "path": "retained/inputs/curve-rows.json",
@@ -8319,8 +8319,8 @@
     },
     {
       "path": "uniform/README.md",
-      "bytes": 751,
-      "sha256": "1884f05ce36540840536e4d2ea2a55d2ccd6e2735a47b6b1ea8eac83c92d30ae"
+      "bytes": 942,
+      "sha256": "4150ff7d0b8ef2b7d2c58be8aa26f378b35bbf17c15a306bf9a0d2e6eda03822"
     },
     {
       "path": "uniform/arithmetic.py",
@@ -8329,8 +8329,8 @@
     },
     {
       "path": "uniform/catalog.json",
-      "bytes": 43986,
-      "sha256": "c5f4982506be8e545f3ebd041a6cf28619484480eb59e147d0b9c790a57a50cd"
+      "bytes": 44018,
+      "sha256": "002ff5dc711cffdf56ddb325d5ec880fc4dd7d071587cb3a50ebfb1a4dbc6b37"
     },
     {
       "path": "uniform/check.py",
@@ -8365,7 +8365,7 @@
     {
       "path": "uniform/integrity.json",
       "bytes": 870,
-      "sha256": "58c767757a474eb523d764975a03228ddf268e84c12ab156b3a7a6c366c390ce"
+      "sha256": "fbdf1cf396d8eab8e7114b0653754fe18f1cbee6d8e66a7404a7c80509a6fed1"
     },
     {
       "path": "uniform/render.py",

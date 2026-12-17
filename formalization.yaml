@@ -8,11 +8,15 @@ project:
     constant exists that does not depend on dimension, and at both
     endpoints (trace norm, p = 1; operator norm, p = infinity) no constant
     exists. For complex diagonal matrices and every real p >= 256, the
-    sharp constant is an explicit maximum over a one-parameter cyclic
-    family: it holds in every dimension and cannot be lowered in any
+    sharp constant K_p is an explicit maximum of the triple deficit divided by the
+    pair-deficit sum for (-t, 1, 1), (1, -t, 1), (1, 1, -t) over 1/2 <= t <= 2:
+    it holds in every dimension and cannot be lowered in any
     dimension at least three. A third result proves the ordinary Hlawka
     inequality for all triples in every finite real coordinate space with
     its p-norm, for every real p from 2 through log(3)/log(3/2), inclusive.
+    A fourth result shows that K_p is a Hlawka constant in every finite real coordinate
+    space for every real p >= log(3)/log(3/2), and that max(1, K_p) is the least constant
+    for every real p >= 2 in dimension at least three.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -27,13 +31,13 @@ sources:
   - title: "Hlawka constants for Schatten norms and real coordinate spaces"
     authors:
       - "Ezzeri Esa"
-    type: "original-proof"
+    type: "other"
     id: "https://github.com/savarin/hlawka-schatten"
     location: "Lean proof in this repository"
     relationship: "other"
     author_endorsement: "participated"
     note: >-
-      The formalization proves three results. (1) A finite
+      This source describes the first three results. (1) A finite
       dimension-independent Hlawka constant exists for every interior
       Schatten exponent. GPT 5.6 Sol constructed the Lean proof.
       (2) For complex diagonal Schatten norms of size at least three
@@ -46,6 +50,20 @@ sources:
       two results. The November 21, 2026 search found no resolution of
       Lee's Conjecture 4.9. The proofs have not been examined in depth
       by human experts. Novelty of the ideas has not been established.
+  - title: "Sharp Hlawka constants for finite real coordinate norms"
+    authors: ["Ezzeri Esa"]
+    type: "other"
+    id: "https://github.com/savarin/hlawka-schatten"
+    location: "Lean proof in this repository, HlawkaSchatten/AboveExponent/ (entry FullRange.lean), at a69a255ee02b0e95d7553d7fe31fdd4cd82e889c"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      The fixed-exponent argument and the uniform closing and trial arguments were written
+      by GPT 6.3 Astra, whose plan Claude Fable 5.2 reviewed at several stages; the written
+      proof was reviewed by Claude Opus 5.5 and GPT 6.1 Sol and formalized in Lean by
+      GPT 6.1 Sol agents. The comparison uses Bernstein polynomials. At the threshold
+      the proof invokes the third result. The 14 December 2026 search found no prior proof of
+      the full fourth result. Human experts have not examined the proof in depth.
   - title: "Problems and conjectures in matrix and operator inequalities"
     authors:
       - "Koenraad M. R. Audenaert"
@@ -60,7 +78,7 @@ sources:
       constant for Schatten p-norms as an open problem (Section 8.2, Problem 7).
       This formalization supplies a proof for 1 < p < infinity and proves that
       no such constant exists at p = 1 or p = infinity. We are not aware of a
-      prior published proof.
+      prior published proof of the full result.
   - title: "Sharp uniform convexity and smoothness inequalities for trace norms"
     authors:
       - "Keith Ball"
@@ -86,39 +104,37 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       Popoviciu's inequality for convex functions on three points. The
-      diagonal proof's weighted scalar convexity step proves the same
-      inequality by an independent ordered-chord argument.
+      diagonal proof uses a positive-weight three-point inequality of this
+      kind, which the Lean proof establishes directly by an ordered-chord
+      argument (weighted_convex_hlawka in
+      HlawkaSchatten/DiagonalConstruction/WeightedConvex.lean).
 
   - title: "Sharp diagonal Hlawka constants: lower the cutoff to 2"
     type: "other"
     id: "https://prove2.me/missions/Sharp_diagonal_Hlawka_constants%3A_lower_the_cutoff_to_2"
-    location: "Leaf (A), theorem 9e0c08c7-583b-41b0-b8a3-57fa9532b2c1"
+    location: "Leaf (A), theorem 9e0c08c7-583b-41b0-b8a3-57fa9532b2c1, and leaf (B)"
     relationship: "other"
     note: >-
       The mission supplies the exact real-coordinate statement. The five
       norm and deficit definitions follow the HlawkaSchatten source library
-      at commit 79aa498bfcf7b22bd91d771fb32ec278e2d4704b.
-  - title: "The sharp diagonal Hlawka constant for every real exponent p >= 4"
-    type: "other"
-    id: "https://prove2.me/theorems/0ee0074e-f0be-4d07-89a9-f8012acf0199"
-    location: "HlawkaSchatten.DiagonalCutoff4.cutoff4, Prove2Me cutoff-4 mission"
-    relationship: "background"
-    note: >-
-      The external Lean theorem gives the sharp constant for complex
-      coordinates in every finite dimension for p >= 4. It covers the
-      upper endpoint of the real three-dimensional question. Its proof
-      is maintained outside this repository.
+      at commit 79aa498bfcf7b22bd91d771fb32ec278e2d4704b. Leaf (B) asks whether
+      K_p is a Hlawka constant in real dimension three for
+      log(3)/log(3/2) <= p <= 4. The fourth result answers it.
   - title: "Constructions and reductions on the Hornich–Hlawka inequality and its generalizations"
     authors: ["Seokbin Lee"]
     type: "paper"
     id: "arXiv:2610.23785v1"
-    location: "Proposition 3.8, Theorem 4.6, Conjecture 4.9, and Theorem 4.10"
-    relationship: "background"
+    location: "Table 1, Proposition 3.8, Corollary 3.10, Theorem 4.6, Corollary 4.7, Conjecture 4.9, and Theorem 4.10"
+    relationship: "adapts"
     note: >-
-      Proposition 3.8 gives the obstruction above the threshold. Theorem
-      4.6 gives the stable-law transfer in dimension three. Conjecture 4.9
-      asks about the endpoint in that dimension. Theorem 4.10 supplies
-      the dual four-ball criterion. The Lean proof treats every finite dimension.
+      The third result adapts two of Lee's arguments: the dual four-ball
+      criterion (Theorem 4.10) and the stable-law transfer (Theorem 4.6
+      and Corollary 4.7, in dimension three). The Lean proof treats every
+      finite dimension, and the fourth result invokes the third at the
+      threshold. Proposition 3.8 gives the obstruction above the threshold,
+      and Corollary 3.10 extends it to every dimension n >= 3 by
+      zero-padding. Conjecture 4.9 asks about the endpoint in dimension
+      three, and Table 1 lists the open cases the third result settles.
   - title: "Diagonal Minkowski classes, zonoid equivalence, and stable laws"
     authors: ["Ilya Molchanov", "Felix Nagel"]
     type: "paper"
@@ -147,7 +163,7 @@ sources:
     type: "paper"
     id: "doi:10.1090/S0002-9939-1973-0390916-0"
     location: "Corollary 1.2, p. 518, and the proof of Proposition 2, p. 519"
-    relationship: "background"
+    relationship: "adapts"
     note: >-
       The signed triple (-1, 1, 1), (1, -1, 1), (1, 1, -1) fails
       Hlawka's inequality in real l_p in dimension three for
@@ -155,16 +171,20 @@ sources:
       counterexample, stated in the dual space as p < log(3)/log(2), and
       credits it to D. M. and M. F. Smiley, "The polygonal inequalities",
       Amer. Math. Monthly 71 (1964), 755-760. Corollary 1.2 gives the
-      classical range 1 <= p <= 2.
+      classical range 1 <= p <= 2. The fourth result uses this triple
+      (t = 1 in the cyclic family) as the witness that K_p > 1 above the
+      threshold (HlawkaSchatten/AboveExponent/Foundation/CyclicBridge.lean).
   - title: "On Certain Intersection Properties of Convex Sets"
     authors: ["V. L. Klee, Jr."]
     type: "paper"
     id: "doi:10.4153/CJM-1951-031-2"
     location: "Canadian Journal of Mathematics 3 (1951), 272, (2.1)"
-    relationship: "background"
+    relationship: "adapts"
     note: >-
-      The compact convex intersection lemma is formalized as
-      klee_intersection in HlawkaSchatten/BelowExponent/Intersection.lean.
+      We specialize Klee's lemma to four sets covering the simplex; each
+      vertex belongs to the other three sets. The compact convex
+      intersection lemma is formalized as klee_intersection in
+      HlawkaSchatten/BelowExponent/Intersection.lean.
   - title: "A simplex reduction and certificates for the critical Hlawka exponent"
     type: "other"
     location: "HlawkaSchatten/BelowExponent/RouteT.lean, HlawkaSchatten/BelowExponent/RegionalCertificates.lean and BLUEPRINT.md"
@@ -175,6 +195,15 @@ sources:
       in BLUEPRINT.md connects these contributions to their Lean modules.
       The team checked the inputs, completed the facet and boundary regions,
       and formalized the proof. Lean verifies the certificates.
+
+related_formalizations:
+  - id: "https://prove2.me/theorems/0ee0074e-f0be-4d07-89a9-f8012acf0199"
+    relationship: "independent"
+    note: >-
+      A Lean proof on Prove2Me that for each p >= 4, K_p is the least
+      Hlawka constant valid simultaneously in all finite-dimensional
+      complex ℓ_p spaces. The fourth result treats real coordinates
+      and was proved without it.
 
 status:
   scope: >-
@@ -188,13 +217,10 @@ status:
     finite dimension and the smallest one in each dimension at least three.
     The sharp constant for general operators remains open. The third
     theorem treats real coordinate spaces in all natural dimensions on
-    the closed interval 2 <= p <= log(3)/log(3/2). The mission also asks
-    whether K_p bounds every triple in real dimension three from that
-    threshold through 4. The lower endpoint follows from the third result
-    and K_p >= 1. The external Prove2Me theorem
-    HlawkaSchatten.DiagonalCutoff4.cutoff4 covers p >= 4, including the
-    endpoint p = 4, leaving
-    log(3)/log(3/2) < p < 4 open.
+    the closed interval 2 <= p <= log(3)/log(3/2). The fourth result proves that
+    K_p is a Hlawka constant in every finite real dimension for every real
+    p >= log(3)/log(3/2), and identifies max(1, K_p) as the least constant
+    for every real p >= 2 and dimension at least three.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -225,6 +251,17 @@ status:
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       comparator_config: "comparator-construction-diagonal-below-exponent.json"
 
+    - declaration: "HlawkaSchatten.LpThreshold.hlawka_cyclic_above_exponent"
+      file: "ConstructionDiagonalAboveExponentSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-construction-diagonal-above-exponent.json"
+    - declaration: "HlawkaSchatten.LpThreshold.best_constant_every_exponent"
+      file: "ConstructionDiagonalAboveExponentSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator-construction-diagonal-above-exponent.json"
+
 automation:
   methods:
     - method: "agent"
@@ -232,7 +269,7 @@ automation:
       framework: "Codex"
       tool_setup: >-
         Agentic proof construction with Lean elaboration, full Lake builds,
-        exact-arithmetic endpoint reductions, and independent proof-source audit.
+        exact-arithmetic endpoint reductions, and a proof-source audit.
       prompting_notes: >-
         The agent was given the audited mathematical proof artifacts and nearby
         operator-theory formalizations as references.
@@ -253,6 +290,14 @@ automation:
         The agents developed and cross-checked a written proof, generated
         exact certificates, proved their soundness in Lean and checked the
         public theorem's type and axioms. The author directed the work.
+    - method: "agent"
+      models: ["GPT 6.3 Astra (OpenAI)", "GPT 6.1 Sol (OpenAI)", "Claude Opus 5.5 (Anthropic)",
+               "Claude Fable 5.2 (Anthropic)"]
+      framework: "Codex and Claude Code"
+      tool_setup: >-
+        Sharp constant above the critical exponent: agents wrote and cross-reviewed
+        the written proof, formalized it in kernel-checked Lean layers, checked the
+        public statements and axioms, and measured the build's time and memory.
   notes: >-
     Existence: the Lean proof was developed in small kernel-checked layers
     and audited at the publication boundary for dimensional uniformity and
@@ -264,15 +309,17 @@ automation:
     formalized the final argument in Lean. Below the critical exponent:
     the author directed the research and verification. The agents developed
     and reviewed the regional arguments and their assembly, generated exact
-    certificates, and checked the public boundary.
+    certificates, and checked the public boundary. Above the critical exponent:
+    the author directed the work; GPT 6.3 Astra wrote the argument, Claude and GPT
+    agents reviewed it, and GPT 6.1 Sol agents formalized it.
 
 fidelity:
   divergences: >-
     The interior theorem is stated for linear maps between arbitrary finite
     complex Hilbert spaces, a coordinate-free formulation equivalent to
-    fixing coordinate matrix spaces via choice of orthonormal bases. The proof library constructs explicit constants m_p, M_p from the
-    compactified scalar Bregman-to-Mazur ratio, but the Challenge boundary
-    quantifies existentially over m and M without naming the construction.
+    fixing coordinate matrix spaces via choice of orthonormal bases. The proof uses compactness of the extended scalar Bregman-to-Mazur ratio to
+    obtain positive bounds m_p and M_p. The Challenge asks only for positive
+    m <= M such that M / m works.
     Infinity is represented by Mathlib's spectral L2 operator norm, since
     infinity is not a real exponent in schattenPNorm.
     The diagonal boundary specifies the cyclic constant by a compact
@@ -288,34 +335,79 @@ fidelity:
     The below-exponent result uses the finite power-sum norm on real
     coordinates from the published mission. The Lean proof uses adaptive
     subdivisions in several regions and verifies their coverage and bounds
-    in the kernel. The independent Challenge gives all five definitions
+    in the kernel. The Challenge gives all five definitions
     inline and imports only Mathlib. The complete written proof of the
     third result is separate from this repository.
+    The fourth Challenge defines the norm, the deficit functions, the Hlawka predicate and
+    the four cyclic quantities inline. It takes the supremum on the closed interval [1/2, 2].
+    FullRange combines FiniteRange and UpperRay at 17/4. The proof reuses the below-exponent
+    theorem for 2 <= p <= log(3)/log(3/2). The lemma cover_of_corners combines the Krein–Milman
+    theorem with an integer check for each of 35 polyhedra. Neither theorem in the fourth
+    Challenge treats complex coordinates, p = infinity or equality cases.
 
 review:
-  status: "agent-reviewed"
+  status: "agent-reviewed"  # Boundary audit, build, statement comparison, axiom checks and replays on a69a255, 2026-12-17.
   reviewers:
     - "Ezzeri Esa"
     - "GPT 5.6 Sol (OpenAI)"
     - "Claude Fable 5.1 (Anthropic)"
+    - "Claude Fable 5.2 (Anthropic)"
     - "GPT 6.2 Astra (OpenAI)"
     - "GPT 6.2 Sol (OpenAI)"
+    - "GPT 6.1 Sol (OpenAI)"
+    - "Claude Opus 5.5 (Anthropic)"
   notes: >-
-    The existence proof source was independently audited before formalization.
-    The diagonal proof was reviewed against the BLUEPRINT.
-    Both Challenges were checked against their proof sources.
-    The earlier results were locally validated with the full Lake build, both boundary/axiom audits,
+    The existence proof source was audited before formalization.
+    The diagonal proof's implementer reviewed it against the written proof.
+    The first two Challenges were checked against their proof sources.
+    At 79aa498, on September 22, 2026, with Lean v4.33.0, the first two results
+    were locally validated with the full Lake build, both boundary/axiom audits,
     both Comparator baselines (upstream 8d84e67, macOS development
     Landrun shim, default Lean kernel), and both negative controls.
-    Protected Landrun/NanoDa validation deferred to Palomar submission.
+    Palomar registered these results as PALOMAR-2026-09-07-000005 and
+    PALOMAR-2026-09-25-000006 at their respective commits.
     For the third result the agents reviewed the written regional proofs,
     the joins and the published statement. At 71290e0, on November 27, 2026,
-    the three boundary audits, the certificate regeneration, both side
-    samples, the axis bank and Palomar's file rules passed; NanoDa and stock
-    Lean accepted the Solution export (ec6dbaad), and the strengthened
-    Challenge was rejected at the named theorem. These are local runs; the
-    protected run within Palomar's 5.5-hour budget is still to be recorded.
-    The two historical registry entries concern their respective commits.
+    with Lean v4.37.0-rc1, the three boundary audits, the certificate check
+    check.py, the regenerated side samples and axis bank, and Palomar's file
+    rules passed; NanoDa and stock Lean accepted the Solution export
+    (SHA-256 prefix ec6dbaad), and the altered Challenge was rejected at the
+    named theorem. These are local runs; the
+    protected run was later registered as PALOMAR-2026-11-29-000084, version 1,
+    at 7016578d181944149ce1c9887e48ad83f77827a8, with NanoDa and no editorial warnings.
+    The three historical registry entries concern their respective commits.
+    For the fourth result, the author and Claude Opus 5.5 reviewed the statements. On December 14,
+    2026, a Codex agent matched the approved Challenge to the Solution statements and library
+    definitions and checked the joins and Comparator configuration. The reviewed Challenge is
+    unchanged at a69a255 (SHA-256
+    d176252cb5851aa6fb402485fc86d07946e17681ff443f9d633e710ef6301cb7). The review covered an
+    earlier version of FiniteRange.lean.
+    The local run below read proof-source commit a69a255ee02b0e95d7553d7fe31fdd4cd82e889c on
+    December 17, 2026, with Lean and NanoDa v4.37.0-rc1 and con-ron v4.37.0-rc2.
+    Fresh build, Solution only: 1,315 s, 16 workers, peak sampled total memory 16.8 GB.
+    Standalone Challenge build: 2.3 s.
+    Exports: Challenge 11.6 s; Solution 88.0 s.
+    Comparator and stock Lean replay accepted in 5,495 s.
+    Con-ron verified replay accepted in 1,736 s; advisory NanoDa accepted in 1,259 s.
+    Separate full strict NanoDa accepted in 1,252 s, outside the timed pipeline.
+    The altered Challenge (K_p replaced by K_p - 1 in hlawka_cyclic_above_exponent) was rejected at
+    compare_statements; the kernels were skipped.
+    Both actual axiom sets are exactly propext, Classical.choice and Quot.sound.
+    Continuous timed pipeline: 9,984 s observed monotonic elapsed; with the strict replay, control
+    and axiom checks: 11,299 s.
+    By the author's account no other jobs ran on the machine; a sampler found no other Lean-family
+    process in 745 samples at 15-second intervals from about 107 s into the run. Wall and monotonic
+    clocks agree within 0.4 s.
+    Timings are observed without adjustment, not a guaranteed upper bound.
+    This macOS arm64 run reused external dependency caches and no project artifacts; it was not Linux-sandboxed.
+    The build includes the complete below-exponent proof; its earlier standalone timings are historical context.
+    Relative to 14cd76e5 (build, replays, control and axiom checks on 2026-12-16), a69a255 changes
+    only Checks/Support.lean (adding qpb and qe_qpb, computing qp by repeated squaring, and reproving
+    qe_pow with its statement unchanged) and the byte count and digest in its catalog entry.
+    A summary of the receipt is in verification/above-exponent-a69a255.json.
+    Separately, later on 2026-12-17, scripts/check_boundary.py passed on a69a255 in 32 s, reusing
+    the a69a255 build (schema, imports, metadata and axioms; it does not compare statements).
+    Frozen proof-source commit: a69a255ee02b0e95d7553d7fe31fdd4cd82e889c
 
 alignment:
   namespace: "PalomarHlawkaSchatten"
@@ -353,6 +445,17 @@ alignment:
         include every natural dimension and every triple of real vectors.
         The declaration keeps the mission's namespace,
         HlawkaSchatten.LpThreshold, and adds _exponent to its name.
+
+    - source: "BLUEPRINT.md, Target"
+      lean: "HlawkaSchatten.LpThreshold.hlawka_cyclic_above_exponent"
+      module: "ConstructionDiagonalAboveExponentSolution"
+      status: "proved"
+      note: "Closed at p = log(3)/log(3/2); every natural dimension, including zero; real coordinates only."
+    - source: "BLUEPRINT.md, Target"
+      lean: "HlawkaSchatten.LpThreshold.best_constant_every_exponent"
+      module: "ConstructionDiagonalAboveExponentSolution"
+      status: "proved"
+      note: "IsLeast: max(1, K_p) is a Hlawka constant and no smaller constant is, for every real p >= 2 and dimension >= 3."
 
 acknowledgements: >-
   Mathlib contributors; leanprover/comparator and NanoDa maintainers.

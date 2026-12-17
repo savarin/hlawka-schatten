@@ -1,0 +1,125 @@
+{
+  "summary_of": {
+    "description": "Public summary of the local checks of the fourth result's proof source; local paths, identities and machine details omitted",
+    "receipt_sha256": "a28d90a03567918d41730a907f120fdd79e8edff32890e37133bb2432c07ab96",
+    "build_log_sha256": "68c8859e9cb5ef7206e7462f923af41740e723f65091718813adf375d1641b61"
+  },
+  "proof_source_commit": "a69a255ee02b0e95d7553d7fe31fdd4cd82e889c",
+  "started": "2026-12-17T01:01:51-08:00",
+  "comparator_config": "comparator-construction-diagonal-above-exponent.json",
+  "theorems": [
+    "HlawkaSchatten.LpThreshold.hlawka_cyclic_above_exponent",
+    "HlawkaSchatten.LpThreshold.best_constant_every_exponent"
+  ],
+  "environment": {
+    "platform": "macOS arm64",
+    "linux_sandbox": false,
+    "build": "fresh copy of the tracked source at the commit; precompiled external dependency cache read through local package overrides; no reused project build files; 16 workers; Solution target only",
+    "lean": "v4.37.0-rc1",
+    "nanoda": "v4.37.0-rc1",
+    "con_ron": "v4.37.0-rc2 (native macOS binary, not Palomar's pinned Linux binary)"
+  },
+  "sources_sha256": {
+    "ConstructionDiagonalAboveExponentChallenge.lean": "d176252cb5851aa6fb402485fc86d07946e17681ff443f9d633e710ef6301cb7",
+    "ConstructionDiagonalAboveExponentSolution.lean": "f85afcd712ac81a08f8f54b5dd201c170ef11f3435877fc8cc1428efab81a629",
+    "comparator-construction-diagonal-above-exponent.json": "df4f4e78b5e7f4b44648dd5ee3e4b5ad709e918384fd523cd09ed7c8dd6cb2fe"
+  },
+  "exports_sha256": {
+    "challenge": {
+      "sha256": "e79e134852fbeefb49992c5f5e16aed20be6db3bfd5997ad1da519ef08578154",
+      "bytes": 75641542
+    },
+    "solution": {
+      "sha256": "9ce851c5e103b2388541ea4b39e788f9c66c64f36935d8d7053898cc2ca86c46",
+      "bytes": 1957848525
+    }
+  },
+  "build": {
+    "status": "BUILD_COMPLETE",
+    "exit": 0,
+    "log_line": "Build completed successfully (18438 jobs).",
+    "seconds": 1315.495428,
+    "peak_memory_bytes": 16828550360
+  },
+  "phases": {
+    "challenge-build": {
+      "seconds": 2.278126,
+      "peak_memory_bytes": 351148872
+    },
+    "export-challenge": {
+      "seconds": 11.562409,
+      "peak_memory_bytes": 614197448
+    },
+    "export-solution": {
+      "seconds": 87.958777,
+      "peak_memory_bytes": 2618503488
+    },
+    "comparator-and-stock-lean": {
+      "seconds": 5494.667851,
+      "peak_memory_bytes": 7326719392
+    },
+    "con-ron": {
+      "seconds": 1736.485471,
+      "peak_memory_bytes": 4917957672
+    },
+    "advisory-nanoda": {
+      "seconds": 1259.347386,
+      "peak_memory_bytes": 5535832280
+    },
+    "strict-nanoda": {
+      "seconds": 1251.824619,
+      "peak_memory_bytes": 5073525456
+    },
+    "negative-build": {
+      "seconds": 4.528963,
+      "peak_memory_bytes": 212214832
+    },
+    "negative-export": {
+      "seconds": 6.126373,
+      "peak_memory_bytes": 616884448
+    },
+    "negative-compare": {
+      "seconds": 37.33622,
+      "peak_memory_bytes": 3079097296
+    },
+    "axioms": {
+      "seconds": 8.010917,
+      "peak_memory_bytes": 400246152
+    }
+  },
+  "outcomes": {
+    "comparator": "compare_statements success, check_axioms success, Lean default kernel success",
+    "con_ron": "accepted",
+    "advisory_nanoda": "accepted",
+    "strict_nanoda": "accepted (outside the timed run)"
+  },
+  "axioms": {
+    "HlawkaSchatten.LpThreshold.hlawka_cyclic_above_exponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HlawkaSchatten.LpThreshold.best_constant_every_exponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "negative_control": {
+    "change": "in hlawka_cyclic_above_exponent, (cyclicConstant p) replaced by (cyclicConstant p - 1)",
+    "altered_challenge_source": {
+      "sha256": "0d2443abb52a454c38ec572603db458431d99abd6ba81e50a9fed67e6cf0739d",
+      "bytes": 3726
+    },
+    "altered_challenge_export": {
+      "sha256": "56750c77ff73e24f148868070d2f3fca007100c111f70e59d552dc7ddb765389",
+      "bytes": 75641596
+    },
+    "result": "rejected: compare_statements failure, \"Challenge and solution theorem statement do not match: 'HlawkaSchatten.LpThreshold.hlawka_cyclic_above_exponent'\"; Comparator exit 1; kernels skipped"
+  },
+  "totals_seconds": {
+    "timed_run_in_palomar_checker_order": 9984.336336,
+    "run_with_supplemental_checks": 11298.55139,
+    "clock": "monotonic elapsed time, observed without adjustment; not a guaranteed upper bound"
+  }
+}

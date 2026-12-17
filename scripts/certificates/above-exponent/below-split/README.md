@@ -1,8 +1,7 @@
-# Faithful below-exponent split reproduction: staging
+# Below-exponent split reproduction
 
-No generator has been run or product source adopted.
-Seven frozen original data/theorem-source inputs feed the same checked constructors.
-Only CLI, machine paths and live apply/ref handling are removed.
-All157 changed A Lean files must regenerate byte-identically in scratch.
-All original case/leaf/angle guards and public statements are retained.
+The job `below-split:all157` verifies seven frozen original data and theorem-source inputs, then regenerates the
+157 split Lean files in scratch and compares them byte for byte with the committed sources
+([job command](../README.md)). The constructors are the checked originals with the command line and machine paths
+removed. All original case, leaf and angle guards and public statements are retained.
 Input files include the original declarations; no old checked proof is copied into a new theorem.

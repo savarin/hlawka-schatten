@@ -1,7 +1,6 @@
 name: Build
 
-# Started by hand (Actions tab or `gh workflow run build.yml`): a full run takes about 13 runner-hours,
-# so it runs once per batch of changes rather than on every push.
+# Start by hand from the Actions tab or with `gh workflow run build.yml`.
 on:
   workflow_dispatch:
 
@@ -12,11 +11,9 @@ concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 
-# The whole proof does not fit in one job on GitHub's standard runner (6 hours per job). Job `base`
-# builds the library, the statements and the smaller certificate groups; five `group` jobs build the
-# largest certificate groups side by side from its compiled files; job `final` merges them, builds
-# everything left (including the Solutions) and runs the boundary checks. The target lists only
-# decide where work happens: `final` builds every default target, so a stale list costs time only.
+# The base job builds the targets in .github/ci/base-targets.txt.
+# Five parallel jobs build below-exponent certificates. The final job merges the artifacts,
+# builds all default targets and runs four boundary audits.
 # Builds run inside a memory fence (.github/ci/fenced.sh) so the runner stays responsive.
 
 jobs:
@@ -38,7 +35,7 @@ jobs:
           lint: false
           use-mathlib-cache: true
           use-github-cache: false
-      - name: Build the library, the statements and stages 3 and 4a-4d
+      - name: Build the base targets and smaller below-exponent certificate groups
         run: bash .github/ci/fenced.sh lake build $(cat .github/ci/base-targets.txt)
       - name: Save the compiled files for the next jobs
         uses: actions/cache/save@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
@@ -212,3 +209,5 @@ jobs:
         run: bash .github/ci/fenced.sh python3 scripts/check_boundary.py comparator-construction-diagonal.json
       - name: Check below-exponent boundary
         run: bash .github/ci/fenced.sh python3 scripts/check_boundary.py comparator-construction-diagonal-below-exponent.json
+      - name: Check above-exponent boundary
+        run: bash .github/ci/fenced.sh python3 scripts/check_boundary.py comparator-construction-diagonal-above-exponent.json
