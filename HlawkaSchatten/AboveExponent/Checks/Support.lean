@@ -36,9 +36,17 @@ def qs (x y : Quad) : Quad := qa x (qn y)
 def qc (a : ℚ) (x : Quad) : Quad := ⟨a * x.u, a * x.v⟩
 def qm (J : ℚ) (x y : Quad) : Quad :=
   ⟨x.u * y.u + x.v * y.v * J, x.u * y.v + x.v * y.u⟩
-def qp (J : ℚ) (x : Quad) : ℕ → Quad
-  | 0 => qr 1
-  | n + 1 => qm J (qp J x n) x
+/-- Square-and-multiply power: `qpb J x fuel n` is `x ^ n` whenever `n ≤ fuel`. The fuel makes the
+recursion structural, so the kernel evaluates it directly; about `2 log₂ n` products replace `n`. -/
+def qpb (J : ℚ) (x : Quad) : ℕ → ℕ → Quad
+  | 0, _ => qr 1
+  | fuel + 1, n =>
+    if n = 0 then qr 1 else
+    let h := qpb J x fuel (n / 2)
+    let h2 := qm J h h
+    if n % 2 = 0 then h2 else qm J h2 x
+
+def qp (J : ℚ) (x : Quad) (n : ℕ) : Quad := qpb J x n n
 
 private noncomputable def qe (J : ℚ) (x : Quad) : ℝ :=
   (x.u : ℝ) + (x.v : ℝ) * Real.sqrt (J : ℝ)
@@ -71,11 +79,35 @@ private theorem qe_mul {J : ℚ} (hJ : 0 ≤ J) (x y : Quad) :
         (x.v : ℝ) * (y.v : ℝ) * (Real.sqrt (J : ℝ)) ^ 2 := by rw [hs]; ring
     _ = _ := by ring
 
+private theorem qe_qpb {J : ℚ} (hJ : 0 ≤ J) (x : Quad) :
+    ∀ fuel n, n ≤ fuel → qe J (qpb J x fuel n) = (qe J x) ^ n := by
+  intro fuel
+  induction fuel with
+  | zero =>
+    intro n hn
+    obtain rfl : n = 0 := Nat.le_zero.mp hn
+    simp [qpb, qe_rat]
+  | succ fuel ih =>
+    intro n hn
+    by_cases h0 : n = 0
+    · subst h0
+      simp [qpb, qe_rat]
+    · have hhalf : n / 2 ≤ fuel := by omega
+      have hrec := ih (n / 2) hhalf
+      have hsplit := Nat.div_add_mod n 2
+      by_cases hpar : n % 2 = 0
+      · simp only [qpb, h0, ite_false, hpar, ite_true, qe_mul hJ, hrec]
+        rw [← pow_add]
+        congr 1
+        omega
+      · simp only [qpb, h0, ite_false, hpar, qe_mul hJ, hrec]
+        rw [← pow_add, ← pow_succ]
+        congr 1
+        omega
+
 private theorem qe_pow {J : ℚ} (hJ : 0 ≤ J) (x : Quad) (n : ℕ) :
-    qe J (qp J x n) = (qe J x) ^ n := by
-  induction n with
-  | zero => simp [qp, qe_rat]
-  | succ n ih => simp only [qp, qe_mul hJ, ih, pow_succ]
+    qe J (qp J x n) = (qe J x) ^ n :=
+  qe_qpb hJ x n n le_rfl
 
 def qnn (J : ℚ) (x : Quad) : Bool :=
   if J = 0 ∨ x.v = 0 then decide (0 ≤ x.u)
