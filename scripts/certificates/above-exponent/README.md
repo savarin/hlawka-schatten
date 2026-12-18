@@ -5,7 +5,8 @@ The three subdirectories contain the constructors and exact inputs for the gener
 Lean and the independent proof replays establish the mathematical claims.
 
 `source-catalog.json` identifies the covered files, their contents and the producer of each generated file.
-Its scope is the above-exponent library, the two public boundary files and the changed endpoint sources.
+It covers every Lean file under `HlawkaSchatten/AboveExponent/`, the fourth Challenge and Solution, and the 157 split
+below-exponent sources. The three `HlawkaSchatten/AllExponents/` modules are outside its scope.
 The rest of the inherited library has its own source and reproduction instructions.
 The field `authored` means canonical source not emitted by these commands; it does not mean human authorship.
 

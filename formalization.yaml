@@ -16,7 +16,7 @@ project:
     its p-norm, for every real p from 2 through log(3)/log(3/2), inclusive.
     A fourth result shows that K_p is a Hlawka constant in every finite real coordinate
     space for every real p >= log(3)/log(3/2), and that max(1, K_p) is the least constant
-    for every real p >= 2 in dimension at least three.
+    for every real p >= 1 in dimension at least three.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -54,7 +54,7 @@ sources:
     authors: ["Ezzeri Esa"]
     type: "other"
     id: "https://github.com/savarin/hlawka-schatten"
-    location: "Lean proof in this repository, HlawkaSchatten/AboveExponent/ (entry FullRange.lean), at a69a255ee02b0e95d7553d7fe31fdd4cd82e889c"
+    location: "Lean proof in this repository, HlawkaSchatten/AboveExponent/ (entry FullRange.lean) and HlawkaSchatten/AllExponents/ (entry BestConstant.lean), at 63734c54471eec3a212ffcf8e2d0885c9435e093"
     relationship: "other"
     author_endorsement: "participated"
     note: >-
@@ -62,8 +62,12 @@ sources:
       by GPT 6.3 Astra, whose plan Claude Fable 5.2 reviewed at several stages; the written
       proof was reviewed by Claude Opus 5.5 and GPT 6.1 Sol and formalized in Lean by
       GPT 6.1 Sol agents. The comparison uses Bernstein polynomials. At the threshold
-      the proof invokes the third result. The 14 December 2026 search found no prior proof of
-      the full fourth result. Human experts have not examined the proof in depth.
+      the proof invokes the third result. A Claude agent in Claude Code extended the
+      least-constant theorem from p >= 2 to p >= 1. The extension proves the l_1 endpoint and
+      K_1 = 1 directly, uses the third result's stable-law transfer for
+      1 < p < log(3)/log(3/2), and reuses the existing lower-bound proof. The 14 December 2026
+      search found no prior proof of the full result above the threshold; below p = 2 the least
+      constant 1 is classical. Human experts have not examined the proof in depth.
   - title: "Problems and conjectures in matrix and operator inequalities"
     authors:
       - "Koenraad M. R. Audenaert"
@@ -130,8 +134,8 @@ sources:
       The third result adapts two of Lee's arguments: the dual four-ball
       criterion (Theorem 4.10) and the stable-law transfer (Theorem 4.6
       and Corollary 4.7, in dimension three). The Lean proof treats every
-      finite dimension, and the fourth result invokes the third at the
-      threshold. Proposition 3.8 gives the obstruction above the threshold,
+      finite dimension. The fourth result invokes the third at the
+      threshold and uses the same transfer for 1 < p < log(3)/log(3/2). Proposition 3.8 gives the obstruction above the threshold,
       and Corollary 3.10 extends it to every dimension n >= 3 by
       zero-padding. Conjecture 4.9 asks about the endpoint in dimension
       three, and Table 1 lists the open cases the third result settles.
@@ -220,7 +224,7 @@ status:
     the closed interval 2 <= p <= log(3)/log(3/2). The fourth result proves that
     K_p is a Hlawka constant in every finite real dimension for every real
     p >= log(3)/log(3/2), and identifies max(1, K_p) as the least constant
-    for every real p >= 2 and dimension at least three.
+    for every real p >= 1 and dimension at least three.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -295,9 +299,11 @@ automation:
                "Claude Fable 5.2 (Anthropic)"]
       framework: "Codex and Claude Code"
       tool_setup: >-
-        Sharp constant above the critical exponent: agents wrote and cross-reviewed
-        the written proof, formalized it in kernel-checked Lean layers, checked the
-        public statements and axioms, and measured the build's time and memory.
+        Sharp real constant: agents wrote and cross-reviewed the written proof,
+        formalized it in kernel-checked Lean layers, extended the least-constant
+        theorem to p >= 1 using new endpoint lemmas and the existing transfer and
+        lower-bound proofs, checked the public statements and axioms, and measured
+        the build's time and memory.
   notes: >-
     Existence: the Lean proof was developed in small kernel-checked layers
     and audited at the publication boundary for dimensional uniformity and
@@ -309,9 +315,11 @@ automation:
     formalized the final argument in Lean. Below the critical exponent:
     the author directed the research and verification. The agents developed
     and reviewed the regional arguments and their assembly, generated exact
-    certificates, and checked the public boundary. Above the critical exponent:
-    the author directed the work; GPT 6.3 Astra wrote the argument, Claude and GPT
-    agents reviewed it, and GPT 6.1 Sol agents formalized it.
+    certificates, and checked the public boundary. Sharp real constant: the
+    author directed the work; GPT 6.3 Astra wrote the argument, Claude and GPT
+    agents reviewed it, and GPT 6.1 Sol agents formalized it; a Claude agent in
+    Claude Code extended the least-constant theorem to p >= 1 using new endpoint
+    lemmas and the existing transfer and lower-bound proofs.
 
 fidelity:
   divergences: >-
@@ -340,13 +348,16 @@ fidelity:
     third result is separate from this repository.
     The fourth Challenge defines the norm, the deficit functions, the Hlawka predicate and
     the four cyclic quantities inline. It takes the supremum on the closed interval [1/2, 2].
-    FullRange combines FiniteRange and UpperRay at 17/4. The proof reuses the below-exponent
-    theorem for 2 <= p <= log(3)/log(3/2). The lemma cover_of_corners combines the Krein–Milman
-    theorem with an integer check for each of 35 polyhedra. Neither theorem in the fourth
-    Challenge treats complex coordinates, p = infinity or equality cases.
+    FullRange combines FiniteRange and UpperRay at 17/4. Up to log(3)/log(3/2) the
+    least-constant proof (AllExponents) uses the below-exponent theorem at the threshold, its
+    stable-law transfer below it, and the l_1 endpoint at p = 1. The lemma cover_of_corners
+    combines the Krein–Milman theorem with an integer check for each of 35 polyhedra. Neither
+    theorem in the fourth Challenge treats complex coordinates, p = infinity or equality
+    cases. The library's complex_isLeast_of_public takes two external complex-coordinate
+    theorems as hypotheses and is not part of the Challenge.
 
 review:
-  status: "agent-reviewed"  # Boundary audit, build, statement comparison, axiom checks and replays on a69a255, 2026-12-17.
+  status: "agent-reviewed"  # Boundary audit, build, statement comparison, axiom checks and replays on 63734c5, 2026-12-17.
   reviewers:
     - "Ezzeri Esa"
     - "GPT 5.6 Sol (OpenAI)"
@@ -378,36 +389,43 @@ review:
     The three historical registry entries concern their respective commits.
     For the fourth result, the author and Claude Opus 5.5 reviewed the statements. On December 14,
     2026, a Codex agent matched the approved Challenge to the Solution statements and library
-    definitions and checked the joins and Comparator configuration. The reviewed Challenge is
-    unchanged at a69a255 (SHA-256
+    definitions and checked the joins and Comparator configuration. The Challenge reviewed
+    then is unchanged through a69a255 (SHA-256
     d176252cb5851aa6fb402485fc86d07946e17681ff443f9d633e710ef6301cb7). The review covered an
-    earlier version of FiniteRange.lean.
-    The local run below read proof-source commit a69a255ee02b0e95d7553d7fe31fdd4cd82e889c on
+    earlier version of FiniteRange.lean. On December 17, 2026, the author approved weakening
+    the hypothesis of best_constant_every_exponent from 2 <= p to 1 <= p; Claude Opus 5.5
+    checked that the Challenge changed only there and in comments (SHA-256
+    b29fe43eaccecee1fd8a790e9d2abfd85d7dc88c6207a1ca4dae6dbd298e9891).
+    The local run below read proof-source commit 63734c54471eec3a212ffcf8e2d0885c9435e093 on
     December 17, 2026, with Lean and NanoDa v4.37.0-rc1 and con-ron v4.37.0-rc2.
-    Fresh build, Solution only: 1,315 s, 16 workers, peak sampled total memory 16.8 GB.
+    Fresh build, Solution only: 1,450 s, 16 workers, peak sampled total memory 16.0 GB.
     Standalone Challenge build: 2.3 s.
-    Exports: Challenge 11.6 s; Solution 88.0 s.
-    Comparator and stock Lean replay accepted in 5,495 s.
-    Con-ron verified replay accepted in 1,736 s; advisory NanoDa accepted in 1,259 s.
-    Separate full strict NanoDa accepted in 1,252 s, outside the timed pipeline.
+    Exports: Challenge 11.9 s; Solution 94.3 s.
+    Comparator and stock Lean replay accepted in 6,619 s.
+    Con-ron verified replay accepted in 1,830 s; advisory NanoDa accepted in 1,318 s.
+    Separate full strict NanoDa accepted in 1,309 s, outside the timed pipeline.
     The altered Challenge (K_p replaced by K_p - 1 in hlawka_cyclic_above_exponent) was rejected at
     compare_statements; the kernels were skipped.
     Both actual axiom sets are exactly propext, Classical.choice and Quot.sound.
-    Continuous timed pipeline: 9,984 s observed monotonic elapsed; with the strict replay, control
-    and axiom checks: 11,299 s.
-    By the author's account no other jobs ran on the machine; a sampler found no other Lean-family
-    process in 745 samples at 15-second intervals from about 107 s into the run. Wall and monotonic
-    clocks agree within 0.4 s.
+    Continuous timed pipeline: 11,407 s observed monotonic elapsed; with the strict replay, control
+    and axiom checks: 12,805 s.
+    The sampler detected other Lean processes in 6 of 852 samples taken about 15 seconds apart.
+    It did not track non-Lean work. The timed pipeline took 14.3% longer than on a69a255. These
+    timings include periods of concurrent work. Wall and monotonic clocks agree within 0.3 s.
     Timings are observed without adjustment, not a guaranteed upper bound.
     This macOS arm64 run reused external dependency caches and no project artifacts; it was not Linux-sandboxed.
-    The build includes the complete below-exponent proof; its earlier standalone timings are historical context.
-    Relative to 14cd76e5 (build, replays, control and axiom checks on 2026-12-16), a69a255 changes
-    only Checks/Support.lean (adding qpb and qe_qpb, computing qp by repeated squaring, and reproving
-    qe_pow with its statement unchanged) and the byte count and digest in its catalog entry.
-    A summary of the receipt is in verification/above-exponent-a69a255.json.
-    Separately, later on 2026-12-17, scripts/check_boundary.py passed on a69a255 in 32 s, reusing
-    the a69a255 build (schema, imports, metadata and axioms; it does not compare statements).
-    Frozen proof-source commit: a69a255ee02b0e95d7553d7fe31fdd4cd82e889c
+    The build includes the complete below-exponent proof.
+    Relative to a69a255, 63734c5 adds HlawkaSchatten/AllExponents/ and a standalone axiom audit,
+    weakens the least-constant hypothesis to 1 <= p in the Challenge and Solution, and updates both
+    files' catalog entries; the records commit on top deletes the audit, which Palomar's file rules
+    reject.
+    A summary of the receipt is in verification/sharp-real-63734c5.json.
+    Separately, scripts/check_boundary.py ran on 63734c5 from 19:43:45 to 19:44:25 PST (40 s) and
+    passed. It checked configuration, imports, metadata and axioms. It did not compare statements.
+    The earlier run on a69a255, for the p >= 2 statement the same morning, with no other
+    Lean-family process seen in 745 samples,
+    accepted with a 9,984 s timed pipeline; its summary is verification/above-exponent-a69a255.json.
+    Frozen proof-source commit: 63734c54471eec3a212ffcf8e2d0885c9435e093
 
 alignment:
   namespace: "PalomarHlawkaSchatten"
@@ -455,7 +473,7 @@ alignment:
       lean: "HlawkaSchatten.LpThreshold.best_constant_every_exponent"
       module: "ConstructionDiagonalAboveExponentSolution"
       status: "proved"
-      note: "IsLeast: max(1, K_p) is a Hlawka constant and no smaller constant is, for every real p >= 2 and dimension >= 3."
+      note: "IsLeast: max(1, K_p) is a Hlawka constant and no smaller constant is, for every real p >= 1 and dimension >= 3."
 
 acknowledgements: >-
   Mathlib contributors; leanprover/comparator and NanoDa maintainers.

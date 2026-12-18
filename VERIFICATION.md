@@ -31,9 +31,10 @@ Solution's theorems have exactly the Challenge's statements and use no axioms be
   `7016578d` and `a69a255`, 150 below-exponent modules were added and 7 changed, splitting
   the vertex-corner (G3) certificate checks into smaller files to lower peak memory. Its
   theorem, Challenge, Solution and Comparator configuration are unchanged. Result 4 uses
-  this library at the critical exponent and, for its least-constant theorem, throughout [2,
-  p_W], so result 4's checks on `a69a255` (below) replayed the exported proofs from the
-  changed modules; result 3's own Comparator check has not been repeated on them.
+  this library: its theorem at the critical exponent, and its stable-law transfer for
+  1 < p < p_W. So result 4's checks on `63734c5` (below) replayed the exported
+  proofs from the changed modules; result 3's own Comparator check has not been repeated on
+  them.
 
 ## Local checks
 
@@ -55,7 +56,7 @@ that the altered statement is false.
 | Existence | v4.37.0-rc1, `71290e0`, 2026-11-27 | clean, in the 16 min 48 s full build | accepted on v4.33.0 at `79aa498`, 2026-09-22; not rerun | none run locally | `m ≤ M` → `M < m`: rejected, v4.33.0, 2026-09-22 |
 | Construction | v4.37.0-rc1, `71290e0`, 2026-11-27 | clean, in the 16 min 48 s full build | accepted on v4.33.0 at `79aa498`, 2026-09-22; not rerun | none run locally | `diagonal_hlawka_bound`: `p ≥ 256` → `p ≥ 255`: rejected, v4.33.0, 2026-09-22 |
 | Below exponent | v4.37.0-rc1, `71290e0`, 2026-11-27 | clean, 16 min 48 s; maximum resident memory 8.3 GB | accepted, about 1 h 30 min (README at `7016578d`) | NanoDa: accepted, about 22 min (same source) | upper endpoint + 1: rejected |
-| [Above exponent](verification/above-exponent-a69a255.json) | v4.37.0-rc1, `a69a255`, 2026-12-17 | clean Solution build, 21 min 55 s; peak sampled sum of build processes' memory 16.8 GB | accepted, 1 h 31 min 35 s | con-ron: accepted, 28 min 56 s; NanoDa: accepted, 20 min 59 s | `hlawka_cyclic_above_exponent`: `K_p` → `K_p − 1`: rejected |
+| [Sharp real constant](verification/sharp-real-63734c5.json) | v4.37.0-rc1, `63734c5`, 2026-12-17 | clean Solution build, 24 min 10 s; peak sampled sum of build processes' memory 16.0 GB | accepted, 1 h 50 min 19 s | con-ron: accepted, 30 min 30 s; NanoDa: accepted, 21 min 58 s | `hlawka_cyclic_above_exponent`: `K_p` → `K_p − 1`: rejected |
 
 The two build memory figures measure different things: the maximum resident memory that
 `time` reports for result 3, and the peak sampled sum of all build processes' memory for
@@ -83,49 +84,61 @@ result 4.
   the [README at
   `7016578d`](https://github.com/savarin/hlawka-schatten/blob/7016578d181944149ce1c9887e48ad83f77827a8/README.md#verification).
 
-**Above the critical exponent**
+**Sharp real constant**
 - A summary of this run's receipt, without local paths, is in
-  [verification/above-exponent-a69a255.json](verification/above-exponent-a69a255.json).
-- The Solution was built from a fresh copy of the source at `a69a255`, with precompiled
+  [verification/sharp-real-63734c5.json](verification/sharp-real-63734c5.json).
+- The Solution was built from a fresh copy of the source at `63734c5`, with precompiled
   external dependencies, no reused project build files and 16 workers; the build includes
   the complete below-exponent proof.
-- By the author's account, no other jobs ran on the machine during the run, Lean or
-  otherwise. A sampler also found no other Lean-family process in 745 samples at 15-second
-  intervals, starting about 107 s into the run.
+- In 6 of 852 samples taken about 15 seconds apart, the sampler detected Lean v4.33.1 processes
+  running with `-j1` outside the run's process tree. It did not track non-Lean work. The timed
+  pipeline took 14.3% longer than on `a69a255`, whose Solution export was nearly the same size.
+  These timings include periods of concurrent work.
 - In Palomar's checker order (source preparation, build, export, Comparator with Lean's
-  kernel, con-ron, advisory NanoDa) one continuous run took 2 h 46 min 24 s. Palomar's
+  kernel, con-ron, advisory NanoDa) one continuous run took 3 h 10 min 7 s. Palomar's
   standard profile shares one 5.5-hour budget among setup, build, export and all checks.
   These are times on the M4 Max; Palomar's machines differ, so they do not predict its time.
 - con-ron was the macOS build from Lean v4.37.0-rc2, the release whose con-ron Palomar uses
   for this toolchain, run with `--verified` and 2 jobs. NanoDa used 4 threads.
 - After that run, a strict NanoDa replay, which treats any axiom outside the three as an
-  error, accepted in 20 min 52 s; the altered Challenge, in which only
+  error, accepted in 21 min 49 s; the altered Challenge, in which only
   `hlawka_cyclic_above_exponent` changed (K_p → K_p − 1), was rejected; and Lean listed
   exactly `propext`, `Classical.choice` and `Quot.sound` for both theorems. The run and these
-  three checks took 3 h 8 min 19 s in all.
-- Peak sampled sum of process memory: Comparator and stock Lean combined 7.33 GB, con-ron
-  4.92 GB, advisory NanoDa 5.54 GB. The Solution export is 1.96 GB, SHA-256 prefix `9ce851c5`.
-- Relative to the previous proof source `14cd76e5`, `a69a255` changes only
-  `HlawkaSchatten/AboveExponent/Checks/Support.lean` and that file's catalog entry: it adds
-  `qpb` and `qe_qpb`, computes `qp` by repeated squaring instead of one multiplication at a
-  time, reproves `qe_pow` with its statement unchanged, and updates the entry's byte count
-  and digest.
-- The reviewed Challenge has SHA-256
-  `d176252cb5851aa6fb402485fc86d07946e17681ff443f9d633e710ef6301cb7`; commits after `a69a255`
-  change no Lean file.
-- Separately, later on 2026-12-17, `scripts/check_boundary.py` passed on `a69a255` with Lean
-  v4.37.0-rc1, in 32 s on that run's build: Comparator configuration keys and selected
-  values; text searches for the Challenge's direct imports, `sorry` tokens and declarations
-  and for the metadata fields; both modules build; and both theorems use only the three
-  permitted axioms. It does not compare statements; Comparator does.
+  three checks took 3 h 33 min 25 s in all.
+- Peak sampled sum of process memory: Comparator and stock Lean combined 6.85 GB, con-ron
+  4.90 GB, advisory NanoDa 5.28 GB. The Solution export is 1.96 GB, SHA-256 prefix `c2fd8808`.
+- Relative to `a69a255`, the intervening commit `1dd30e6` changed the records and workflows
+  but no Lean source. `63734c5` adds `HlawkaSchatten/AllExponents/` (three modules, 226
+  lines) and a standalone axiom audit. It weakens the hypothesis of
+  `best_constant_every_exponent` from 2 ≤ p to 1 ≤ p in both the Challenge and the Solution,
+  updates their comments, and changes the Solution to import `AllExponents.BestConstant` and
+  apply its theorem. It also updates both boundary files' catalog entries.
+- The Challenge has SHA-256
+  `b29fe43eaccecee1fd8a790e9d2abfd85d7dc88c6207a1ca4dae6dbd298e9891`. The records commit on
+  top of `63734c5` deletes the standalone audit `scripts/p-ge-1/Axioms.lean`, which Palomar's
+  file rules reject because it does not begin with `module`; the Challenge, Solution, library
+  and Comparator configuration are unchanged from `63734c5`.
+- Separately, `scripts/check_boundary.py` ran on `63734c5` with Lean v4.37.0-rc1 from 19:43:45
+  to 19:44:25 PST (40 s) and passed. It checks Comparator
+  configuration keys and selected values; text searches for the Challenge's direct imports,
+  `sorry` tokens and declarations and for the metadata fields; both modules build; and both
+  theorems use only the three permitted axioms. It does not compare statements; Comparator
+  does.
 
-**Earlier checks of the above-exponent result**
+**Earlier checks of the sharp real constant**
+- `a69a255`, 2026-12-17, when the least-constant theorem started at p ≥ 2 (Challenge SHA-256
+  `d176252c…`): one continuous run in Palomar's checker order took 2 h 46 min 24 s, with
+  Comparator and Lean's kernel accepting in 1 h 31 min 35 s, con-ron in 28 min 56 s and
+  advisory NanoDa in 20 min 59 s; strict NanoDa accepted, the negative control was rejected,
+  and both theorems' axioms were the three; 3 h 8 min 19 s in all, with no other Lean-family
+  process in 745 samples. The receipt summary is
+  [verification/above-exponent-a69a255.json](verification/above-exponent-a69a255.json).
 - `14cd76e5`, 2026-12-16, with the same toolchains: positive checks accepted; in the
   negative control only `hlawka_cyclic_above_exponent` changed (K_p → K_p − 1), and it was
   rejected. After con-ron accepted, an optional replay by macOS con-leche v4.37.0-rc2 (the
   checker Palomar falls back to when con-ron cannot decide) also accepted, in 49 min 22 s, outside
-  the timed run; no fallback was needed, and con-leche did not run on `a69a255`. Other Lean
-  jobs ran during part of that run, so this file quotes no other times from it.
+  the timed run; no fallback was needed, and con-leche did not run on later commits. Other
+  Lean jobs ran during part of that run, so this file quotes no other times from it.
 - An earlier certificate-route version (separate certificates on many small exponent
   intervals; `a44077be` to `c692cbe9`) was checked on `c692cbe9` with Lean v4.37.0-rc1,
   completed 2026-12-15: stock Lean and strict NanoDa accepted; in the negative control only
@@ -151,7 +164,7 @@ table links each Challenge as registered.
   when con-ron cannot, and runs NanoDa as an advisory check: only a NanoDa rejection blocks
   acceptance; running out of time or memory, a recognized size limit, a stack overflow, a
   decline or a skip is only a warning.
-  The above-exponent local checks follow that order.
+  The fourth result's local checks follow that order.
 - Palomar's AI editorial review checks that each Lean statement matches its written
   description and that the result has a plausible research audience. It raised no warnings
   on any entry; on the first two it found no blocking problem, and the third records its
@@ -166,14 +179,14 @@ table links each Challenge as registered.
 
 Each Solution proves its Challenge from the library and imports no Challenge, directly or
 through the library. The counts are the project modules each Solution imports, itself
-included, at `a69a255`.
+included, at `63734c5`.
 
 | Result | Challenge | Solution | Theorems | Challenge lines (code / total) | Modules imported | Containing `decide +kernel` |
 |---|---|---|---:|---:|---:|---:|
 | Existence | [ExistenceChallenge.lean](ExistenceChallenge.lean) | [ExistenceSolution.lean](ExistenceSolution.lean) | 1 | 41 / 86 | 18 | 0 |
 | Construction | [ConstructionDiagonalChallenge.lean](ConstructionDiagonalChallenge.lean) | [ConstructionDiagonalSolution.lean](ConstructionDiagonalSolution.lean) | 3 | 38 / 90 | 37 | 0 |
 | Below exponent | [ConstructionDiagonalBelowExponentChallenge.lean](ConstructionDiagonalBelowExponentChallenge.lean) | [ConstructionDiagonalBelowExponentSolution.lean](ConstructionDiagonalBelowExponentSolution.lean) | 1 | 29 / 71 | 4,266 | 3,442 |
-| Above exponent | [ConstructionDiagonalAboveExponentChallenge.lean](ConstructionDiagonalAboveExponentChallenge.lean) | [ConstructionDiagonalAboveExponentSolution.lean](ConstructionDiagonalAboveExponentSolution.lean) | 2 | 42 / 95 | 5,314 | 3,686 |
+| Sharp real constant | [ConstructionDiagonalAboveExponentChallenge.lean](ConstructionDiagonalAboveExponentChallenge.lean) | [ConstructionDiagonalAboveExponentSolution.lean](ConstructionDiagonalAboveExponentSolution.lean) | 2 | 42 / 95 | 5,317 | 3,686 |
 
 What each Challenge defines besides its theorems (only the theorems contain `sorry`):
 - **Existence:** the four gap definitions and the Schatten norm, through Mathlib's singular
@@ -182,8 +195,8 @@ What each Challenge defines besides its theorems (only the theorems contain `sor
   compact supremum.
 - **Below exponent:** `pairGap`, `tripleGap`, `pairGapSum`, `HasHlawkaConstant` and the
   finite coordinate norm `lpNorm`.
-- **Above exponent:** the same five, and K_p by the same expressions as the construction
-  (`cyclicA`, `cyclicB`, `cyclicRatio`, `cyclicConstant`).
+- **Sharp real constant:** the same five, and K_p by the same expressions as the
+  construction (`cyclicA`, `cyclicB`, `cyclicRatio`, `cyclicConstant`).
 
 Results 3 and 4 rest on generated certificates: committed data that a Boolean checker
 accepts, with a soundness proof that acceptance implies the mathematical bound.
@@ -191,8 +204,8 @@ accepts, with a soundness proof that acceptance implies the mathematical bound.
 natural-number literals, so the computation is part of the proof that every checker replays.
 The table's last column counts the imported modules whose source contains `decide +kernel`;
 the curvature-replay tactic's own file is among them, and 48 more below-exponent modules run
-it through that tactic. The above-exponent count, 3,686, is result 3's 3,442 plus 244 of its
-own, including the 35 corner-hull checks.
+it through that tactic. The fourth result's count, 3,686, is result 3's 3,442 plus 244 of its
+own, including the 35 corner-hull checks; `HlawkaSchatten/AllExponents/` adds none.
 - **The kernels check the certificate proofs.** No proof uses `native_decide` (which trusts
   compiled code), `Lean.ofReduceBool` or an added axiom, so Lean's kernel checks every
   certificate proof as the library builds, and the independent checkers check every
@@ -228,16 +241,21 @@ main declarations.
   their proofs; `Assembly` adds the Euclidean case and the stable-law transfer;
   [Complete](HlawkaSchatten/BelowExponent/Complete.lean) supplies the theorem to the Solution.
   [Region and import map](BLUEPRINT.md#below-exponent-proof-library)
-- **Above exponent:** `HlawkaSchatten/AboveExponent/`.
-  [FullRange](HlawkaSchatten/AboveExponent/FullRange.lean) joins `FiniteRange`
-  (p_W < p ≤ 17/4) and `UpperRay.RayActualCloseV2` (p ≥ 17/4), uses the below-exponent
-  theorem at p_W, and `Optimality` gives the least constant, using the below-exponent theorem
-  again throughout [2, p_W]. The Solution imports only
-  `HlawkaSchatten.AboveExponent` and applies `FullRange.cyclic_hlawka` and
-  `FullRange.least_constant`. [Module table](BLUEPRINT.md#above-exponent-proof-library)
+- **Sharp real constant:** `HlawkaSchatten/AboveExponent/` and
+  `HlawkaSchatten/AllExponents/`. [FullRange](HlawkaSchatten/AboveExponent/FullRange.lean)
+  joins `FiniteRange` (p_W < p ≤ 17/4) and `UpperRay.RayActualCloseV2` (p ≥ 17/4), and uses
+  the third result at p_W. Its `least_constant` theorem covers p ≥ 2 and n ≥ 3.
+  [BestConstant](HlawkaSchatten/AllExponents/BestConstant.lean) extends this to p ≥ 1 and
+  n ≥ 3. At p = 1 the proof sums the one-dimensional inequality. For 1 < p < p_W it transfers
+  the bound down from p_W. At p_W it uses the third result directly, and above p_W it applies
+  `FullRange.least_constant`. The Solution imports `HlawkaSchatten.AboveExponent` and
+  `HlawkaSchatten.AllExponents.BestConstant` and applies `FullRange.cyclic_hlawka` and
+  `AllExponents.best_constant_every_exponent`.
+  [Module table](BLUEPRINT.md#above-exponent-proof-library)
   Erratum: `FullRange.lean`'s module heading says "for every finite real exponent"; its
   theorems need p ≥ p_W for the bound and p ≥ 2 with dimension at least three for the least
-  constant, as the Challenge states. The heading is left as checked at `a69a255`.
+  constant. The Challenge's least-constant statement, for p ≥ 1, is proved in
+  `AllExponents.BestConstant`. The heading is left as checked at `a69a255`.
 
 ## Running the checks
 
@@ -263,7 +281,7 @@ The negative controls:
   writes logs, hashes and a receipt to a new directory; on a trusted macOS checkout, `--local`
   runs Comparator without its sandbox. Given this configuration, `negative_control.sh` runs
   this script.
-- **Above exponent:** this repository has no command for its export replays or negative
+- **Sharp real constant:** this repository has no command for its export replays or negative
   control. They ran from scripts kept outside it, because `negative_control.sh` accepts only
   the first three configurations.
 
@@ -285,7 +303,7 @@ byte for byte.
 The manual [CI workflow](.github/workflows/build.yml) has seven jobs: one builds the base
 targets and the smaller below-exponent certificate groups, five build the largest groups in
 parallel, and the last builds the remaining default targets and runs all four boundary
-audits. The nine default targets reach 5,348 of the 5,412 project modules; the other 64 are
+audits. The nine default targets reach 5,351 of the 5,415 project modules; the other 64 are
 the unused above-exponent modules. The README at `7016578d`, before the fourth proof, estimated a
 full run at about 13 runner-hours; no timing of the current workflow is recorded.
 

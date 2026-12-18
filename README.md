@@ -19,17 +19,17 @@ triple; C = 1 is Hlawka's classical inequality.
    inequality holds with constant one in every finite dimension, where the
    critical exponent is p_W = log 3 / log(3/2) ≈ 2.7095.
    *Palomar: PALOMAR-2026-11-29-000084*
-4. **Above the critical exponent** (real ℓ_p, p ≥ p_W).
-   K_p is a Hlawka constant in every finite dimension n; for p ≥ 2 and
-   n ≥ 3, the least constant is max(1, K_p). *Palomar: TBD*
+4. **Sharp real constant** (real ℓ_p, p ≥ 1). Building on result 3, in every
+   dimension n ≥ 3 the least Hlawka constant is max(1, K_p): 1 up to p_W and K_p
+   above it. From p_W up, K_p works in every finite dimension. *Palomar: TBD*
 
 ```text
 p:            1    2   p_W≈2.71              256        ∞
               ├────┼────┼────────────────────┼──────────┤
 1 Existence   ○───── finite, dimension-independent ─────○     Schatten norms
-3 Below exponent   ├─ 1 ┤                                     real ℓ_p, every dimension
-4 Above exponent        ├── K_p works, least if n ≥ 3 ──○     real ℓ_p, every dimension
 2 Construction                               ├─ sharp ──○     complex diagonal, size ≥ 3
+3 Below exponent   ├─ 1 ┤                                     real ℓ_p, every dimension
+4 Sharp real  ├─── 1 ───┼───────── K_p ─────────────────○     real ℓ_p, least if n ≥ 3
 ```
 
 ## Statements
@@ -61,13 +61,13 @@ Below the critical exponent, stated in its
 - `hlawka_holds_below_exponent`: for every real p in [2, p_W] and every
   dimension n, 1 is a Hlawka constant for real ℓ_pⁿ.
 
-Above the critical exponent, stated in its
+The sharp real constant, stated in its
 [Challenge](ConstructionDiagonalAboveExponentChallenge.lean) and proved in its
 [Solution](ConstructionDiagonalAboveExponentSolution.lean):
 
 - `hlawka_cyclic_above_exponent`: for every real p ≥ p_W and every dimension
   n, K_p is a Hlawka constant for real ℓ_pⁿ.
-- `best_constant_every_exponent`: for every real p ≥ 2 and every dimension
+- `best_constant_every_exponent`: for every real p ≥ 1 and every dimension
   n ≥ 3, the least Hlawka constant for real ℓ_pⁿ is max(1, K_p).
 
 ## Palomar
@@ -123,8 +123,7 @@ negative for 2 < p ≤ p_W. A [Prove2Me mission](https://prove2.me/missions/Shar
 constant-one theorem (its leaf A).
 
 The range lies between two classical facts. Constant one holds for 1 ≤ p < 2,
-through the isometric embedding of ℓ_p in L¹ (not formalized here), and fails
-above p_W: for the triple (−1, 1, 1), (1, −1, 1), (1, 1, −1), each vector and
+through the isometric embedding of ℓ_p in L¹, and fails above p_W: for the triple (−1, 1, 1), (1, −1, 1), (1, 1, −1), each vector and
 the sum have norm 3^(1/p) and each pair sum has norm 2, so constant one needs
 6 ≤ 4 · 3^(1/p), that is, p ≤ p_W.
 [Witsenhausen](https://doi.org/10.1090/S0002-9939-1973-0390916-0) records this
@@ -132,15 +131,15 @@ example, crediting D. M. and M. F. Smiley; zero-padding extends it to every
 n ≥ 3 (Lee, Corollary 3.10). For n ≥ 3 the failure also follows from the next
 result's least-constant theorem and the library's lemma that K_p > 1 above p_W.
 
-**Above the critical exponent** settles real ℓ_p from p_W up, with the same K_p
-as the construction: K_p is a Hlawka constant in every finite dimension, and for
-p ≥ 2 and dimension at least three the least constant is max(1, K_p). The library
-also proves K_p = 1 for 2 ≤ p ≤ p_W and K_p > 1 above p_W, so that least constant is
-1 up to p_W and K_p beyond it: for p ≥ 2 and dimension at least three, constant
-one holds exactly when p ≤ p_W. The L¹ embedding (not formalized) extends this
-to 1 ≤ p ≤ p_W. The bound for p ≥ p_W also answers the same mission's other
-question (leaf B): whether K_p is a Hlawka constant in real dimension three for
-p_W ≤ p ≤ 4.
+**The sharp real constant** is max(1, K_p) for every p ≥ 1 and dimension at
+least three, with the same K_p as the construction; from p_W up, K_p works in
+every finite dimension. The library proves K_p = 1 on [1, p_W] and K_p > 1 above
+p_W, so the maximum is always K_p, and in dimension at least three constant one
+works exactly through p_W. For real ℓ₁ the library gives constant one in every
+finite dimension, although no finite constant works for the trace norm on 2 × 2
+matrices. The bound for p ≥ p_W also
+answers the same mission's other question (leaf B): whether K_p is a Hlawka
+constant in real dimension three for p_W ≤ p ≤ 4.
 
 This repository does not determine the sharp constant for general operators or the complex diagonal constant for 1 < p < 256.
 
@@ -201,13 +200,24 @@ the stable laws and carries out the averaging in every finite dimension from two
 dimensions 0 and 1 are handled directly. The Euclidean case p = 2 is proved separately, by averaging over Gaussian
 projections.
 
-**Above the critical exponent** proves again that the worst triple is a cyclic
-one, now in real coordinates for every p above p_W. Over triples in ℝ³ with
+**The sharp real constant** has two ranges. For 1 ≤ p ≤ p_W, one works in every
+finite dimension. The third result gives the bound at p_W, and the same
+stable-law argument carries it down to every 1 < p < p_W. At p = 1 the ℓ₁ norm
+is a sum of absolute values, so summing the one-dimensional inequality over the
+coordinates gives the bound.
+
+For 1 < p ≤ p_W this bound, applied to the cyclic triples, keeps the cyclic ratio
+(triple deficit divided by the sum of the pair deficits) at most 1, and it equals
+1 at t = 2. At p = 1 the ratio is 1/2 on [1/2, 1] and t/2 on [1, 2]. Hence
+K_p = 1 throughout the lower range.
+
+Above p_W the proof shows again that the worst triple is a cyclic one, now in
+real coordinates. Over triples in ℝ³ with
 positive triple deficit, it minimizes the ratio of the pair-deficit sum to the
 triple deficit. Cyclic triples show that the minimum is at most 1/K_p; comparing
 a minimizing triple with a stationary cyclic triple shows that it is at least
 1/K_p. The three-coordinate reduction then gives the inequality in every finite
-dimension, and at p_W, where K_p = 1, the previous result supplies it. In
+dimension. In
 dimension three and up, the triple (x, −x, 0) with x ≠ 0 shows that no constant
 below 1 works, and the cyclic triples show that none below K_p does.
 
@@ -229,8 +239,10 @@ For existence and the construction, a search of the
 through September 2026 found no prior proof. Below
 the critical exponent, a search on 21 November 2026 found no resolution of Lee's
 Conjecture 4.9; constant one is classical for 1 ≤ p ≤ 2, through the L¹
-embedding, so the claim concerns p > 2. Above the critical exponent, a search on
-14 December 2026 found no prior proof of the full result. No search covered
+embedding, so the claim concerns p > 2. For the sharp real constant, a search on
+14 December 2026 found no prior proof of the full result above the critical
+exponent; up to p_W its value 1 comes from the third result and, below 2, is
+classical. No search covered
 other proof assistants. The proofs have not been examined in depth by human
 experts, and the novelty of their ideas has not been established.
 

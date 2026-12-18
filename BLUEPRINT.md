@@ -35,7 +35,7 @@ credits this counterexample to D. M. and M. F. Smiley. Its pair sums have norm
 The fourth target concerns real ℓ_pⁿ:
 
 - For every real p ≥ p_W, prove that K_p works for all n ≥ 0 (`hlawka_cyclic_above_exponent`).
-- For every real p ≥ 2 and n ≥ 3, prove that max(1, K_p) is the least admissible constant
+- For every real p ≥ 1 and n ≥ 3, prove that max(1, K_p) is the least admissible constant
   (`best_constant_every_exponent`).
 
 Both theorems are in `HlawkaSchatten.LpThreshold`.
@@ -87,8 +87,8 @@ deficit.
 
 ### Sharp diagonal constant (p ≥ 256)
 
-The first route shows that some constant works, not which is smallest. On
-complex diagonal matrices the smallest is K_p, and the operator-norm witness
+The first route shows that some constant works, not which is smallest. For
+complex diagonal matrices of size at least three, the smallest is K_p, and the operator-norm witness
 above is the t = 1 member of the cyclic family that defines it: after
 normalization, a strict counterexample would have to lie near that triple.
 This route shares three inputs with the first — the gap definitions, the
@@ -305,9 +305,26 @@ Dimensions zero and one are handled directly.
 [Lee's dimension-three transfer](https://arxiv.org/html/2610.23785v1#S4.Thmtheorem6) ·
 [Stable-law nesting, Molchanov–Nagel](https://arxiv.org/abs/1806.08036)
 
-### Sharp constant above the critical exponent
+### Sharp real constant
 
-At p_W the third result gives constant one, and K_p = 1. For p > p_W let λ be the infimum
+**Up to the critical exponent.** The third result gives constant one at p_W in every finite
+dimension. The moment estimate above needs only 1/p_W < p/p_W < 1. Thus the same averaging
+works for every 1 < p < p_W, including p = 2. At p = 1, sum Hlawka's inequality on ℝ
+(`hilbert_hlawka`) over the coordinates.
+
+**Sharpness.** The lower bound needs only p > 0. In dimension n ≥ 3 take the first unit
+vector x. For (x, −x, 0) the triple deficit and the sum of the pair deficits both equal 2.
+Thus 2 ≤ 2C, so 1 is best on [1, p_W].
+
+**The cyclic maximum.** For 1 < p ≤ p_W the bound in dimension three gives R_p(t) ≤ 1 on
+[1/2, 2], with equality at t = 2. At p = 1 the numerator on this interval is 6t. The
+denominator is 12t up to t = 1 and 12 thereafter. Thus R_1(t) is 1/2 on [1/2, 1] and t/2
+on [1, 2]. Again the maximum is 1 at t = 2.
+[FromCritical](HlawkaSchatten/AllExponents/FromCritical.lean) ·
+[ConstantOne](HlawkaSchatten/AllExponents/ConstantOne.lean) ·
+[BestConstant](HlawkaSchatten/AllExponents/BestConstant.lean)
+
+**Above the critical exponent.** For p > p_W let λ be the infimum
 of the ratio of the pair-deficit sum to the triple deficit over triples in ℝ³ with positive
 triple deficit. Cyclic triples give λ ≤ 1/K_p. To prove the reverse inequality,
 [FiniteRange](HlawkaSchatten/AboveExponent/FiniteRange.lean) treats (p_W, 16/5], [16/5, 17/5]
@@ -315,7 +332,7 @@ and [17/5, 17/4]. For p ≥ 17/4, `UpperRay.RayActualCloseV2` uses curvature est
 compare a minimizing triple with a cyclic triple attaining K_p.
 [FullRange](HlawkaSchatten/AboveExponent/FullRange.lean) combines the bounds, including p_W.
 The Challenge imports only Mathlib and repeats all nine definitions; its SHA-256 is
-`d176252cb5851aa6fb402485fc86d07946e17681ff443f9d633e710ef6301cb7`.
+`b29fe43eaccecee1fd8a790e9d2abfd85d7dc88c6207a1ca4dae6dbd298e9891`.
 
 For p_W < p ≤ 17/4, the comparison proceeds as follows. Paths are relative to
 `HlawkaSchatten/AboveExponent/`.
@@ -410,16 +427,19 @@ Every cell's first six guards are its box, so the lemma applies to all 35 cells 
   endpoint inequality gives constant one at p.
   [Stable moments](HlawkaSchatten/BelowExponent/StableMoments.lean) · [Transfer](HlawkaSchatten/BelowExponent/Transfer.lean)
 
-#### Sharp constant above the critical exponent
+#### Sharp real constant
 
 - `cover_of_corners`: a polyhedron in ℝ³ defined by linear inequalities with integer
   coefficients, the first six giving lower and upper bounds for x, y and z, lies in the
   convex hull of any point list that passes `cornerCheck`.
-- `one_lt_cyclicConstant_above` and `cyclicConstant_eq_one_below`: K_p > 1 for p > p_W,
-  and K_p = 1 for 2 ≤ p ≤ p_W.
-- For p ≥ 2 and n ≥ 3 the triple (x, −x, 0) with x ≠ 0 forces C ≥ 1, and the cyclic
-  triples force C ≥ K_p. On each exponent range the corresponding upper bound shows
-  that max(1, K_p) works.
+- `one_lt_cyclicConstant_above` and `cyclicConstant_eq_one_of_le_pW`: K_p > 1 for p > p_W,
+  and K_p = 1 for 1 ≤ p ≤ p_W (`cyclicConstant_one` at p = 1).
+- `hlawka_one_le_of_le_pW`: constant one in real ℓ_pⁿ for 1 ≤ p ≤ p_W and every n, from
+  `hlawka_one_real` at p = 1, `hlawka_of_diagonalMean` with `diagonalMean_exists` for
+  1 < p < p_W, and `hlawka_at_pW` at p_W.
+- For p > 0 and n ≥ 3 the triple (x, −x, 0) with x ≠ 0 forces C ≥ 1
+  (`one_le_of_real_constant`), and for p > 1 the cyclic triples force C ≥ K_p. For p ≥ 1,
+  max(1, K_p) works in every finite dimension.
 
 ## Pitfalls
 
@@ -436,8 +456,8 @@ Every cell's first six guards are its box, so the lemma applies to all 35 cells 
   follows by embedding the 2 × 2 family via zero-padding (not formalized).
 - The p = ∞ witness uses signed 3 × 3 diagonal matrices. Among real
   diagonal witnesses, three coordinates are the minimum, because every
-  two-dimensional real normed space satisfies Hlawka (not formalized; Lean proves
-  the case of the ℓ_p plane for p > 2).
+  two-dimensional real normed space satisfies Hlawka. The general theorem is not
+  formalized here. For the real ℓ_p plane the library covers every finite p ≥ 1.
 
 #### Sharp diagonal constant
 
@@ -475,8 +495,11 @@ Every cell's first six guards are its box, so the lemma applies to all 35 cells 
 
   Proof terms that elaborate quickly can still be slow to replay.
 
-#### Sharp constant above the critical exponent
+#### Sharp real constant
 
+- `continuousOn_cyclicRatio` treats all t ≥ 0 and assumes p > 1. At p = 1 the denominator
+  vanishes at t = 0 but stays positive on [1/2, 2]. Direct calculation on that interval proves
+  `cyclicConstant_one`.
 - The comparison theorems assume p > p_W strictly. The endpoint, where K_p = 1,
   comes from the below-exponent theorem.
 - The quotient requires a positive triple deficit. When the triple deficit vanishes,
@@ -569,30 +592,36 @@ ScalarBounds ← ScalarBregman, DiagonalNorm ← HermitianDilation.
 
 The existence entry point is `Classification.lean`; the diagonal entry
 point is `HlawkaSchatten/DiagonalConstruction.lean`. The top-level
-`HlawkaSchatten.lean` aggregates both libraries. It imports neither the below-exponent library
-(root `HlawkaSchatten/BelowExponent.lean`, imported by the third Solution) nor the
-above-exponent library (root `HlawkaSchatten/AboveExponent.lean`, imported by the fourth).
+`HlawkaSchatten.lean` aggregates both libraries. The third Solution imports
+`HlawkaSchatten.BelowExponent`. The fourth imports `HlawkaSchatten.AboveExponent` and
+`HlawkaSchatten.AllExponents.BestConstant`. `HlawkaSchatten.lean` imports none of these.
 
 ### Above-exponent proof library
 
 | Role | Module |
 |---|---|
-| All-range join | `HlawkaSchatten.AboveExponent.FullRange` (finite part `FiniteRange`, ray `UpperRay.RayActualCloseV2`) |
+| Bound for p ≥ p_W | `HlawkaSchatten.AboveExponent.FullRange` (finite part `FiniteRange`, ray `UpperRay.RayActualCloseV2`) |
 | Optimality | `HlawkaSchatten.AboveExponent.Optimality.{LowerBounds,Assembly,BelowThreshold}` |
-| Library entry point | `HlawkaSchatten.AboveExponent` (imports `FullRange` only) |
+| Above-exponent entry point | `HlawkaSchatten.AboveExponent` (imports `FullRange` only) |
 | Challenge / Solution | `ConstructionDiagonalAboveExponent{Challenge,Solution}` |
 | Cell coverage | `HlawkaSchatten.AboveExponent.Checks.CornerHull.{IntegerCheck,Geometry}` and 35 `...Checks.Main{Floor,Low,Peak}Hulls.CellNNN.hull` |
-| Below-exponent dependency | `HlawkaSchatten.BelowExponent.Complete` |
-| Exact final entry points | `HlawkaSchatten.AboveExponent.FullRange.cyclic_hlawka`, `...FullRange.least_constant` |
+| Least constant for p ≥ 1 | `HlawkaSchatten.AllExponents.FromCritical` assumes the bound at p_W. `ConstantOne` supplies it from result 3. `BestConstant` uses `ConstantOne` through p_W and `AboveExponent.FullRange.least_constant` above it. |
+| Below-exponent dependency | `HlawkaSchatten.BelowExponent.Complete` (the endpoint); `StableLaw` and `Euclidean` (the transfer and `hilbert_hlawka`) through `AllExponents.FromCritical` |
+| Exact final entry points | `HlawkaSchatten.AboveExponent.FullRange.cyclic_hlawka`, `HlawkaSchatten.AllExponents.best_constant_every_exponent` (which applies `...FullRange.least_constant` above p_W) |
 
 The current proof source uses the uniform route (bounds valid on whole exponent ranges).
 An earlier certificate-route version (separate certificates on many small exponent intervals;
-`a44077be` to `c692cbe9`) is kept in the history. It was checked on `c692cbe9` with Lean
+`a44077be` to `c692cbe9`) is kept in the history. The least-constant theorem then started at
+p = 2. That version was checked on `c692cbe9` with Lean
 v4.37.0-rc1, completed 2026-12-15: stock Lean and strict NanoDa accepted; in the negative control
 only `hlawka_cyclic_above_exponent` changed (K_p → K_p − 1), and it was rejected.
 
-Frozen proof source: [a69a255](https://github.com/savarin/hlawka-schatten/tree/a69a255ee02b0e95d7553d7fe31fdd4cd82e889c).
-The two public statements match the stated real-coordinate target; no complex-coordinate claim is made.
+Frozen proof source: [63734c5](https://github.com/savarin/hlawka-schatten/tree/63734c54471eec3a212ffcf8e2d0885c9435e093).
+Both theorems in the fourth Challenge concern real coordinates. In the library,
+`complex_isLeast_of_public` says that for each p ≥ 1, K_p is the least constant that works
+simultaneously in all finite-dimensional complex ℓ_p spaces. It assumes this conclusion for
+p ≥ 2 and a transfer theorem for p > 1 that gives the same conclusion whenever K_p works in
+real dimension three.
 Times, memory and check outcomes: see [Local checks](VERIFICATION.md#local-checks).
 
 ### Below-exponent proof library
