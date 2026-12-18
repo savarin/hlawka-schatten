@@ -9,7 +9,7 @@ module
 public import HlawkaSchatten.BelowExponent.Assembly
 public import HlawkaSchatten.BelowExponent.RegionalCertificates
 public import HlawkaSchatten.BelowExponent.Vertex.CurvatureCut.VcComplete
-public import HlawkaSchatten.BelowExponent.Vertex.SideCutCorners.CoarseComplete
+public import HlawkaSchatten.BelowExponent.Vertex.SideCutCorners.DepthEndsComplete
 
 /-!
 # Hlawka's inequality through the critical exponent
@@ -35,6 +35,6 @@ theorem hlawka_holds_below_exponent :
   hlawka_below_of_regions (rowAt_of_three_vertex_regions
     (fun _ => Vertex.rowAt_vertexMiddle_optimized)
     (fun _ => Vertex.rowAt_vertexBand_optimized)
-    (fun _ => Vertex.rowAt_vertexSide_optimized))
+    (fun _ => Vertex.rowAt_vertexSide_depth_ends))
 
 end HlawkaSchatten.BelowExponent
