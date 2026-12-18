@@ -12,7 +12,7 @@ public import HlawkaSchatten.BelowExponent.BulkComplete
 public import HlawkaSchatten.BelowExponent.BulkGeometry
 public import HlawkaSchatten.BelowExponent.F0Prism10
 public import HlawkaSchatten.BelowExponent.F2Prism71
-public import HlawkaSchatten.BelowExponent.FSlabData.Complete
+public import HlawkaSchatten.BelowExponent.FSlabRuns
 public import HlawkaSchatten.BelowExponent.FacetArchive.Complete
 public import HlawkaSchatten.BelowExponent.FacetG2.Complete
 public import HlawkaSchatten.BelowExponent.G1Complete
@@ -56,7 +56,7 @@ theorem rowAt_of_center_and_vertices
   | facetInterior hd hf => exact rowAt_facetInterior_adaptive ht (hd.trans (by norm_num)) hf
   | edgeJunction hl _ hτ => exact rowAt_edgeJunction ht hl hτ
   | balancedEdge hl₀ hl₁ he₀ he₁ => exact rowAt_g1 ht.simplex hl₀ hl₁ he₀ he₁
-  | facetStrip hf₀ hf₁ _ hτ hd _ => exact rowAt_facetStrip_balanced ht hf₀ hf₁ hτ hd
+  | facetStrip hf₀ hf₁ _ hτ hd _ => exact rowAt_facetStrip_runs ht hf₀ hf₁ hτ hd
   | deepFacet hd hf hε hσ _ => exact rowAt_deepFacet_adaptive ht hd hf hε hσ
   | vertexMiddle hm hM hε => exact middle t ht hm hM hε
   | vertexBand hm₀ hm₁ hM hε => exact band t ht hm₀ hm₁ hM hε
