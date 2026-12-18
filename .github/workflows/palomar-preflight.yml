@@ -25,4 +25,4 @@ jobs:
       request_id: ${{ inputs.request_id }}
       mode: full
       execution_profile: palomar-standard-v1
-      options: '{"comparator_config_path":"comparator-construction-diagonal-above-exponent.json","authorization_relationship":"I am a responsible author or maintainer"}'
+      options: '{"comparator_config_path":"comparator-construction-diagonal-synthesis.json","authorization_relationship":"I am a responsible author or maintainer"}'

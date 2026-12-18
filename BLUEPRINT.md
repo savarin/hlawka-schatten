@@ -32,14 +32,19 @@ credits this counterexample to D. M. and M. F. Smiley. Its pair sums have norm
 [Formal statement](ConstructionDiagonalBelowExponentChallenge.lean) ·
 [Witsenhausen, Proposition 2](https://doi.org/10.1090/S0002-9939-1973-0390916-0)
 
-The fourth target concerns real ℓ_pⁿ:
+The fourth target widens the second to every p ≥ 1 and adds the real case:
 
-- For every real p ≥ p_W, prove that K_p works for all n ≥ 0 (`hlawka_cyclic_above_exponent`).
-- For every real p ≥ 1 and n ≥ 3, prove that max(1, K_p) is the least admissible constant
-  (`best_constant_every_exponent`).
+- For every real p ≥ 1 and n ≥ 0, prove that K_p is a Hlawka constant for the Schatten
+  p-norm on complex diagonal n × n matrices (`diagonal_hlawka_bound`).
+- For every real p ≥ 1 and n ≥ 3, prove that no smaller constant works there
+  (`diagonal_hlawka_sharp`).
+- For every real p ≥ 1, prove that some t ∈ [1/2, 2] attains K_p (`cyclic_maximum_attained`).
+- For every real p ≥ 1 and n ≥ 3, prove that K_p is the least Hlawka constant for real ℓ_pⁿ
+  (`real_hlawka_least`).
 
-Both theorems are in `HlawkaSchatten.LpThreshold`.
-[Formal statement](ConstructionDiagonalAboveExponentChallenge.lean)
+All four theorems are in `HlawkaSchatten.LpThreshold`. The first three are the second
+target's statements with 256 ≤ p weakened to 1 ≤ p.
+[Formal statement](ConstructionDiagonalSynthesisChallenge.lean)
 
 ## Proof route
 
@@ -238,16 +243,35 @@ The theorem `ordered_mem_region` covers the ordered chamber.
 | Facet interior | t₃ ≤ 1/500, f ≥ 1/20 | Adaptive row certificates on 116 prisms |
 | Edge junction | ℓ ≤ 1/4000, 1/4 ≤ τ ≤ 3/4 | Balanced weights |
 | Balanced edge | 1/4096 ≤ ℓ ≤ 74/4096, 0 ≤ e ≤ 1/2 | Balanced weights on 13 slabs |
-| Facet strip | 1/64 ≤ f ≤ 1/20, 1/4 ≤ τ ≤ 3/4, t₃ ≤ 1/400, 8t₃ ≤ t₂ | Balanced weights on slabs |
+| Facet strip | 1/64 ≤ f ≤ 1/20, 1/4 ≤ τ ≤ 3/4, t₃ ≤ 1/400, 8t₃ ≤ t₂ | Balanced edge up to ℓ = 74/4096, then four constant-weight runs checked at both ends |
 | Deep facet | t₃ ≤ 1/500, f ≤ 1/20, ε ≥ 1/8, σ ≥ 1/5, τ ≥ 3/4 | Adaptive row certificates |
 | Vertex middle | m ≥ 1/20, M ≤ 4/5, ε ≤ 1/20 | Bounds on the value, first derivative and second derivative, plus corner checks |
 | Vertex band | 1/40 ≤ m ≤ 1/20, M ≤ 4/5, ε ≤ 1/12 | The same interval method as the middle region |
-| Vertex side | m ≤ 1/40, M ≤ 4/5, ε ≤ 1/8 | Vertex bounds and 510 near-cone cells, which share 85 checked axis bounds |
+| Vertex side | m ≤ 1/40, M ≤ 4/5, ε ≤ 1/8 | Full outer checks and two near-cone layers, with witnesses interpolated in normalized depth |
 | Vertex edge | σ ≤ 7/10000, ε ≤ 13/50 | Balanced weights |
 | Vertex corner | 7/10000 ≤ σ ≤ 1/5, 0 < h ≤ 1/(2 − k) | Balanced weights in separate charts |
 
 The central cube is maxₛ |tₛ − 1/4| ≤ 1/500. The tangent proof starts
 on its boundary. [Bulk tangent cover](HlawkaSchatten/BelowExponent/Tangent/OutsideCube.lean#L23)
+
+**Convexity across a range.** Two regions prove a bound at the ends of a range and let
+convexity carry it across. On the facet strip the balanced edge covers ℓ ≤ 74/4096; beyond it
+the slab weight is constant on four runs of knots, and at a fixed weight and imbalance a
+nonnegative gap at both ends of a run gives a nonnegative gap throughout
+(`balancedFacetGap_nonneg_lerp`). So 8 of the 160 knot files are imported, counting each
+shared end at both weights. On the vertex side, fix the direction and write η = ε/(1 − 2ε)
+for the normalized depth, 0 < η ≤ 1/6. The normalized row test
+|Σz + 2ηL|^q ≤ Σ d_j |z_j|^q + q L Σ W_j J(z_j) is convex in η on the left and affine in the
+witness rows (d, W) on the right, and L does not depend on η. So witnesses that pass at η = 0
+and η = 1/6 pass at every η between once interpolated (`depthRowTest_lerp`). The
+interpolated rows keep W − ηd ≥ 0, which `rowAt_of_normalized` needs: the depth-zero rows
+give W − ηd ≥ 1 − (1/6)(143/25) = 7/150, and the other end gives a nonnegative term. Only the
+near-cone grid is reduced, to its two end layers [0, 1/40] and [13/80, 1/6]: 102 of its 510
+generated cells. The outer rows keep their full proof, applied at both ends. The other
+generated files stay in the repository; neither Solution imports them.
+[F runs](HlawkaSchatten/BelowExponent/FSlabRuns.lean) ·
+[Depth interpolation](HlawkaSchatten/BelowExponent/Vertex/SideDepthInterpolation.lean) ·
+[Side from two depths](HlawkaSchatten/BelowExponent/Vertex/SideCutCorners/DepthEndsComplete.lean)
 
 **Balanced weights.** One family uses
 
@@ -305,7 +329,7 @@ Dimensions zero and one are handled directly.
 [Lee's dimension-three transfer](https://arxiv.org/html/2610.23785v1#S4.Thmtheorem6) ·
 [Stable-law nesting, Molchanov–Nagel](https://arxiv.org/abs/1806.08036)
 
-### Sharp real constant
+### Synthesis
 
 **Up to the critical exponent.** The third result gives constant one at p_W in every finite
 dimension. The moment estimate above needs only 1/p_W < p/p_W < 1. Thus the same averaging
@@ -422,12 +446,18 @@ Every cell's first six guards are its box, so the lemma applies to all 35 cells 
 - Relabelling and the zero-weight certificate extend the result on
   the ordered chamber to the closed simplex. [Symmetry](HlawkaSchatten/BelowExponent/Symmetry.lean) ·
   [Boundary](HlawkaSchatten/BelowExponent/Boundary.lean)
+- At a fixed weight μ and imbalance, nonnegativity of the balanced facet gap at both ends of
+  a length interval gives it throughout (`balancedFacetGap_nonneg_lerp`, no width bound). On
+  the vertex side, `depthRowTest_lerp` interpolates the witnesses between normalized depths 0
+  and 1/6, and `rowAt_of_depth_ends` uses the endpoint tests and weight signs to prove the
+  side bound. [F runs](HlawkaSchatten/BelowExponent/FSlabRuns.lean) ·
+  [Depth interpolation](HlawkaSchatten/BelowExponent/Vertex/SideDepthInterpolation.lean)
 - For 2 < p < p_W and W = Σᵢ Sᵢ |xᵢ|^(p_W), the fractional moment
   satisfies E W^(1/p_W) = c_p ‖x‖ₚ with c_p > 0. Integrating the
   endpoint inequality gives constant one at p.
   [Stable moments](HlawkaSchatten/BelowExponent/StableMoments.lean) · [Transfer](HlawkaSchatten/BelowExponent/Transfer.lean)
 
-#### Sharp real constant
+#### Synthesis
 
 - `cover_of_corners`: a polyhedron in ℝ³ defined by linear inequalities with integer
   coefficients, the first six giving lower and upper bounds for x, y and z, lies in the
@@ -495,7 +525,7 @@ Every cell's first six guards are its box, so the lemma applies to all 35 cells 
 
   Proof terms that elaborate quickly can still be slow to replay.
 
-#### Sharp real constant
+#### Synthesis
 
 - `continuousOn_cyclicRatio` treats all t ≥ 0 and assumes p > 1. At p = 1 the denominator
   vanishes at t = 0 but stays positive on [1/2, 2]. Direct calculation on that interval proves
@@ -522,7 +552,7 @@ The third boundary keeps the mission's namespace, `HlawkaSchatten.LpThreshold`, 
 [the unconditional theorem](HlawkaSchatten/BelowExponent/Complete.lean),
 `HlawkaSchatten.BelowExponent.hlawka_holds_below_exponent`. The two refined vertex
 assemblies are [middle and band](HlawkaSchatten/BelowExponent/Vertex/CurvatureCut/VcComplete.lean)
-and [side](HlawkaSchatten/BelowExponent/Vertex/SideCutCorners/CoarseComplete.lean).
+and [side](HlawkaSchatten/BelowExponent/Vertex/SideCutCorners/DepthEndsComplete.lean).
 The corner charts meet in [the full corner theorem](HlawkaSchatten/BelowExponent/G3Wider.lean).
 
 ### Existence proof library
@@ -616,7 +646,7 @@ p = 2. That version was checked on `c692cbe9` with Lean
 v4.37.0-rc1, completed 2026-12-15: stock Lean and strict NanoDa accepted; in the negative control
 only `hlawka_cyclic_above_exponent` changed (K_p → K_p − 1), and it was rejected.
 
-Frozen proof source: [63734c5](https://github.com/savarin/hlawka-schatten/tree/63734c54471eec3a212ffcf8e2d0885c9435e093).
+Frozen proof source: [0d2b260d](https://github.com/savarin/hlawka-schatten/tree/0d2b260db0010507694ad235c19b99a6eccf0b96).
 Both theorems in the fourth Challenge concern real coordinates. In the library,
 `complex_isLeast_of_public` says that for each p ≥ 1, K_p is the least constant that works
 simultaneously in all finite-dimensional complex ℓ_p spaces. It assumes this conclusion for
@@ -632,7 +662,7 @@ points from a module to a selection of its direct imports.
 ```text
 ConstructionDiagonalBelowExponentSolution → BelowExponent → Complete
 Complete → Assembly, RegionalCertificates,
-           Vertex/CurvatureCut/VcComplete, Vertex/SideCutCorners/CoarseComplete
+           Vertex/CurvatureCut/VcComplete, Vertex/SideCutCorners/DepthEndsComplete
 Assembly → Euclidean, StableLaw
 StableLaw → ParetoApproximation, StableLimit
 ParetoApproximation → StableMoments
@@ -657,11 +687,11 @@ import map from the current Solution.
 | Facet interior | [`rowAt_facetInterior_adaptive`](HlawkaSchatten/BelowExponent/FacetArchive/Complete.lean#L23) |
 | Edge junction | [`rowAt_edgeJunction`](HlawkaSchatten/BelowExponent/BalancedJunctions.lean#L25) |
 | Balanced edge | [`rowAt_g1`](HlawkaSchatten/BelowExponent/G1Complete.lean#L233) |
-| Facet strip | [`rowAt_facetStrip_balanced`](HlawkaSchatten/BelowExponent/FSlabData/Complete.lean#L195) |
+| Facet strip | [`rowAt_facetStrip_runs`](HlawkaSchatten/BelowExponent/FSlabRuns.lean#L191) |
 | Deep facet | [`rowAt_deepFacet_adaptive`](HlawkaSchatten/BelowExponent/FacetG2/Complete.lean#L602) |
 | Vertex middle | [`rowAt_vertexMiddle_optimized`](HlawkaSchatten/BelowExponent/Vertex/CurvatureCut/VcComplete.lean#L33) |
 | Vertex band | [`rowAt_vertexBand_optimized`](HlawkaSchatten/BelowExponent/Vertex/CurvatureCut/VcComplete.lean#L38) |
-| Vertex side | [`rowAt_vertexSide_optimized`](HlawkaSchatten/BelowExponent/Vertex/SideCutCorners/CoarseComplete.lean#L36) |
+| Vertex side | [`rowAt_vertexSide_depth_ends`](HlawkaSchatten/BelowExponent/Vertex/SideCutCorners/DepthEndsComplete.lean#L88) |
 | Vertex edge | [`rowAt_vertexEdge_balanced`](HlawkaSchatten/BelowExponent/G3EdgeComplete.lean#L22) |
 | Vertex corner | [`rowAt_vertexCorner_balanced`](HlawkaSchatten/BelowExponent/G3Wider.lean#L35) |
 
@@ -680,9 +710,10 @@ E2 tangent tree in the bulk, the F0–F2 prisms on the facet and adaptive upper
 and tip prisms in G2. The written argument's separate edge-junction and
 vertex-edge cases are covered in Lean by the balanced edge limit and the
 overlapping vertex charts. The balanced edge and facet strip use
-slab bounds. At the vertex, the middle, band and side proofs join curvature
-estimates to checked outer points. The side also uses a near-cone
-cover whose 510 cells cite a shared bank of 85 checked axis bounds.
+slab bounds; the strip uses knot charts at both ends of each constant-weight run. At the vertex,
+the middle, band and side proofs join curvature estimates to checked outer points. The side
+also uses a near-cone cover, using only its two end layers in normalized depth (102 of its 510 generated
+cells, which cite a shared bank of checked axis bounds).
 The G3 corner joins its head, low and central charts. The
 [certificate guide](scripts/certificates/README.md) gives the inputs,
 regeneration commands and final row theorem for each of the eleven regions.
@@ -692,7 +723,7 @@ generated below-exponent modules keep the settings they were written under, set 
 the top of each file: implicit auto-bound names on and, where Mathlib is in
 reach, Mathlib's standard linter set off, since the generated data files
 have long literal lines. Some maintained modules keep the library defaults instead:
-`Complete.lean` uses them, `G3PowerCore.lean` sets no options and inherits the Lake
-configuration, and `Vertex/SideCutCorners/CoarseComplete.lean` restores them after its
-generated header. The maintained
-vertex-side assembly scopes its recursion setting to its single theorem. [Lake configuration](lakefile.toml)
+`Complete.lean` uses them, and `G3PowerCore.lean` sets no options and inherits the Lake
+configuration. The four modules added on 2026-12-18 (`FSlabRuns`, `Vertex/SideDepthInterpolation`,
+`Vertex/SideConeDepthEnds` and `Vertex/SideCutCorners/DepthEndsComplete`) use the generated
+modules' settings. [Lake configuration](lakefile.toml)

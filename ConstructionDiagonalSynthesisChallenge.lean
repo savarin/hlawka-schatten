@@ -7,20 +7,27 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.InnerProductSpace.Dual
+public import Mathlib.Analysis.InnerProductSpace.PiL2
+public import Mathlib.Analysis.InnerProductSpace.SingularValues
 public import Mathlib.Analysis.Normed.Lp.PiLp
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 /-!
-# Sharp Hlawka constants for finite real coordinate norms (Challenge)
+# The sharp cyclic Hlawka constant for diagonal Schatten norms, p ≥ 1 (Challenge)
 
-For every real `p ≥ log 3 / log (3 / 2)` and every finite real dimension,
-the cyclic ratio supremum bounds the triple deficit by the sum of pair deficits.
-Both the threshold and dimension zero are included.
+For every real exponent `p ≥ 1`, the cyclic constant `cyclicConstant p` is a Hlawka
+constant for the Schatten `p`-norm on complex diagonal `n × n` matrices of every size `n`,
+and no smaller constant works once `n ≥ 3`. For each `p ≥ 1`, some `t ∈ [1/2, 2]`
+satisfies `cyclicRatio p t = cyclicConstant p`. In every dimension at least three,
+`cyclicConstant p` is also the least Hlawka constant for the real coordinate `p`-norm.
 
-For every real `p ≥ 1` and dimension at least three, the least admissible
-constant is `max 1 (cyclicConstant p)`. This includes both the constant-one
-range and the range above the threshold. The exponent is finite and real;
-no assertion about the infinity norm or complex coordinate norms is made here.
+The cyclic family is the triple `(-t, 1, 1), (1, -t, 1), (1, 1, -t)` for `t > 0`. The
+ratio `cyclicRatio p t` encodes its deficit quotient; the constant `cyclicConstant p` is the
+supremum over `t ∈ [1/2, 2]`. The Schatten norm is defined from the singular values of the
+diagonal linear operator, as in the construction Challenge.
+
+The exponent is finite, and all three matrices are diagonal in the same fixed basis;
+nothing is asserted about arbitrary operators.
 -/
 
 @[expose] public section
@@ -71,25 +78,40 @@ noncomputable def cyclicRatio (p t : ℝ) : ℝ :=
 noncomputable def cyclicConstant (p : ℝ) : ℝ :=
   sSup (cyclicRatio p '' Set.Icc (1 / 2) 2)
 
+/-- The Schatten norm of the operator with diagonal `d`. -/
+noncomputable def diagonalSchattenNorm {n : ℕ} (p : ℝ) (d : Fin n → ℂ) : ℝ :=
+  let T := Matrix.toEuclideanLin (Matrix.diagonal d)
+  (∑ i ∈ T.singularValues.support, (T.singularValues i) ^ p) ^ (1 / p)
+
 end HlawkaSchatten.DiagonalConstruction
 
 open HlawkaSchatten HlawkaSchatten.DiagonalConstruction
 
 namespace HlawkaSchatten.LpThreshold
 
-/-- The cyclic constant bounds the Hlawka deficit above the critical exponent,
-including the endpoint, in every finite real dimension. -/
-theorem hlawka_cyclic_above_exponent :
-    ∀ p : ℝ, Real.log 3 / Real.log (3 / 2) ≤ p → ∀ n : ℕ,
-      HasHlawkaConstant (lpNorm p : (Fin n → ℝ) → ℝ) (cyclicConstant p) := by
+/-- The explicit cyclic constant is admissible in every finite dimension. -/
+theorem diagonal_hlawka_bound :
+    ∀ p : ℝ, 1 ≤ p → ∀ n : ℕ,
+      HasHlawkaConstant (diagonalSchattenNorm (n := n) p) (cyclicConstant p) := by
   sorry
 
-/-- For every finite real exponent at least one and real dimension at least
-three, the least Hlawka constant is the maximum of one and the cyclic constant. -/
-theorem best_constant_every_exponent :
+/-- Every dimension at least three requires at least the cyclic constant. -/
+theorem diagonal_hlawka_sharp :
+    ∀ p : ℝ, 1 ≤ p → ∀ n : ℕ, 3 ≤ n → ∀ C : ℝ,
+      HasHlawkaConstant (diagonalSchattenNorm (n := n) p) C → cyclicConstant p ≤ C := by
+  sorry
+
+/-- An actual cyclic parameter attains the constant on the stated interval. -/
+theorem cyclic_maximum_attained :
+    ∀ p : ℝ, 1 ≤ p →
+      ∃ t ∈ Set.Icc (1 / 2 : ℝ) 2, cyclicRatio p t = cyclicConstant p := by
+  sorry
+
+/-- For every real exponent at least one and real dimension at least three, the cyclic
+constant is the least Hlawka constant of the real coordinate `p`-norm. -/
+theorem real_hlawka_least :
     ∀ p : ℝ, 1 ≤ p → ∀ n : ℕ, 3 ≤ n →
-      IsLeast {C | HasHlawkaConstant (lpNorm p : (Fin n → ℝ) → ℝ) C}
-        (max 1 (cyclicConstant p)) := by
+      IsLeast {C | HasHlawkaConstant (lpNorm p : (Fin n → ℝ) → ℝ) C} (cyclicConstant p) := by
   sorry
 
 end HlawkaSchatten.LpThreshold

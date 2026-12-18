@@ -13,15 +13,15 @@
   },
   "sources": [
     {
-      "path": "ConstructionDiagonalAboveExponentChallenge.lean",
-      "bytes": 3722,
-      "sha256": "b29fe43eaccecee1fd8a790e9d2abfd85d7dc88c6207a1ca4dae6dbd298e9891",
+      "path": "ConstructionDiagonalSynthesisChallenge.lean",
+      "bytes": 4905,
+      "sha256": "0817f687c64987c1b084eb8003b25d463f98dc928ee4cdfd587a254a7c62e569",
       "kind": "authored"
     },
     {
-      "path": "ConstructionDiagonalAboveExponentSolution.lean",
-      "bytes": 1568,
-      "sha256": "c0cd2dd7e205f291e775b18f9b30a376cddd015d693e47d960b86bd69b0b4fe4",
+      "path": "ConstructionDiagonalSynthesisSolution.lean",
+      "bytes": 2030,
+      "sha256": "57963442b0007cc4546e33ef2d2942aef05d6200c44044de8946d1f8a5120b35",
       "kind": "authored"
     },
     {

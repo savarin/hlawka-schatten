@@ -9,27 +9,28 @@ against Mathlib. A Hlawka constant C for a norm bounds the three-vector
 triangle deficit by C times the sum of the three pair deficits, for every
 triple; C = 1 is Hlawka's classical inequality.
 
-1. **Existence** (Schatten norms, 1 < p < ∞). A finite Hlawka constant
+1. **Existence** (complex matrices, 1 < p < ∞). A finite Hlawka constant
    exists that does not depend on the dimension; at p = 1 and p = ∞ none
    exists. *Palomar: PALOMAR-2026-09-07-000005*
-2. **Construction** (complex diagonal matrices, p ≥ 256). For matrices of
-   size at least three, the sharp constant is an explicit cyclic maximum
+2. **Construction** (complex diagonal matrices, p ≥ 256). For n × n matrices
+   with n ≥ 3, the sharp constant is an explicit cyclic maximum
    K_p. *Palomar: PALOMAR-2026-09-25-000006*
-3. **Below the critical exponent** (real ℓ_p, 2 ≤ p ≤ p_W). Hlawka's
+3. **Below the critical exponent** (real diagonal matrices, 2 ≤ p ≤ p_W). Hlawka's
    inequality holds with constant one in every finite dimension, where the
-   critical exponent is p_W = log 3 / log(3/2) ≈ 2.7095.
-   *Palomar: PALOMAR-2026-11-29-000084*
-4. **Sharp real constant** (real ℓ_p, p ≥ 1). Building on result 3, in every
-   dimension n ≥ 3 the least Hlawka constant is max(1, K_p): 1 up to p_W and K_p
-   above it. From p_W up, K_p works in every finite dimension. *Palomar: TBD*
+   critical exponent is p_W = log 3 / log(3/2) ≈ 2.7095. Its Challenge states this
+   for real ℓ_p vectors, the same norm. *Palomar: PALOMAR-2026-11-29-000084*
+4. **Synthesis** (complex diagonal matrices, p ≥ 1). Joining results 2 and 3 with a
+   new proof above p_W: for n × n matrices with n ≥ 3, the sharp constant is the same
+   K_p, which is 1 up to p_W and above 1 beyond it. K_p works in every dimension.
+   *Palomar: TBD*
 
 ```text
-p:            1    2   p_W≈2.71              256        ∞
-              ├────┼────┼────────────────────┼──────────┤
-1 Existence   ○───── finite, dimension-independent ─────○     Schatten norms
-2 Construction                               ├─ sharp ──○     complex diagonal, size ≥ 3
-3 Below exponent   ├─ 1 ┤                                     real ℓ_p, every dimension
-4 Sharp real  ├─── 1 ───┼───────── K_p ─────────────────○     real ℓ_p, least if n ≥ 3
+p:               1     2     p_W ≈ 2.71        256       ∞
+                 ├─────┼─────┼─────────────────┼─────────┤
+1 Existence      ○──── finite, dimension-independent ────○   complex matrices
+2 Construction                                 ├── K_p ──○   complex diagonal matrices, sharp if n ≥ 3
+3 Below exponent       ├─ 1 ─┤                               real diagonal matrices
+4 Synthesis      ├──── 1 ────┼─────────── K_p ───────────○   complex diagonal matrices, sharp if n ≥ 3
 ```
 
 ## Statements
@@ -61,14 +62,20 @@ Below the critical exponent, stated in its
 - `hlawka_holds_below_exponent`: for every real p in [2, p_W] and every
   dimension n, 1 is a Hlawka constant for real ℓ_pⁿ.
 
-The sharp real constant, stated in its
-[Challenge](ConstructionDiagonalAboveExponentChallenge.lean) and proved in its
-[Solution](ConstructionDiagonalAboveExponentSolution.lean):
+Synthesis, stated in its
+[Challenge](ConstructionDiagonalSynthesisChallenge.lean) and proved in its
+[Solution](ConstructionDiagonalSynthesisSolution.lean):
 
-- `hlawka_cyclic_above_exponent`: for every real p ≥ p_W and every dimension
-  n, K_p is a Hlawka constant for real ℓ_pⁿ.
-- `best_constant_every_exponent`: for every real p ≥ 1 and every dimension
-  n ≥ 3, the least Hlawka constant for real ℓ_pⁿ is max(1, K_p).
+- `diagonal_hlawka_bound`: for every real p ≥ 1 and every size n, K_p is a
+  Hlawka constant for the Schatten p-norm on complex diagonal n × n matrices.
+- `diagonal_hlawka_sharp`: for every real p ≥ 1 and every size n ≥ 3, every
+  Hlawka constant for the Schatten p-norm on complex diagonal n × n matrices
+  is at least K_p.
+- `cyclic_maximum_attained`: for every real p ≥ 1, K_p is attained at some
+  t ∈ [1/2, 2].
+- `real_hlawka_least`: for every real p ≥ 1 and every dimension n ≥ 3, the
+  sharp constant for real ℓ_pⁿ is K_p: it is a Hlawka constant and no smaller
+  constant is.
 
 ## Palomar
 
@@ -104,8 +111,8 @@ witness diag(−1, 1, 1), diag(1, −1, 1), diag(1, 1, −1). The proof gives a
 constant without claiming it is optimal.
 
 **Construction** identifies the smallest constant in the commutative case.
-For complex diagonal matrices of size at least three (equivalently, complex
-ℓ_pⁿ with n ≥ 3) and every real p ≥ 256, it is K_p, the smallest C that works
+For complex n × n diagonal matrices with n ≥ 3 (equivalently, complex
+ℓ_pⁿ) and every real p ≥ 256, it is K_p, the smallest C that works
 for every cyclic triple (−t, 1, 1), (1, −t, 1), (1, 1, −t) with t ∈ [1/2, 2].
 The t = 1 triple is the p = ∞ witness above. The library proves 939p/2000 < K_p ≤ p,
 so K_p grows linearly in p, in line with the failure at p = ∞. Since diagonal
@@ -131,7 +138,7 @@ example, crediting D. M. and M. F. Smiley; zero-padding extends it to every
 n ≥ 3 (Lee, Corollary 3.10). For n ≥ 3 the failure also follows from the next
 result's least-constant theorem and the library's lemma that K_p > 1 above p_W.
 
-**The sharp real constant** is max(1, K_p) for every p ≥ 1 and dimension at
+**Synthesis** shows that the sharp real constant is max(1, K_p) for every p ≥ 1 and dimension at
 least three, with the same K_p as the construction; from p_W up, K_p works in
 every finite dimension. The library proves K_p = 1 on [1, p_W] and K_p > 1 above
 p_W, so the maximum is always K_p, and in dimension at least three constant one
@@ -141,7 +148,7 @@ matrices. The bound for p ≥ p_W also
 answers the same mission's other question (leaf B): whether K_p is a Hlawka
 constant in real dimension three for p_W ≤ p ≤ 4.
 
-This repository does not determine the sharp constant for general operators or the complex diagonal constant for 1 < p < 256.
+This repository does not determine the sharp constant for general operators.
 
 ## How the proofs work
 
@@ -188,7 +195,8 @@ is proved by exact certificates that Lean's kernel checks, in integer and dyadic
 arithmetic with real powers enclosed by rational bounds, together with analytic
 estimates near the center of the simplex and where the largest weight approaches
 one; separate arguments
-handle zero weights, where the margins vanish.
+handle zero weights, where the margins vanish. In two regions, convexity carries bounds
+proved at the ends of a range across the whole range.
 
 For 2 < p < p_W, independent positive stable variables express the ℓ_p norm as
 a scaled average of ℓ_{p_W} norms, so the endpoint inequality passes to p by
@@ -200,7 +208,7 @@ the stable laws and carries out the averaging in every finite dimension from two
 dimensions 0 and 1 are handled directly. The Euclidean case p = 2 is proved separately, by averaging over Gaussian
 projections.
 
-**The sharp real constant** has two ranges. For 1 ≤ p ≤ p_W, one works in every
+**Synthesis** has two ranges. For 1 ≤ p ≤ p_W, one works in every
 finite dimension. The third result gives the bound at p_W, and the same
 stable-law argument carries it down to every 1 < p < p_W. At p = 1 the ℓ₁ norm
 is a sum of absolute values, so summing the one-dimensional inequality over the
@@ -239,7 +247,7 @@ For existence and the construction, a search of the
 through September 2026 found no prior proof. Below
 the critical exponent, a search on 21 November 2026 found no resolution of Lee's
 Conjecture 4.9; constant one is classical for 1 ≤ p ≤ 2, through the L¹
-embedding, so the claim concerns p > 2. For the sharp real constant, a search on
+embedding, so the claim concerns p > 2. For Synthesis, a search on
 14 December 2026 found no prior proof of the full result above the critical
 exponent; up to p_W its value 1 comes from the third result and, below 2, is
 classical. No search covered
@@ -256,14 +264,14 @@ functional analysis in Lean/Mathlib.
 
 ## Trust boundary
 
-Each result has a Mathlib-only Challenge, 29–42 lines of Lean not counting
+Each result has a Mathlib-only Challenge, 29–54 lines of Lean not counting
 comments or blank lines, and a Solution that proves it from the sorry-free
 library under `HlawkaSchatten/`. To check a statement, read its Challenge;
 Comparator checks that the Solution proves exactly that statement. No Solution
 imports its Challenge, only the Challenge theorems contain `sorry`, and the only
 axioms are `propext`, `Classical.choice` and `Quot.sound`. The proofs below and
 above the critical exponent rest on generated certificates that Lean's kernel
-decides with `decide +kernel` (written out in 3,442 below-exponent and 244
+decides with `decide +kernel` (written out in 2,883 below-exponent and 244
 above-exponent modules of the default build, and run through a replay tactic in 48 more);
 no proof uses `native_decide`,
 `Lean.ofReduceBool` or an added axiom. [Details](VERIFICATION.md#trust-details)
@@ -279,7 +287,7 @@ lake build
 uv run python scripts/check_boundary.py comparator-existence.json
 uv run python scripts/check_boundary.py comparator-construction-diagonal.json
 uv run python scripts/check_boundary.py comparator-construction-diagonal-below-exponent.json
-uv run python scripts/check_boundary.py comparator-construction-diagonal-above-exponent.json
+uv run python scripts/check_boundary.py comparator-construction-diagonal-synthesis.json
 ```
 
 Comparator runs, the negative controls (each alters one statement, and Comparator

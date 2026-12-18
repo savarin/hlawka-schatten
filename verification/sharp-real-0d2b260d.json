@@ -1,0 +1,129 @@
+{
+  "summary_of": {
+    "description": "Public summary of the local checks of the fourth result's proof source; local paths, identities and machine details omitted",
+    "receipt_sha256": "d48d6cf18cc43550ff06e914a23fbdf412ba08baabf0866397dfc2ba1a6372b2",
+    "build_log_sha256": "4d89f9d0a90a4d80208ac10363d0e43e81096abc1503ab60f2949c9f88e63248"
+  },
+  "proof_source_commit": "0d2b260db0010507694ad235c19b99a6eccf0b96",
+  "started": "2026-12-18T00:19:35-08:00",
+  "comparator_config": "comparator-construction-diagonal-above-exponent.json",
+  "theorems": [
+    "HlawkaSchatten.LpThreshold.hlawka_cyclic_above_exponent",
+    "HlawkaSchatten.LpThreshold.best_constant_every_exponent"
+  ],
+  "environment": {
+    "platform": "macOS arm64",
+    "linux_sandbox": false,
+    "build": "fresh copy of the tracked source at the commit; precompiled external dependency cache read through local package overrides; no reused project build files; 16 workers; Solution target only",
+    "lean": "v4.37.0-rc1",
+    "nanoda": "v4.37.0-rc1",
+    "con_ron": "v4.37.0-rc2 (native macOS binary, not Palomar's pinned Linux binary)"
+  },
+  "sources_sha256": {
+    "ConstructionDiagonalAboveExponentChallenge.lean": "b29fe43eaccecee1fd8a790e9d2abfd85d7dc88c6207a1ca4dae6dbd298e9891",
+    "ConstructionDiagonalAboveExponentSolution.lean": "c0cd2dd7e205f291e775b18f9b30a376cddd015d693e47d960b86bd69b0b4fe4",
+    "comparator-construction-diagonal-above-exponent.json": "df4f4e78b5e7f4b44648dd5ee3e4b5ad709e918384fd523cd09ed7c8dd6cb2fe"
+  },
+  "exports_sha256": {
+    "challenge": {
+      "sha256": "2461de581914bad1d2b35fd3568018936e3d1e3792d07daead587d86648d9d3f",
+      "bytes": 75641498
+    },
+    "solution": {
+      "sha256": "540ee0a2607f5587bdcc0837f5db4bc7ede7687ebcf3ed40ab4e0b5af7889b66",
+      "bytes": 1726490686
+    }
+  },
+  "build": {
+    "status": "BUILD_COMPLETE",
+    "exit": 0,
+    "log_line": "Build completed successfully (17286 jobs).",
+    "seconds": 1060.9673,
+    "peak_memory_bytes": 16536849288
+  },
+  "phases": {
+    "challenge-build": {
+      "seconds": 2.221437,
+      "peak_memory_bytes": 357882648
+    },
+    "export-challenge": {
+      "seconds": 11.135437,
+      "peak_memory_bytes": 617277688
+    },
+    "export-solution": {
+      "seconds": 74.432843,
+      "peak_memory_bytes": 2538044840
+    },
+    "comparator-and-stock-lean": {
+      "seconds": 3571.79576,
+      "peak_memory_bytes": 6842702664
+    },
+    "con-ron": {
+      "seconds": 1162.210291,
+      "peak_memory_bytes": 4634481824
+    },
+    "advisory-nanoda": {
+      "seconds": 811.934204,
+      "peak_memory_bytes": 4945336416
+    },
+    "strict-nanoda": {
+      "seconds": 813.7012,
+      "peak_memory_bytes": 4605727976
+    },
+    "negative-build": {
+      "seconds": 3.520971,
+      "peak_memory_bytes": 210445336
+    },
+    "negative-export": {
+      "seconds": 5.316991,
+      "peak_memory_bytes": 616835368
+    },
+    "negative-compare": {
+      "seconds": 33.021044,
+      "peak_memory_bytes": 2763344488
+    },
+    "axioms": {
+      "seconds": 6.545787,
+      "peak_memory_bytes": 380078448
+    }
+  },
+  "outcomes": {
+    "comparator": "compare_statements success, check_axioms success, Lean default kernel success",
+    "con_ron": "accepted",
+    "advisory_nanoda": "accepted",
+    "strict_nanoda": "accepted (outside the timed run)"
+  },
+  "axioms": {
+    "HlawkaSchatten.LpThreshold.hlawka_cyclic_above_exponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HlawkaSchatten.LpThreshold.best_constant_every_exponent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "negative_control": {
+    "change": "in hlawka_cyclic_above_exponent, (cyclicConstant p) replaced by (cyclicConstant p - 1)",
+    "altered_challenge_source": {
+      "sha256": "e2e5165734b87d098472120bf67d02e381bbfb92a5c9dff896ba8763057da8ea",
+      "bytes": 3726
+    },
+    "altered_challenge_export": {
+      "sha256": "1ca0211d7f28f41581be650364acb7c95c385a22e8438d6af4aa21669019de77",
+      "bytes": 75641552
+    },
+    "result": "rejected: compare_statements failure; Comparator exit 1; kernels skipped"
+  },
+  "machine_load": {
+    "sampler": "none ran during this campaign",
+    "note": "by the operator's account, a module-count script overlapped the first ten minutes of the build; no other work was recorded"
+  },
+  "totals_seconds": {
+    "timed_run_in_palomar_checker_order": 6778.996197,
+    "run_with_supplemental_checks": 7646.915863,
+    "clock": "monotonic elapsed time, observed without adjustment; not a guaranteed upper bound"
+  }
+}

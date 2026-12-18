@@ -6,7 +6,7 @@ defaultTargets = [
   "HlawkaSchatten", "ExistenceChallenge", "ExistenceSolution",
   "ConstructionDiagonalChallenge", "ConstructionDiagonalSolution",
   "ConstructionDiagonalBelowExponentChallenge", "ConstructionDiagonalBelowExponentSolution",
-  "ConstructionDiagonalAboveExponentChallenge", "ConstructionDiagonalAboveExponentSolution"
+  "ConstructionDiagonalSynthesisChallenge", "ConstructionDiagonalSynthesisSolution"
 ]
 
 [leanOptions]
@@ -42,7 +42,7 @@ name = "ConstructionDiagonalBelowExponentChallenge"
 name = "ConstructionDiagonalBelowExponentSolution"
 
 [[lean_lib]]
-name = "ConstructionDiagonalAboveExponentChallenge"
+name = "ConstructionDiagonalSynthesisChallenge"
 
 [[lean_lib]]
-name = "ConstructionDiagonalAboveExponentSolution"
+name = "ConstructionDiagonalSynthesisSolution"

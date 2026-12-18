@@ -8,7 +8,7 @@ module
 
 public import HlawkaSchatten.DiagonalConstruction
 
-/-! # The sharp cyclic Hlawka constant for diagonal Schatten norms (Solution) -/
+/-! # The sharp cyclic Hlawka constant for diagonal Schatten norms, p ≥ 256 (Solution) -/
 
 @[expose] public section
 

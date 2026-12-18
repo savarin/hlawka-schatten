@@ -11,7 +11,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Topology.Order.Compact
 
 /-!
-# The sharp cyclic Hlawka constant for diagonal Schatten norms (Challenge)
+# The sharp cyclic Hlawka constant for diagonal Schatten norms, p ≥ 256 (Challenge)
 
 For every real exponent `p ≥ 256`, the sharp constant is the maximum of
 an explicit one-parameter cyclic ratio. The bound holds in every finite

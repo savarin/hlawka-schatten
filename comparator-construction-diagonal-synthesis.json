@@ -1,0 +1,12 @@
+{
+  "challenge_module": "ConstructionDiagonalSynthesisChallenge",
+  "solution_module": "ConstructionDiagonalSynthesisSolution",
+  "theorem_names": [
+    "HlawkaSchatten.LpThreshold.diagonal_hlawka_bound",
+    "HlawkaSchatten.LpThreshold.diagonal_hlawka_sharp",
+    "HlawkaSchatten.LpThreshold.cyclic_maximum_attained",
+    "HlawkaSchatten.LpThreshold.real_hlawka_least"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
