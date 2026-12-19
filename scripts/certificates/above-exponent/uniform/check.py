@@ -102,6 +102,8 @@ def timeout(_signum, _frame):
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("Checks require Python assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-root', type=Path, required=True)
     parser.add_argument('--job', choices=['powers', 'main', 'paired'], required=True)
@@ -115,7 +117,8 @@ def main():
     start = time.monotonic()
     result = run(args.source_root.resolve(), args.job)
     result['wall_seconds'] = time.monotonic() - start
-    result['Pacific'] = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-8))).isoformat()
+    from zoneinfo import ZoneInfo
+    result['Pacific'] = datetime.datetime.now(ZoneInfo('America/Los_Angeles')).isoformat()
     args.report.parent.mkdir(parents=True, exist_ok=True)
     with args.report.open('x', encoding='utf8') as stream:
         json.dump(result, stream, indent=2)

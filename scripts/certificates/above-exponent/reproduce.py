@@ -102,6 +102,8 @@ def deadline(*_):
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("Checks require Python assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--source-root', type=Path)
     parser.add_argument('--job')

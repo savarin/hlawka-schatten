@@ -8039,8 +8039,8 @@
   "tools": [
     {
       "path": "README.md",
-      "bytes": 2142,
-      "sha256": "6edbf14133e77a6723c2f010fd68f8e5d7c2850b60bff93c16cc12fc31da02bf"
+      "bytes": 2487,
+      "sha256": "76346cbbec2722214fda2d8b4ad2c989ff69c2d34931eedc537979f830410785"
     },
     {
       "path": "below-split/README.md",
@@ -8054,8 +8054,8 @@
     },
     {
       "path": "below-split/check.py",
-      "bytes": 4786,
-      "sha256": "17b18ae1a207137b368af9b1424e0062a65ac9d76c19a6728c142f3d9ba6819a"
+      "bytes": 4924,
+      "sha256": "811f061060343c5daad0c8a3cb0352ee0ae03180f052e5b9ced470ec145f1450"
     },
     {
       "path": "below-split/inputs/G3HeadDepths/Band0.lean.txt",
@@ -8110,7 +8110,7 @@
     {
       "path": "below-split/integrity.json",
       "bytes": 1174,
-      "sha256": "ee9cb3e8997915133785725ce4721cc8b6a3bbd7cd216ac2157f9986effa3cb2"
+      "sha256": "35c0f0f64505fa367fc1c3e7b9aca6c507f3c59c14ab5c23c5bdbb7288e79103"
     },
     {
       "path": "below-split/render_g3_split.py",
@@ -8124,18 +8124,18 @@
     },
     {
       "path": "refresh_catalog.py",
-      "bytes": 4361,
-      "sha256": "c5874ff2bad0fc5414b8eac162c95474ffade653e18931370e93606af3b744a9"
+      "bytes": 4481,
+      "sha256": "c1e5b6309d58deb72b335fbbdac6efb8c3dc391286bde10dde2b4cf1d46cb602"
     },
     {
       "path": "reproduce.py",
-      "bytes": 7807,
-      "sha256": "17cce83c5eb03bf6ff687de7a5f7bbc0603dfb67fa8b6918e543a468e9510c94"
+      "bytes": 7927,
+      "sha256": "19d545a1f8ea7263e68edf00405f68e5f7d5823822374a222606a7d09ffac802"
     },
     {
       "path": "retained/README.md",
-      "bytes": 917,
-      "sha256": "a3ec82cfba6299deac4e93495e4b0a49f6f5d057688a9fa25e72dbfb65b074c1"
+      "bytes": 1099,
+      "sha256": "ebad0248897def2d50c070e0e3fceffbbc07ad39df1e323669f0be1aee2e775a"
     },
     {
       "path": "retained/constructors/README.md",
@@ -8235,7 +8235,7 @@
     {
       "path": "retained/integrity.json",
       "bytes": 3234,
-      "sha256": "b0c8627a8c141b664817faeca75a9645bff42a809484ad4992a4b1b5d6cc1203"
+      "sha256": "8525061e13230c1f73ae9d42802ef71e004998624a8fc39776d94f8e3a781862"
     },
     {
       "path": "retained/local-semantic-inputs.json",
@@ -8309,8 +8309,8 @@
     },
     {
       "path": "retained/retained_reproduction.py",
-      "bytes": 4876,
-      "sha256": "34139d0b292337b0f894b0b6f4938098407061da433e0151a80970d3c0703fcd"
+      "bytes": 5014,
+      "sha256": "57b58260d39b43ff3f0ed49680c6fe8e938f3b3aeb20ee583400c5d0b844214e"
     },
     {
       "path": "retained/source_io.py",
@@ -8319,8 +8319,8 @@
     },
     {
       "path": "uniform/README.md",
-      "bytes": 942,
-      "sha256": "4150ff7d0b8ef2b7d2c58be8aa26f378b35bbf17c15a306bf9a0d2e6eda03822"
+      "bytes": 821,
+      "sha256": "0de5f3b8917ce5b3c1e1d79569196fee1b98669d6228503c686fc6c293b2ba07"
     },
     {
       "path": "uniform/arithmetic.py",
@@ -8334,8 +8334,8 @@
     },
     {
       "path": "uniform/check.py",
-      "bytes": 5335,
-      "sha256": "6484bbd58767b2d48ece3b1a05492e76433e357044c934888053ee3a311582af"
+      "bytes": 5473,
+      "sha256": "418f6882a6d27a45bf2d6e16b1245d1994aa415813ba091599e475ecb0748150"
     },
     {
       "path": "uniform/inputs/README.md",
@@ -8365,12 +8365,12 @@
     {
       "path": "uniform/integrity.json",
       "bytes": 870,
-      "sha256": "fbdf1cf396d8eab8e7114b0653754fe18f1cbee6d8e66a7404a7c80509a6fed1"
+      "sha256": "8213373cae4e0f5b1fb0d6263befa1d56f7b372eb577a7d3bc2545e3831e082a"
     },
     {
       "path": "uniform/render.py",
-      "bytes": 30405,
-      "sha256": "0557216a654b0eb8df227cf271c198394510815e61dff6040e18520ba23109bb"
+      "bytes": 30409,
+      "sha256": "640d85cabb0c2c7dc00c6b968331706c2a04262fd44672412fd94f478682b439"
     },
     {
       "path": "uniform/split_upcw.py",

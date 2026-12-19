@@ -1,7 +1,7 @@
 """Pure original witness-to-source rules with already-reviewed lexical/API repairs.
 
 No outside code, producer metadata, live production paths or old five large proofs.
-UpCw final split integration is still pending its actual native outcome.
+The uniform main job splits the freshly rendered UpCw source into six files.
 """
 from fractions import Fraction as Q
 from pathlib import Path

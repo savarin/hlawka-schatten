@@ -2,11 +2,11 @@
 
 Lean reads the committed witnesses and proves their bounds. The generators below provide a separate check of where those witnesses came from. Run the commands from the repository root with Python 3.11 or later and the Lean toolchain in `lean-toolchain`.
 
-Each generator writes a plain Lean module. [`layout.py`](layout.py) then gives it the form of the committed files: the licence header, a one-line description naming the region and the generating script, and the elaboration settings the proof was written under. The comparisons below are made after that step.
+The full-module emitters use [`layout.py`](layout.py) to match the committed files' licence header, one-line description naming the region and the generating script, and elaboration settings before comparison. The head-table check compares only the generated declarations inside `G3HeadDataCore.lean`.
 
 | Region | Checked input and reproduction | Where the real inequality is proved |
 |---|---|---|
-| Bulk E2 and center | `bulk-tables` reproduces the fine power table and the subdivision tree. `e2` emits 167 Lean modules certifying all 167 cells of the retained tangent cover. The center has an analytic covariance bound. | [Bulk](../../HlawkaSchatten/BelowExponent/AdaptiveCoverage.lean) |
+| Bulk E2 and center | `bulk-tables` reproduces the fine power table and the subdivision tree. `e2` emits 167 Lean modules certifying all 167 cells of the retained tangent cover. The center has an analytic covariance bound. | [Bulk reduction](../../HlawkaSchatten/BelowExponent/AdaptiveCoverage.lean#L36) · [assembly](../../HlawkaSchatten/BelowExponent/RegionalCertificates.lean#L55) |
 | Facet interior | `facet-interior` reads three retained prism records and emits 235 modules. | [Interior](../../HlawkaSchatten/BelowExponent/FacetArchive/Complete.lean) |
 | Edge junction | Joins the balanced edge limit to its overlap estimate. The source manifest below pins these inputs. | [Edge junction](../../HlawkaSchatten/BelowExponent/BalancedJunctions.lean) |
 | Balanced edge G1 | The committed rational witnesses supply 26 blocks of 64 triples. The slab emitter writes all 13 kernel-check modules, and `g1/emit_ordinates.py` packs the signed G1 ordinates of `G1CompactDataCore.lean` into `G1CompactOrdinateTable.lean` without changing their values. | [Balanced edge](../../HlawkaSchatten/BelowExponent/G1Complete.lean) |
@@ -18,9 +18,9 @@ Each generator writes a plain Lean module. [`layout.py`](layout.py) then gives i
 | Vertex edge | Reuses the balanced edge limit and the head, low and side charts at the vertex. | [Vertex edge](../../HlawkaSchatten/BelowExponent/G3EdgeComplete.lean) |
 | Vertex corner G3 | The recorded central-chart plans reproduce all 1,427 central-chart files: the 1,307 middle and upper patch files and their 120 power tables. They choose ratio charts with a physical remainder on 78 patches. Integer powers reproduce the 2,049 power bounds and 50 ratio rows in the head. | [Vertex corner](../../HlawkaSchatten/BelowExponent/G3Wider.lean) |
 
-### Commands
+## Commands
 
-To regenerate and byte-compare all 2,342 Python-emitted Lean files (901 facet, bulk and vertex outputs, the 13 G1 slabs and their ordinate table, and the 1,427 G3 central-chart files) and the G3 head table, run the first command (about two minutes). The remaining commands isolate individual families, pin the junction inputs and reproduce a Lean-assisted side witness.
+To regenerate and byte-compare all 2,342 Python-emitted Lean files (901 facet, bulk and vertex outputs, the 13 G1 slabs and their ordinate table, and the 1,427 G3 central-chart files) and the G3 head table, run the first command (the guide at `7016578d` estimated about two minutes). The remaining commands isolate individual families, pin the junction inputs and reproduce a Lean-assisted side witness.
 
 ```sh
 python3 scripts/certificates/check.py

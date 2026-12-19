@@ -5,9 +5,10 @@ The three subdirectories contain the constructors and exact inputs for the gener
 Lean and the independent proof replays establish the mathematical claims.
 
 `source-catalog.json` identifies the covered files, their contents and the producer of each generated file.
-It covers every Lean file under `HlawkaSchatten/AboveExponent/`, the fourth Challenge and Solution, and the 157 split
-below-exponent sources. The three `HlawkaSchatten/AllExponents/` modules are outside its scope.
-The rest of the inherited library has its own source and reproduction instructions.
+It covers every Lean file under `HlawkaSchatten/AboveExponent/`, the fourth Challenge and Solution, and 157 split
+below-exponent files. The wrapper `HlawkaSchatten/AboveExponent.lean` and all four modules under
+`HlawkaSchatten/AllExponents/` (`FromCritical`, `ConstantOne`, `BestConstant` and `ComplexDiagonal`) are outside the
+catalog. See the [below-exponent guide](../README.md) for the other certificate families.
 The field `authored` means canonical source not emitted by these commands; it does not mean human authorship.
 
 From the repository root, list the available jobs:
@@ -31,11 +32,13 @@ python3 scripts/certificates/above-exponent/reproduce.py \
 ```
 
 Reports must be outside both the source tree and this tool directory. Existing reports are never overwritten.
-Each invocation verifies the catalog before and after the selected constructor, including its exact output set.
-It compares every emitted file byte for byte with the corresponding committed source.
-The constructor limit is 540 seconds; the entire invocation is bounded by 590 seconds.
-Run all listed jobs sequentially for complete source reproduction. The corner layout has 42 jobs and 505 outputs.
-This checks reproducibility, not proof validity, kernel runtime or memory use.
+`--list` lists jobs. `--catalog-only` checks the catalog without running a constructor. A job verifies the catalog
+before and after running its constructor, checks the exact output set and compares the emitted bytes with the
+supplied source tree. Run on a clean checkout to compare with a commit. The constructor has at most 540 seconds
+within a 590-second limit for verification and reproduction. Argument processing and final report writing are
+outside that limit. Run all 42 jobs sequentially to reproduce all 505 generated files in this catalog. This checks
+source reproducibility only.
 
-After an authorized source change, `refresh_catalog.py` refreshes inventory and hashes only.
-It does not prove source reproduction or mathematics; run the catalog and reproduction checks separately.
+After a reviewed change, update any affected package manifests and integrity hashes first. `refresh_catalog.py`
+refreshes the retained inventory and top-level catalog. It checks the uniform and split source hashes against their
+existing manifests. Validate the catalog and run the reproduction jobs separately.

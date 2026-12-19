@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Audit the Palomar package before running Comparator.
 
-This checks the closed Comparator schema, direct Challenge imports, boundary
-size and holes, elaboration of both modules, metadata presence, and axioms.
+Check Comparator keys and selected values, Challenge size and source text,
+metadata markers and the Challenge build. Unless --challenge-only is set,
+also build the Solution and inspect the selected declarations' axioms.
 Comparator remains the authority for kernel-level type equality and Palomar
 remains the authority for the transitive import closure and protected kernels.
 """
@@ -146,21 +147,21 @@ def main() -> None:
         if field not in metadata_raw:
             fail(f"formalization.yaml is missing {field}")
 
-    print("=== Palomar package preflight ===")
-    print(f"[1/5] PASS: closed Comparator schema; {len(theorems)} theorems, "
-          "zero definition holes")
+    print("=== Local boundary audit ===")
+    print(f"[1/5] PASS: Comparator keys and selected values; {len(theorems)} theorems, "
+          "no definitions selected as holes")
     print(f"[2/5] PASS: {challenge}: {line_count} lines, {byte_count} bytes; "
-          "direct imports permitted")
+          "direct-import text check passed")
     if args.challenge_only:
         run("lake", "build", manifest["challenge_module"])
-        print("PASS: the independent Challenge builds and the v0.4 metadata is present.")
+        print("PASS: Challenge builds and v0.4 metadata markers are present.")
         return
 
     print("[3/5] Building Challenge and Solution ...")
     run("lake", "build", manifest["challenge_module"],
         manifest["solution_module"])
     print("      PASS: both modules build")
-    print("[4/5] PASS: v0.4 metadata has required publication fields")
+    print("[4/5] PASS: found v0.4 metadata markers")
 
     all_names = theorems + definitions
     with tempfile.NamedTemporaryFile(
@@ -197,8 +198,9 @@ def main() -> None:
             fail(f"{name} uses non-permitted axioms: {sorted(unexpected)}")
         print(f"      {name}: {sorted(seen[name])}")
     print("[5/5] PASS: selected declarations use only permitted axioms")
-    print("=== PREFLIGHT PASSED ===")
-    print("Next release gate: protected Comparator/NanoDa run.")
+    print("=== LOCAL BOUNDARY AUDIT PASSED ===")
+    print("Palomar separately compares statements, checks proofs with Lean and a "
+          "mandatory second kernel, and runs advisory NanoDa.")
 
 
 if __name__ == "__main__":

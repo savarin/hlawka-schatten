@@ -35,6 +35,8 @@ def listed(root):
 
 
 def main():
+    if not __debug__:
+        raise SystemExit("Checks require Python assertions. Disable -O, -OO and PYTHONOPTIMIZE.")
     signal.alarm(120)
     catalog = json.loads((HERE / 'source-catalog.json').read_text())
     retained = json.loads((RETAINED / 'retained-catalog.json').read_text())

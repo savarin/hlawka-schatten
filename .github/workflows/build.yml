@@ -14,7 +14,7 @@ concurrency:
 # The base job builds the targets in .github/ci/base-targets.txt.
 # Five parallel jobs build below-exponent certificates. The final job merges the artifacts,
 # builds all default targets and runs four boundary audits.
-# Builds run inside a memory fence (.github/ci/fenced.sh) so the runner stays responsive.
+# Build steps try to join a memory-controlled cgroup to keep the runner responsive.
 
 jobs:
   base:
@@ -108,7 +108,7 @@ jobs:
         run: |
           touch "$RUNNER_TEMP/marker"
           bash .github/ci/fenced.sh lake build ${{ matrix.targets }}
-      - name: Pack only the files this job added
+      - name: Pack build files newer than the job marker
         run: |
           find .lake/build -type f -newer "$RUNNER_TEMP/marker" -print0 |
             tar --null -cf "added-${{ matrix.name }}.tar" -T -
@@ -201,7 +201,7 @@ jobs:
           df -h / | tail -1
       - name: Size of the merged build
         run: du -sh .lake/build
-      - name: Build everything that is left, including the Solutions
+      - name: Build remaining default targets, including the Solutions
         run: bash .github/ci/fenced.sh lake build
       - name: Check existence boundary
         run: bash .github/ci/fenced.sh python3 scripts/check_boundary.py comparator-existence.json

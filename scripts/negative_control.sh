@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Require a passing baseline, then reject a specific strengthened statement.
-# The original source and its compiled artifact are restored on every exit.
+# Require baseline acceptance and a named rejection after changing one statement.
+# For results 1 and 2 the EXIT trap restores the source and attempts a rebuild.
+# Result 3 uses separate Challenge builds. Result 4 has no control here.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -59,7 +60,7 @@ if ! grep -qi "Your solution is okay" "$PALOMAR_CONTROL_DIR/baseline.log"; then
 fi
 echo "      Baseline accepted"
 
-echo "[2/3] Strengthening the selected Challenge theorem ..."
+echo "[2/3] Changing one Challenge statement ..."
 python3 - "$PALOMAR_CHALLENGE" "$PALOMAR_MODULE" <<'MUTATE_PY'
 import sys
 from pathlib import Path
@@ -85,14 +86,14 @@ PALOMAR_MUTATED_STATUS=0
 bash scripts/run_comparator.sh "$PALOMAR_CONFIG" > "$PALOMAR_CONTROL_DIR/mutated.log" 2>&1 || PALOMAR_MUTATED_STATUS=$?
 tail -n 8 "$PALOMAR_CONTROL_DIR/mutated.log"
 if (( PALOMAR_MUTATED_STATUS == 0 )); then
-  echo "FAIL: comparator accepted the strengthened statement"
+  echo "FAIL: comparator accepted the altered statement"
   exit 1
 fi
 if grep -Fq "Challenge and solution theorem statement do not match: '$PALOMAR_THEOREM'" \
     "$PALOMAR_CONTROL_DIR/mutated.log" ||
     grep -Fxq "FAIL $PALOMAR_THEOREM" "$PALOMAR_CONTROL_DIR/mutated.log"; then
-  echo "PASS: comparator rejected the strengthened statement"
+  echo "PASS: comparator reported a failure for $PALOMAR_THEOREM after the change"
 else
-  echo "FAIL: no statement-mismatch rejection for the selected theorem"
+  echo "FAIL: no rejection naming the selected theorem"
   exit 1
 fi

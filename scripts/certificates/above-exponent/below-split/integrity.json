@@ -1,7 +1,7 @@
 {
   "files": {
     "catalog.json": "c1efb00fe53d4114274c631691f73df0cd965704bedec244b6a9f22bd6e57fce",
-    "check.py": "17b18ae1a207137b368af9b1424e0062a65ac9d76c19a6728c142f3d9ba6819a",
+    "check.py": "811f061060343c5daad0c8a3cb0352ee0ae03180f052e5b9ced470ec145f1450",
     "inputs/G3HeadDepths/Band0.lean.txt": "b8608a56086e05f36c247c844b7f98fc38e2f5bef4956993ebe81a28e62d2333",
     "inputs/G3HeadDepths/Band1.lean.txt": "8374c1daaa31abe731552a5bbc6990122002bea9faac292e51cb311010cce03f",
     "inputs/G3HeadDepths/Band2.lean.txt": "79caac9bc842ca201077b086dd9da97ca6514752f8dfa6d30d0b96ef2861f7a4",

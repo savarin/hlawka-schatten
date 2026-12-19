@@ -10,7 +10,7 @@ on:
       request_id:
         description: Exactly 12 lowercase letters and digits
         required: true
-        default: "aboveexp1216"
+        default: "synthesis001"
 
 permissions:
   contents: read
