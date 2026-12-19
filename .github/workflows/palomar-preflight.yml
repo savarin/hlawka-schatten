@@ -1,6 +1,6 @@
 name: Palomar preflight
 
-# Palomar's mechanical preflight for the above-exponent result, started by hand. It runs Palomar's own reusable workflow,
+# Palomar's mechanical preflight for the synthesis result, started by hand. It runs Palomar's own reusable workflow,
 # pinned to one PalomarSubmission commit, on GitHub's standard runner. Its report is advisory
 # and is not a submission.
 

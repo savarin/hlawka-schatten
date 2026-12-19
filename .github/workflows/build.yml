@@ -209,5 +209,5 @@ jobs:
         run: bash .github/ci/fenced.sh python3 scripts/check_boundary.py comparator-construction-diagonal.json
       - name: Check below-exponent boundary
         run: bash .github/ci/fenced.sh python3 scripts/check_boundary.py comparator-construction-diagonal-below-exponent.json
-      - name: Check above-exponent boundary
+      - name: Check synthesis boundary
         run: bash .github/ci/fenced.sh python3 scripts/check_boundary.py comparator-construction-diagonal-synthesis.json

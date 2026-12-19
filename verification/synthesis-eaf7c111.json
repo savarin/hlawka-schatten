@@ -1,0 +1,223 @@
+{
+  "summary_of": {
+    "description": "Public summary of the local checks of the fourth result's proof source; local paths, identities and machine details omitted",
+    "receipt_sha256": "89613ae4bbb4d8258a7f29e6cb7d9d5fd4bfb80e30a4776b87b8152b28a37404",
+    "build_log_sha256": "21eb1e7b6395bf4bfc0b7b08f235afa09c4969b157a8076fc46b17083d4bf5f6"
+  },
+  "proof_source_commit": "eaf7c11184616c84e1acf9cc9b33115672bf97b5",
+  "started": "2026-12-18T11:57:11-08:00",
+  "comparator_config": "comparator-construction-diagonal-synthesis.json",
+  "theorems": [
+    "HlawkaSchatten.LpThreshold.diagonal_hlawka_bound",
+    "HlawkaSchatten.LpThreshold.diagonal_hlawka_sharp",
+    "HlawkaSchatten.LpThreshold.cyclic_maximum_attained",
+    "HlawkaSchatten.LpThreshold.real_hlawka_least"
+  ],
+  "environment": {
+    "platform": "macOS arm64",
+    "linux_sandbox": false,
+    "build": "fresh copy of the tracked source at the commit; precompiled external dependency cache read through local package overrides; no reused project build files; 16 workers; Solution target only",
+    "lean": "v4.37.0-rc1",
+    "nanoda": "v4.37.0-rc1",
+    "con_ron": "v4.37.0-rc2 (native macOS binary, not Palomar's pinned Linux binary)"
+  },
+  "sources_sha256": {
+    "ConstructionDiagonalSynthesisChallenge.lean": "0817f687c64987c1b084eb8003b25d463f98dc928ee4cdfd587a254a7c62e569",
+    "ConstructionDiagonalSynthesisSolution.lean": "57963442b0007cc4546e33ef2d2942aef05d6200c44044de8946d1f8a5120b35",
+    "comparator-construction-diagonal-synthesis.json": "97d5da016e2e860e7b9f6f44b7ca3bb7ce524c3fbdbb80497fae772cb377686e"
+  },
+  "exports_sha256": {
+    "challenge": {
+      "sha256": "45359ffa138ea2665767cfb24424684ba998aaea4e810d9d083a1f85dd2e91a4",
+      "bytes": 200459801
+    },
+    "solution": {
+      "sha256": "30ecc69e7a900310c720d3fd61d79a1cc32f6829ca2ee3f2bd97f9ba0b4930f8",
+      "bytes": 1764249682
+    }
+  },
+  "build": {
+    "status": "BUILD_COMPLETE",
+    "exit": 0,
+    "log_line": "Build completed successfully (17334 jobs).",
+    "seconds": 1062.309692,
+    "peak_memory_bytes": 15990393832
+  },
+  "phases": {
+    "challenge-build": {
+      "seconds": 2.633737,
+      "peak_memory_bytes": 346385640
+    },
+    "export-challenge": {
+      "seconds": 15.998717,
+      "peak_memory_bytes": 708565624
+    },
+    "export-solution": {
+      "seconds": 80.664134,
+      "peak_memory_bytes": 2545025792
+    },
+    "comparator-and-stock-lean": {
+      "seconds": 3844.142149,
+      "peak_memory_bytes": 6977346712
+    },
+    "con-ron": {
+      "seconds": 1243.877417,
+      "peak_memory_bytes": 4607201960
+    },
+    "advisory-nanoda": {
+      "seconds": 858.948546,
+      "peak_memory_bytes": 5617540248
+    },
+    "strict-nanoda": {
+      "seconds": 840.354823,
+      "peak_memory_bytes": 4827370824
+    },
+    "negative-1-build": {
+      "seconds": 8.386167,
+      "peak_memory_bytes": 235583432
+    },
+    "negative-1-export": {
+      "seconds": 13.548795,
+      "peak_memory_bytes": 708745944
+    },
+    "negative-1-compare": {
+      "seconds": 36.880357,
+      "peak_memory_bytes": 2899413824
+    },
+    "negative-2-build": {
+      "seconds": 1.659061,
+      "peak_memory_bytes": 220395320
+    },
+    "negative-2-export": {
+      "seconds": 7.780898,
+      "peak_memory_bytes": 708205200
+    },
+    "negative-2-compare": {
+      "seconds": 35.882428,
+      "peak_memory_bytes": 2898217792
+    },
+    "negative-3-build": {
+      "seconds": 1.660991,
+      "peak_memory_bytes": 206567248
+    },
+    "negative-3-export": {
+      "seconds": 7.409644,
+      "peak_memory_bytes": 708041360
+    },
+    "negative-3-compare": {
+      "seconds": 36.209987,
+      "peak_memory_bytes": 2894236432
+    },
+    "negative-4-build": {
+      "seconds": 1.651444,
+      "peak_memory_bytes": 214710048
+    },
+    "negative-4-export": {
+      "seconds": 7.737578,
+      "peak_memory_bytes": 708139616
+    },
+    "negative-4-compare": {
+      "seconds": 35.780042,
+      "peak_memory_bytes": 2899512104
+    },
+    "axioms": {
+      "seconds": 9.930949,
+      "peak_memory_bytes": 398937200
+    }
+  },
+  "outcomes": {
+    "comparator": "compare_statements success, check_axioms success, Lean default kernel success",
+    "con_ron": "accepted",
+    "advisory_nanoda": "accepted",
+    "strict_nanoda": "accepted (outside the timed run)"
+  },
+  "axioms": {
+    "HlawkaSchatten.LpThreshold.diagonal_hlawka_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HlawkaSchatten.LpThreshold.diagonal_hlawka_sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HlawkaSchatten.LpThreshold.cyclic_maximum_attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "HlawkaSchatten.LpThreshold.real_hlawka_least": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "negative_controls": [
+    {
+      "theorem": "HlawkaSchatten.LpThreshold.diagonal_hlawka_bound",
+      "change": "'(diagonalSchattenNorm (n := n) p) (cyclicConstant p) := by' replaced by '(diagonalSchattenNorm (n := n) p) (cyclicConstant p - 1) := by'",
+      "altered_challenge_source": {
+        "sha256": "eb2a58f60b129a99ca0aeec095fb346724665e47713ffa761f11fc0b689a6148",
+        "bytes": 4909
+      },
+      "altered_challenge_export": {
+        "sha256": "e260201fbcefdea17b8cf0e3423f73bb14ba57d41f1b928e81519cfaf5b01ec1",
+        "bytes": 200459830
+      },
+      "result": "rejected: compare_statements failure naming this theorem; Comparator exit 1; kernels skipped"
+    },
+    {
+      "theorem": "HlawkaSchatten.LpThreshold.diagonal_hlawka_sharp",
+      "change": "'C → cyclicConstant p ≤ C := by' replaced by 'C → cyclicConstant p + 1 ≤ C := by'",
+      "altered_challenge_source": {
+        "sha256": "d42f554c1831a89a64824862defd5156339b08a2a843c289ae6a4eabf4b99e6e",
+        "bytes": 4909
+      },
+      "altered_challenge_export": {
+        "sha256": "cea03ca4e6b5351315aca0378111293383d6910a4d3e1c5591e497109d00284a",
+        "bytes": 200459863
+      },
+      "result": "rejected: compare_statements failure naming this theorem; Comparator exit 1; kernels skipped"
+    },
+    {
+      "theorem": "HlawkaSchatten.LpThreshold.cyclic_maximum_attained",
+      "change": "'Set.Icc (1 / 2 : ℝ) 2, cyclicRatio p t = cyclicConstant p := by' replaced by 'Set.Icc (1 / 2 : ℝ) 1, cyclicRatio p t = cyclicConstant p := by'",
+      "altered_challenge_source": {
+        "sha256": "fa7b6726c8477526ca25daa078c6f02f8570c60b200da0bf0343383fd58163d8",
+        "bytes": 4905
+      },
+      "altered_challenge_export": {
+        "sha256": "db8acaf5162748e3efa07937c161882b6746d354d529409b329c671dc06b6a90",
+        "bytes": 200459765
+      },
+      "result": "rejected: compare_statements failure naming this theorem; Comparator exit 1; kernels skipped"
+    },
+    {
+      "theorem": "HlawkaSchatten.LpThreshold.real_hlawka_least",
+      "change": "'C} (cyclicConstant p) := by' replaced by 'C} (cyclicConstant p - 1) := by'",
+      "altered_challenge_source": {
+        "sha256": "976bd373d49667fd7ea337e21c6e50057b40baed1d641cd5e503f4d8b9bb01e3",
+        "bytes": 4909
+      },
+      "altered_challenge_export": {
+        "sha256": "484c49e75048a37e78cf74d8bd716109c86c7746ee6d2b4ea4a25472f239332d",
+        "bytes": 200459863
+      },
+      "result": "rejected: compare_statements failure naming this theorem; Comparator exit 1; kernels skipped"
+    }
+  ],
+  "machine_load": {
+    "sampler": "automatic sampler every 15 s of Lean-family processes outside the campaign process tree; non-Lean work is not tracked",
+    "samples": 549,
+    "samples_with_other_lean_family_processes": 0,
+    "first_sample": "2026-12-18T11:57:11-08:00",
+    "last_sample": "2026-12-18T14:14:32-08:00",
+    "largest_gap_seconds": 15.3
+  },
+  "totals_seconds": {
+    "timed_run_in_palomar_checker_order": 7187.766525,
+    "run_with_supplemental_checks": 8240.158444,
+    "clock": "monotonic elapsed time, observed without adjustment; not a guaranteed upper bound"
+  }
+}

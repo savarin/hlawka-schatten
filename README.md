@@ -21,8 +21,8 @@ triple; C = 1 is Hlawka's classical inequality.
    for real ℓ_p vectors, the same norm. *Palomar: PALOMAR-2026-11-29-000084*
 4. **Synthesis** (complex diagonal matrices, p ≥ 1). Joining results 2 and 3 with a
    new proof above p_W: for n × n matrices with n ≥ 3, the sharp constant is the same
-   K_p, which is 1 up to p_W and above 1 beyond it. K_p works in every dimension.
-   *Palomar: TBD*
+   K_p. It works in every dimension. The library proves K_p = 1 on [1, p_W] and K_p > 1
+   above p_W. *Palomar: TBD*
 
 ```text
 p:               1     2     p_W ≈ 2.71        256       ∞
@@ -32,6 +32,8 @@ p:               1     2     p_W ≈ 2.71        256       ∞
 3 Below exponent       ├─ 1 ─┤                               real diagonal matrices
 4 Synthesis      ├──── 1 ────┼─────────── K_p ───────────○   complex diagonal matrices, sharp if n ≥ 3
 ```
+At p = 1 no finite constant works for all complex 2 × 2 matrices. For complex diagonal
+matrices of every size, result 4 gives constant one, since the library proves K₁ = 1.
 
 ## Statements
 
@@ -138,15 +140,13 @@ example, crediting D. M. and M. F. Smiley; zero-padding extends it to every
 n ≥ 3 (Lee, Corollary 3.10). For n ≥ 3 the failure also follows from the next
 result's least-constant theorem and the library's lemma that K_p > 1 above p_W.
 
-**Synthesis** shows that the sharp real constant is max(1, K_p) for every p ≥ 1 and dimension at
-least three, with the same K_p as the construction; from p_W up, K_p works in
-every finite dimension. The library proves K_p = 1 on [1, p_W] and K_p > 1 above
-p_W, so the maximum is always K_p, and in dimension at least three constant one
-works exactly through p_W. For real ℓ₁ the library gives constant one in every
-finite dimension, although no finite constant works for the trace norm on 2 × 2
-matrices. The bound for p ≥ p_W also
-answers the same mission's other question (leaf B): whether K_p is a Hlawka
-constant in real dimension three for p_W ≤ p ≤ 4.
+**Synthesis** extends the construction's sharp constant K_p from p ≥ 256 to every p ≥ 1:
+for complex n × n diagonal matrices K_p works in every size, and nothing smaller works once
+n ≥ 3. Real vectors already need the whole constant: for real ℓ_pⁿ with n ≥ 3 the least
+constant is the same K_p. The library proves K_p = 1 on [1, p_W] and K_p > 1 above p_W, so in
+dimension at least three constant one works exactly through p_W. The real statement at n = 3
+also answers the same mission's other question (leaf B): whether K_p is a Hlawka constant in
+real dimension three for p_W ≤ p ≤ 4.
 
 This repository does not determine the sharp constant for general operators.
 
@@ -208,8 +208,10 @@ the stable laws and carries out the averaging in every finite dimension from two
 dimensions 0 and 1 are handled directly. The Euclidean case p = 2 is proved separately, by averaging over Gaussian
 projections.
 
-**Synthesis** has two ranges. For 1 ≤ p ≤ p_W, one works in every
-finite dimension. The third result gives the bound at p_W, and the same
+**Synthesis** proves the real bound in every finite dimension first, in two ranges, then
+carries it to complex diagonal matrices. Most of this proof is result 3's: of the 3,127
+modules it imports that contain `decide +kernel`, 2,883 are shared with result 3. For
+1 ≤ p ≤ p_W, one works in every finite dimension. The third result gives the bound at p_W, and the same
 stable-law argument carries it down to every 1 < p < p_W. At p = 1 the ℓ₁ norm
 is a sum of absolute values, so summing the one-dimensional inequality over the
 coordinates gives the bound.
@@ -237,6 +239,16 @@ polyhedron lies in the hull of its listed corners, using Mathlib's Krein–Milma
 theorem and an integer corner check that Lean's kernel decides. For p ≥ 17/4 a
 curvature argument also proves the comparison.
 
+The complex statements reuse the construction's averaging. Rotate the three complex
+diagonals by a common angle and keep their real parts. For each of the seven vectors in the
+inequality (the three diagonals, their pair sums and their total), average the p-th power
+of the projected norm over all angles: the result is the p-th power of the complex norm times
+one constant, the same for all seven. The real bound holds in every dimension, so it holds
+for these averages too, since each is a limit of longer real vectors built from the
+projections. Taking p-th roots, the common factor cancels and K_p works for complex diagonal
+matrices. The lower bound uses real triples, which are complex triples as well: the cyclic
+triples for p > 1 and (x, −x, 0) with x ≠ 0 at p = 1.
+
 The [blueprint](BLUEPRINT.md) gives all four arguments and maps their main steps to Lean modules.
 
 ## Novelty and audience
@@ -247,10 +259,9 @@ For existence and the construction, a search of the
 through September 2026 found no prior proof. Below
 the critical exponent, a search on 21 November 2026 found no resolution of Lee's
 Conjecture 4.9; constant one is classical for 1 ≤ p ≤ 2, through the L¹
-embedding, so the claim concerns p > 2. For Synthesis, a search on
-14 December 2026 found no prior proof of the full result above the critical
-exponent; up to p_W its value 1 comes from the third result and, below 2, is
-classical. No search covered
+embedding, so the claim concerns p > 2. The 14 December 2026 search found no prior
+proof of the full real result above p_W. Result 3 gives the real upper bound on
+[2, p_W], and constant one is classical for 1 ≤ p < 2. No search covered
 other proof assistants. The proofs have not been examined in depth by human
 experts, and the novelty of their ideas has not been established.
 

@@ -329,7 +329,7 @@ Dimensions zero and one are handled directly.
 [Lee's dimension-three transfer](https://arxiv.org/html/2610.23785v1#S4.Thmtheorem6) ·
 [Stable-law nesting, Molchanov–Nagel](https://arxiv.org/abs/1806.08036)
 
-### Synthesis
+### Sharp constant for every p ≥ 1
 
 **Up to the critical exponent.** The third result gives constant one at p_W in every finite
 dimension. The moment estimate above needs only 1/p_W < p/p_W < 1. Thus the same averaging
@@ -355,8 +355,9 @@ triple deficit. Cyclic triples give λ ≤ 1/K_p. To prove the reverse inequalit
 and [17/5, 17/4]. For p ≥ 17/4, `UpperRay.RayActualCloseV2` uses curvature estimates to
 compare a minimizing triple with a cyclic triple attaining K_p.
 [FullRange](HlawkaSchatten/AboveExponent/FullRange.lean) combines the bounds, including p_W.
-The Challenge imports only Mathlib and repeats all nine definitions; its SHA-256 is
-`b29fe43eaccecee1fd8a790e9d2abfd85d7dc88c6207a1ca4dae6dbd298e9891`.
+The Challenge imports only Mathlib and repeats all ten definitions, including the
+construction's diagonal Schatten norm; its SHA-256 is
+`0817f687c64987c1b084eb8003b25d463f98dc928ee4cdfd587a254a7c62e569`.
 
 For p_W < p ≤ 17/4, the comparison proceeds as follows. Paths are relative to
 `HlawkaSchatten/AboveExponent/`.
@@ -397,6 +398,23 @@ every triple of rows is singular, meets at a point outside some row, or meets at
 Every cell's first six guards are its box, so the lemma applies to all 35 cells (7 to 13 rows,
 6 to 12 vertices, 7,536 row triples in all). Each cell’s `hull` theorem gives convex weights in the order of the listed vertices
 (`Checks/Main{Floor,Low,Peak}Hulls/CellNNN`).
+
+**Complex diagonal matrices.** The real bound, now proved for every p ≥ 1 in every dimension,
+transfers to complex coordinates by the construction's circle averaging, which needs only
+p > 0 besides the real bound. Rotate x, y and z by the same angle and take real parts.
+Record the p-th powers of the norms of the three projections, their pair sums and their
+total (`sevenProjections` in `DiagonalConstruction.ComplexTransfer`). To realize a finite
+convex combination of these lists, concatenate the real projections scaled by the p-th roots
+of their weights, and apply the real inequality to the resulting triple. The circle average
+lies in the closed convex hull, so continuity gives the inequality for the p-th roots of its
+entries. These are the complex norms times the common positive factor
+`(circleMoment p) ^ (1 / p)`, which cancels. The
+Schatten norm of a diagonal matrix is the ℓ_p norm of its diagonal
+(`diagonalSchattenNorm_eq_lpNorm`). Sharpness uses the construction's cyclic lower bound for
+p > 1 and the real triple (x, −x, 0) with x ≠ 0 at p = 1; attainment uses the construction's lemma for
+p > 1 and t = 2 at p = 1. The real least constant is written K_p, because K_p ≥ 1 for p ≥ 1
+(`one_le_cyclicConstant_of_one_le`).
+[ComplexDiagonal](HlawkaSchatten/AllExponents/ComplexDiagonal.lean)
 
 ## Key lemmas
 
@@ -457,7 +475,7 @@ Every cell's first six guards are its box, so the lemma applies to all 35 cells 
   endpoint inequality gives constant one at p.
   [Stable moments](HlawkaSchatten/BelowExponent/StableMoments.lean) · [Transfer](HlawkaSchatten/BelowExponent/Transfer.lean)
 
-#### Synthesis
+#### Sharp constant for every p ≥ 1
 
 - `cover_of_corners`: a polyhedron in ℝ³ defined by linear inequalities with integer
   coefficients, the first six giving lower and upper bounds for x, y and z, lies in the
@@ -470,6 +488,10 @@ Every cell's first six guards are its box, so the lemma applies to all 35 cells 
 - For p > 0 and n ≥ 3 the triple (x, −x, 0) with x ≠ 0 forces C ≥ 1
   (`one_le_of_real_constant`), and for p > 1 the cyclic triples force C ≥ K_p. For p ≥ 1,
   max(1, K_p) works in every finite dimension.
+- `complex_hlawka_bound_of_one_le`: for p ≥ 1, K_p works for complex ℓ_p on every finite index
+  type, by the circle averaging of `ComplexTransfer` applied to the real bound.
+  `one_le_cyclicConstant_of_one_le` gives K_p ≥ 1 for p ≥ 1. For p ≥ 1 and n ≥ 3,
+  `real_hlawka_least` identifies K_p as the least real constant.
 
 ## Pitfalls
 
@@ -525,7 +547,7 @@ Every cell's first six guards are its box, so the lemma applies to all 35 cells 
 
   Proof terms that elaborate quickly can still be slow to replay.
 
-#### Synthesis
+#### Sharp constant for every p ≥ 1
 
 - `continuousOn_cyclicRatio` treats all t ≥ 0 and assumes p > 1. At p = 1 the denominator
   vanishes at t = 0 but stays positive on [1/2, 2]. Direct calculation on that interval proves
@@ -623,8 +645,8 @@ ScalarBounds ← ScalarBregman, DiagonalNorm ← HermitianDilation.
 The existence entry point is `Classification.lean`; the diagonal entry
 point is `HlawkaSchatten/DiagonalConstruction.lean`. The top-level
 `HlawkaSchatten.lean` aggregates both libraries. The third Solution imports
-`HlawkaSchatten.BelowExponent`. The fourth imports `HlawkaSchatten.AboveExponent` and
-`HlawkaSchatten.AllExponents.BestConstant`. `HlawkaSchatten.lean` imports none of these.
+`HlawkaSchatten.BelowExponent`. The fourth imports `HlawkaSchatten.AllExponents.BestConstant`
+and `HlawkaSchatten.AllExponents.ComplexDiagonal`. `HlawkaSchatten.lean` imports none of these.
 
 ### Above-exponent proof library
 
@@ -632,12 +654,13 @@ point is `HlawkaSchatten/DiagonalConstruction.lean`. The top-level
 |---|---|
 | Bound for p ≥ p_W | `HlawkaSchatten.AboveExponent.FullRange` (finite part `FiniteRange`, ray `UpperRay.RayActualCloseV2`) |
 | Optimality | `HlawkaSchatten.AboveExponent.Optimality.{LowerBounds,Assembly,BelowThreshold}` |
-| Above-exponent entry point | `HlawkaSchatten.AboveExponent` (imports `FullRange` only) |
-| Challenge / Solution | `ConstructionDiagonalAboveExponent{Challenge,Solution}` |
+| Above-exponent entry point | `HlawkaSchatten.AboveExponent` (imports `FullRange` only); since `eaf7c111` the Solution reaches `FullRange` through `AllExponents.BestConstant` instead |
+| Complex diagonal | `HlawkaSchatten.AllExponents.ComplexDiagonal` (circle averaging from `DiagonalConstruction.ComplexTransfer`; sharpness and attainment from `DiagonalConstruction` for p > 1, with separate arguments at p = 1) |
+| Challenge / Solution | `ConstructionDiagonalSynthesis{Challenge,Solution}` |
 | Cell coverage | `HlawkaSchatten.AboveExponent.Checks.CornerHull.{IntegerCheck,Geometry}` and 35 `...Checks.Main{Floor,Low,Peak}Hulls.CellNNN.hull` |
 | Least constant for p ≥ 1 | `HlawkaSchatten.AllExponents.FromCritical` assumes the bound at p_W. `ConstantOne` supplies it from result 3. `BestConstant` uses `ConstantOne` through p_W and `AboveExponent.FullRange.least_constant` above it. |
 | Below-exponent dependency | `HlawkaSchatten.BelowExponent.Complete` (the endpoint); `StableLaw` and `Euclidean` (the transfer and `hilbert_hlawka`) through `AllExponents.FromCritical` |
-| Exact final entry points | `HlawkaSchatten.AboveExponent.FullRange.cyclic_hlawka`, `HlawkaSchatten.AllExponents.best_constant_every_exponent` (which applies `...FullRange.least_constant` above p_W) |
+| Exact final entry points | `HlawkaSchatten.AllExponents.{diagonal_hlawka_bound, diagonal_hlawka_sharp, cyclic_maximum_attained}` and `HlawkaSchatten.AllExponents.real_hlawka_least` (from `best_constant_every_exponent`, which applies `...FullRange.least_constant` above p_W) |
 
 The current proof source uses the uniform route (bounds valid on whole exponent ranges).
 An earlier certificate-route version (separate certificates on many small exponent intervals;
@@ -646,12 +669,12 @@ p = 2. That version was checked on `c692cbe9` with Lean
 v4.37.0-rc1, completed 2026-12-15: stock Lean and strict NanoDa accepted; in the negative control
 only `hlawka_cyclic_above_exponent` changed (K_p → K_p − 1), and it was rejected.
 
-Frozen proof source: [0d2b260d](https://github.com/savarin/hlawka-schatten/tree/0d2b260db0010507694ad235c19b99a6eccf0b96).
-Both theorems in the fourth Challenge concern real coordinates. In the library,
-`complex_isLeast_of_public` says that for each p ≥ 1, K_p is the least constant that works
-simultaneously in all finite-dimensional complex ℓ_p spaces. It assumes this conclusion for
-p ≥ 2 and a transfer theorem for p > 1 that gives the same conclusion whenever K_p works in
-real dimension three.
+Frozen proof source: [eaf7c111](https://github.com/savarin/hlawka-schatten/tree/eaf7c11184616c84e1acf9cc9b33115672bf97b5).
+The fourth Challenge states the complex diagonal case directly, proved without external
+hypotheses. The library also keeps `complex_isLeast_of_public`, an earlier conditional route
+that the Challenge does not use: it derives the least constant valid simultaneously in all
+finite-dimensional complex ℓ_p spaces from that conclusion for p ≥ 2 and a transfer theorem
+for p > 1 that applies whenever K_p works in real dimension three.
 Times, memory and check outcomes: see [Local checks](VERIFICATION.md#local-checks).
 
 ### Below-exponent proof library

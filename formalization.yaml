@@ -14,9 +14,10 @@ project:
     dimension at least three. A third result proves the ordinary Hlawka
     inequality for all triples in every finite real coordinate space with
     its p-norm, for every real p from 2 through log(3)/log(3/2), inclusive.
-    A fourth result shows that K_p is a Hlawka constant in every finite real coordinate
-    space for every real p >= log(3)/log(3/2), and that max(1, K_p) is the least constant
-    for every real p >= 1 in dimension at least three.
+    For every real p >= 1 a fourth result proves that the cyclic maximum K_p is attained on
+    [1/2, 2] and works for the Schatten p-norm on complex diagonal matrices of every size. In
+    every dimension n >= 3 it is the least Hlawka constant both on these matrices and on real
+    coordinate space with its p-norm.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -44,17 +45,17 @@ sources:
       and p >= 256 the sharp constant is an explicit cyclic maximum.
       GPT 6 Astra constructed the Lean proof. (3) Constant one works in real coordinate
       spaces of every finite dimension for 2 <= p <= log(3)/log(3/2).
-      Agents using Codex and Claude Code developed and checked the proof.
+      Codex and Claude Code agents developed and checked the proof.
       A search of arXiv:2407.03278, arXiv:1201.5232 and its forward
       citations through September 2026 found no prior proof of the first
       two results. The November 21, 2026 search found no resolution of
       Lee's Conjecture 4.9. The proofs have not been examined in depth
       by human experts. Novelty of the ideas has not been established.
-  - title: "Sharp Hlawka constants for finite real coordinate norms"
+  - title: "The sharp cyclic Hlawka constant for diagonal Schatten norms, p >= 1"
     authors: ["Ezzeri Esa"]
     type: "other"
     id: "https://github.com/savarin/hlawka-schatten"
-    location: "Lean proof in this repository, HlawkaSchatten/AboveExponent/ (entry FullRange.lean) and HlawkaSchatten/AllExponents/ (entry BestConstant.lean), at 0d2b260db0010507694ad235c19b99a6eccf0b96"
+    location: "Lean proof in this repository, HlawkaSchatten/AboveExponent/ (entry FullRange.lean) and HlawkaSchatten/AllExponents/ (entries BestConstant.lean and ComplexDiagonal.lean), at eaf7c11184616c84e1acf9cc9b33115672bf97b5"
     relationship: "other"
     author_endorsement: "participated"
     note: >-
@@ -62,11 +63,14 @@ sources:
       by GPT 6.3 Astra, whose plan Claude Fable 5.2 reviewed at several stages; the written
       proof was reviewed by Claude Opus 5.5 and GPT 6.1 Sol and formalized in Lean by
       GPT 6.1 Sol agents. The comparison uses Bernstein polynomials. At the threshold
-      the proof invokes the third result. A Claude agent in Claude Code extended the
-      least-constant theorem from p >= 2 to p >= 1. The extension proves the l_1 endpoint and
-      K_1 = 1 directly, uses the third result's stable-law transfer for
-      1 < p < log(3)/log(3/2), and reuses the existing lower-bound proof. The 14 December 2026
-      search found no prior proof of the full result above the threshold; below p = 2 the least
+      the proof invokes the third result. Claude Opus 5.5 extended the
+      least-constant theorem from p >= 2 to p >= 1 and the construction's three diagonal
+      statements to p >= 1. The extension proves the l_1 endpoint and K_1 = 1 directly, uses
+      the third result's stable-law transfer for 1 < p < log(3)/log(3/2), reuses the existing
+      lower-bound proof, and carries the real bound to complex diagonal matrices with the
+      construction's circle averaging. Claude Opus 5.5 also wrote the four-statement Challenge
+      and Solution. The 14 December 2026
+      search found no prior proof of the full real result above the threshold; below p = 2 the least
       constant 1 is classical. Human experts have not examined the proof in depth.
   - title: "Problems and conjectures in matrix and operator inequalities"
     authors:
@@ -195,7 +199,7 @@ sources:
     relationship: "other"
     note: >-
       The covering reduction and the bulk certificate were produced with Claude
-      Fable 5.2 (Anthropic) in a Claude Code session, 21 November 2026. The code mapping
+      Fable 5.2 (Anthropic) on 21 November 2026. The code mapping
       in BLUEPRINT.md connects these contributions to their Lean modules.
       The team checked the inputs, completed the facet and boundary regions,
       and formalized the proof. Lean verifies the certificates.
@@ -206,8 +210,8 @@ related_formalizations:
     note: >-
       A Lean proof on Prove2Me that for each p >= 4, K_p is the least
       Hlawka constant valid simultaneously in all finite-dimensional
-      complex ℓ_p spaces. The fourth result treats real coordinates
-      and was proved without it.
+      complex ℓ_p spaces. The fourth result's diagonal statements cover every
+      p >= 1 and were proved without it.
 
 status:
   scope: >-
@@ -221,10 +225,9 @@ status:
     finite dimension and the smallest one in each dimension at least three.
     The sharp constant for general operators remains open. The third
     theorem treats real coordinate spaces in all natural dimensions on
-    the closed interval 2 <= p <= log(3)/log(3/2). The fourth result proves that
-    K_p is a Hlawka constant in every finite real dimension for every real
-    p >= log(3)/log(3/2), and identifies max(1, K_p) as the least constant
-    for every real p >= 1 and dimension at least three.
+    the closed interval 2 <= p <= log(3)/log(3/2). The fourth result extends the
+    construction's three statements to every real p >= 1 and identifies K_p as the
+    least constant for real coordinate spaces of every dimension at least three.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -280,7 +283,6 @@ automation:
   methods:
     - method: "agent"
       models: ["GPT 5.6 Sol (OpenAI)"]
-      framework: "Codex"
       tool_setup: >-
         Agentic proof construction with Lean elaboration, full Lake builds,
         exact-arithmetic endpoint reductions, and a proof-source audit.
@@ -289,7 +291,6 @@ automation:
         operator-theory formalizations as references.
     - method: "agent"
       models: ["GPT 6 Astra (OpenAI)"]
-      framework: "Codex"
       tool_setup: >-
         Diagonal construction in kernel-checked Lean layers, full Lake builds,
         publication-boundary axiom audits, and Comparator statement checks.
@@ -299,7 +300,6 @@ automation:
         repository's Challenge/Solution and Comparator conventions.
     - method: "agent"
       models: ["GPT 6.2 Astra (OpenAI)", "GPT 6.2 Sol (OpenAI)", "Claude Opus 5.5 (Anthropic)", "Claude Fable 5.2 (Anthropic)"]
-      framework: "Codex and Claude Code"
       tool_setup: >-
         The agents developed and cross-checked a written proof, generated
         exact certificates, proved their soundness in Lean and checked the
@@ -307,12 +307,12 @@ automation:
     - method: "agent"
       models: ["GPT 6.3 Astra (OpenAI)", "GPT 6.1 Sol (OpenAI)", "Claude Opus 5.5 (Anthropic)",
                "Claude Fable 5.2 (Anthropic)"]
-      framework: "Codex and Claude Code"
       tool_setup: >-
         Synthesis: agents wrote and cross-reviewed the written proof,
         formalized it in kernel-checked Lean layers, extended the least-constant
         theorem to p >= 1 using new endpoint lemmas and the existing transfer and
-        lower-bound proofs, checked the public statements and axioms, and measured
+        lower-bound proofs, extended the construction's diagonal statements to p >= 1
+        with its circle averaging, checked the public statements and axioms, and measured
         the build's time and memory.
   notes: >-
     Existence: the Lean proof was developed in small kernel-checked layers
@@ -326,12 +326,14 @@ automation:
     the author directed the research and verification. The agents developed
     and reviewed the regional arguments and their assembly, generated exact
     certificates, and checked the public boundary.
-    On 2026-12-18 agents proposed and formalized interpolation across four constant-weight runs
-    on the facet strip and between two normalized depths on the vertex side. Synthesis: the
-    author directed the work; GPT 6.3 Astra wrote the argument, Claude and GPT
-    agents reviewed it, and GPT 6.1 Sol agents formalized it; a Claude agent in
-    Claude Code extended the least-constant theorem to p >= 1 using new endpoint
-    lemmas and the existing transfer and lower-bound proofs.
+    GPT 6.3 Astra proposed on 2026-12-17, and Claude Opus 5.5 formalized on 2026-12-18, interpolation across four constant-weight runs on the facet strip and between
+    two normalized depths on the vertex side. Synthesis: the
+    author directed the work; GPT 6.3 Astra wrote the argument, Claude Opus 5.5
+    and GPT 6.1 Sol reviewed it, and GPT 6.1 Sol agents formalized it; Claude Opus 5.5
+    extended the least-constant theorem to p >= 1 using new endpoint
+    lemmas and the existing transfer and lower-bound proofs, extended the construction's
+    diagonal statements to p >= 1 using its circle averaging, and wrote the four-statement
+    Challenge and Solution.
 
 fidelity:
   divergences: >-
@@ -360,18 +362,21 @@ fidelity:
     grid is reduced, to its two end layers, and the full outer checks remain. The Challenge gives all five definitions
     inline and imports only Mathlib. The complete written proof of the
     third result is separate from this repository.
-    The fourth Challenge defines the norm, the deficit functions, the Hlawka predicate and
-    the four cyclic quantities inline. It takes the supremum on the closed interval [1/2, 2].
+    The fourth Challenge defines the norm, the deficit functions, the Hlawka predicate, the
+    four cyclic quantities and the construction's diagonal Schatten norm inline. It takes the supremum on the closed interval [1/2, 2].
     FullRange combines FiniteRange and UpperRay at 17/4. Up to log(3)/log(3/2) the
     least-constant proof (AllExponents) uses the below-exponent theorem at the threshold, its
     stable-law transfer below it, and the l_1 endpoint at p = 1. The lemma cover_of_corners
-    combines the Krein–Milman theorem with an integer check for each of 35 polyhedra. Neither
-    theorem in the fourth Challenge treats complex coordinates, p = infinity or equality
-    cases. The library's complex_isLeast_of_public takes two external complex-coordinate
-    theorems as hypotheses and is not part of the Challenge.
+    combines the Krein–Milman theorem with an integer check for each of 35 polyhedra. The
+    three diagonal statements are the construction's with 256 <= p weakened to 1 <= p; the
+    complex step reuses the construction's circle averaging. The real statement writes the
+    least constant as K_p, which equals max(1, K_p) because K_p >= 1. The fourth Challenge
+    concerns finite p and does not classify the triples giving equality in
+    Hlawka's bound. The library's complex_isLeast_of_public takes two external
+    complex-coordinate theorems as hypotheses and is not part of the Challenge.
 
 review:
-  status: "agent-reviewed"  # Boundary audit, build, statement comparison, axiom checks and replays on 0d2b260d, 2026-12-18.
+  status: "agent-reviewed"  # Boundary audit, build, statement comparison, axiom checks and replays on eaf7c111, 2026-12-18.
   reviewers:
     - "Ezzeri Esa"
     - "GPT 5.6 Sol (OpenAI)"
@@ -402,7 +407,7 @@ review:
     at 7016578d181944149ce1c9887e48ad83f77827a8, with NanoDa and no editorial warnings.
     The three historical registry entries concern their respective commits.
     For the fourth result, the author and Claude Opus 5.5 reviewed the statements. On December 14,
-    2026, a Codex agent matched the approved Challenge to the Solution statements and library
+    2026, GPT 6.1 Sol matched the approved Challenge to the Solution statements and library
     definitions and checked the joins and Comparator configuration. The Challenge reviewed
     then is unchanged through a69a255 (SHA-256
     d176252cb5851aa6fb402485fc86d07946e17681ff443f9d633e710ef6301cb7). The review covered an
@@ -410,37 +415,46 @@ review:
     the hypothesis of best_constant_every_exponent from 2 <= p to 1 <= p; Claude Opus 5.5
     checked that the Challenge changed only there and in comments (SHA-256
     b29fe43eaccecee1fd8a790e9d2abfd85d7dc88c6207a1ca4dae6dbd298e9891).
-    The local run below read proof-source commit 0d2b260db0010507694ad235c19b99a6eccf0b96 on
+    On December 18, 2026, the author approved the four-statement Challenge (SHA-256
+    0817f687c64987c1b084eb8003b25d463f98dc928ee4cdfd587a254a7c62e569) after a design review and a
+    word-by-word review of the draft statements by GPT 6.3 Astra. A pre-run comparison
+    confirmed that only the title and module docstring changed. The Challenge's three diagonal
+    statements differ from the construction's registered ones only in 256 <= p becoming 1 <= p.
+    The local run below read proof-source commit eaf7c11184616c84e1acf9cc9b33115672bf97b5 on
     December 18, 2026, with Lean and NanoDa v4.37.0-rc1 and con-ron v4.37.0-rc2.
-    Fresh build, Solution only: 1,061 s, 16 workers, peak sampled total memory 16.5 GB.
-    Standalone Challenge build: 2.2 s.
-    Exports: Challenge 11.1 s; Solution 74.4 s.
-    Comparator and stock Lean replay accepted in 3,572 s.
-    Con-ron verified replay accepted in 1,162 s; advisory NanoDa accepted in 812 s.
-    Separate full strict NanoDa accepted in 814 s, outside the timed pipeline.
-    The altered Challenge (K_p replaced by K_p - 1 in hlawka_cyclic_above_exponent) was rejected at
-    compare_statements; the kernels were skipped.
-    Both actual axiom sets are exactly propext, Classical.choice and Quot.sound.
-    Continuous timed pipeline: 6,779 s observed monotonic elapsed; with the strict replay, control
-    and axiom checks: 7,647 s.
-    Machine load was not sampled. The operator reported that a module-count script overlapped
-    the first ten minutes of the build. Wall and monotonic clocks agree within 0.1 s.
+    Fresh build, Solution only: 1,062 s, 16 workers, peak sampled total memory 16.0 GB.
+    Standalone Challenge build: 2.6 s.
+    Exports: Challenge 16.0 s; Solution 80.7 s.
+    Comparator and stock Lean replay accepted in 3,844 s.
+    Con-ron verified replay accepted in 1,244 s; advisory NanoDa accepted in 859 s.
+    Separate full strict NanoDa accepted in 840 s, outside the timed pipeline.
+    Four negative controls each altered one theorem (K_p - 1 in diagonal_hlawka_bound,
+    K_p + 1 <= C in diagonal_hlawka_sharp, [1/2, 1] in cyclic_maximum_attained, K_p - 1 in
+    real_hlawka_least); each was rejected at compare_statements naming that theorem, and the
+    kernels were skipped.
+    All four actual axiom sets are exactly propext, Classical.choice and Quot.sound.
+    Continuous timed pipeline: 7,188 s observed monotonic elapsed; with the strict replay,
+    controls and axiom checks: 8,240 s.
+    A load sampler took 549 samples about 15 s apart and found no Lean-family process outside
+    the run; it did not track non-Lean work. Between the first and last log entries, whole-second
+    wall timestamps give 8,240 s and the monotonic clock gives 8,240.25 s.
     Timings are observed without adjustment, not a guaranteed upper bound.
     This macOS arm64 run reused external dependency caches and no project artifacts; it was not Linux-sandboxed.
     The build includes the complete below-exponent proof.
-    Relative to 63734c5, the records commit 46a18c27 deletes a standalone axiom audit that
-    Palomar's file rules reject; 1701790b and 0d2b260d re-assemble the below-exponent facet strip
-    and vertex side using eight weighted knots and 102 near-cone cells (four new modules; 583
-    modules no longer imported by the Solutions). The Challenge and Solution are unchanged. Against the a69a255 run,
-    Comparator took 35% less time and con-ron 33% less.
-    A summary of the receipt is in verification/sharp-real-0d2b260d.json.
-    Separately, scripts/check_boundary.py ran on 0d2b260d from 08:26:05 to 08:26:25 PST (20 s) and
+    Relative to 0d2b260d, eaf7c111 states the fourth result as four theorems, renames its
+    Challenge, Solution and Comparator configuration, adds AllExponents/ComplexDiagonal.lean and
+    two lemmas in BestConstant.lean, and adds the range p >= 256 to result 2's titles. Against
+    the 0d2b260d run, Comparator took 7.6% more time and con-ron 7.0% more.
+    A summary of the receipt is in verification/synthesis-eaf7c111.json.
+    Separately, scripts/check_boundary.py ran on eaf7c111 from 15:19:14 to 15:19:48 PST (34 s) and
     passed. It checked configuration, imports, metadata and axioms. It did not compare statements.
-    Earlier runs: 63734c5 (December 17, timed pipeline 11,407 s, with concurrent work; summary
+    Earlier runs: 0d2b260d (December 18, the two real theorems after the re-assembly, timed
+    pipeline 6,779 s, machine load not sampled; summary verification/sharp-real-0d2b260d.json),
+    63734c5 (December 17, 11,407 s, with concurrent work; summary
     verification/sharp-real-63734c5.json) and a69a255, for the p >= 2 statement (December 17,
     9,984 s, no other Lean-family process seen in 745 samples; summary
     verification/above-exponent-a69a255.json).
-    Frozen proof-source commit: 0d2b260db0010507694ad235c19b99a6eccf0b96
+    Frozen proof-source commit: eaf7c11184616c84e1acf9cc9b33115672bf97b5
 
 alignment:
   namespace: "PalomarHlawkaSchatten"
