@@ -62,7 +62,8 @@ sources:
       The fixed-exponent argument and the uniform closing and trial arguments were written
       by GPT 6.3 Astra, whose plan Claude Fable 5.2 reviewed at several stages; the written
       proof was reviewed by Claude Opus 5.5 and GPT 6.1 Sol and formalized in Lean by
-      GPT 6.1 Sol agents. The comparison uses Bernstein polynomials. At the threshold
+      GPT 6.1 Sol agents. For log(3)/log(3/2) < p <= 17/4 the comparison uses Bernstein polynomials.
+      For p >= 17/4 a curvature argument also gives the comparison. At the threshold
       the proof invokes the third result. Claude Opus 5.5 extended the
       least-constant theorem from p >= 2 to p >= 1 and the construction's three diagonal
       statements to p >= 1. The extension proves the l_1 endpoint and K_1 = 1 directly, uses
@@ -99,9 +100,10 @@ sources:
     author_endorsement: "not-contacted"
     note: >-
       The Ball-Carlen-Lieb framework for uniform convexity and smoothness of
-      Schatten norms motivated the proof approach. The formalization derives
-      the scalar Bregman-to-Mazur comparison bounds directly from the
-      convexity of the power potential rather than invoking their theorems.
+      Schatten norms motivated the proof approach. The formalization uses strict
+      convexity of the power potential to prove positivity of the scalar Bregman
+      divergence away from equality, and compactness of the extended ratio to obtain
+      uniform comparison bounds. It does not invoke their theorems.
   - title: "Sur certaines inégalités qui caractérisent les fonctions convexes"
     authors:
       - "Tiberiu Popoviciu"

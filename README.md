@@ -172,18 +172,19 @@ it.
 **Construction** shows that the worst triple is a cyclic one, so K_p, the
 smallest C that works for every cyclic triple, works for every triple. The proof
 first treats real vectors and argues by contradiction. A real counterexample
-reduces to three coordinates and, after relabeling, sign changes and
-normalizing, lies in a small box around the t = 1 cyclic triple, where K_p
+reduces to three coordinates. After relabeling and normalizing, a signed
+permutation of the coordinates and a rescaling put it in a small box around the
+t = 1 cyclic triple, where K_p
 times the pair-deficit sum minus the triple deficit is convex; this convexity,
 and the bounds that confine the triple, are where p ≥ 256 is used. Averaging
 over simultaneous permutations of the vectors and their coordinates then gives a
 positive multiple of a cyclic triple, which satisfies the bound by the
 definition of K_p. Triples of unequal norms are included. Averaging over the
-circle passes from real to complex entries, and for diagonal operators the
-singular values are the absolute values of the entries, so the coordinate norm
-is the Schatten norm. The cyclic triples themselves, placed in any size from
-three up, show that no smaller constant works, and compactness of [1/2, 2] gives
-the maximum.
+circle passes from real to complex entries. For a diagonal matrix D, evaluating
+the trace of (D*D)^(p/2) in the coordinate basis gives the sum of the p-th powers
+of the absolute values of its entries, so its Schatten norm is the coordinate
+norm. Compactness of [1/2, 2] gives a maximizing cyclic triple. Padded with zeros
+in larger dimensions, it shows that no smaller constant works.
 
 **Below the critical exponent** proves the endpoint p = p_W first, then averages
 down to every p between 2 and p_W. At p_W,
@@ -198,8 +199,10 @@ chamber of the simplex. Lean proves that eleven overlapping regions cover the pa
 of the chamber where all four weights are positive. On each, a scalar inequality
 is proved by exact certificates that Lean's kernel checks, in integer and dyadic
 arithmetic with real powers enclosed by rational bounds, together with analytic
-estimates near the center of the simplex and where the largest weight approaches
-one; separate arguments
+estimates near the center of the simplex, near the edge where the two smallest
+weights vanish and where the largest weight approaches one. Summing the scalar
+inequality over the coordinates gives the required cover in every finite
+dimension; separate arguments
 handle zero weights, where the margins vanish. In two regions, convexity carries bounds
 proved at the ends of a range across the whole range.
 
@@ -227,11 +230,11 @@ For 1 < p ≤ p_W this bound, applied to the cyclic triples, keeps the cyclic ra
 K_p = 1 throughout the lower range.
 
 Above p_W the proof shows again that the worst triple is a cyclic one, now in
-real coordinates. Over triples in ℝ³ with
-positive triple deficit, it minimizes the ratio of the pair-deficit sum to the
-triple deficit. Cyclic triples show that the minimum is at most 1/K_p; comparing
-a minimizing triple with a stationary cyclic triple shows that it is at least
-1/K_p. The three-coordinate reduction then gives the inequality in every finite
+real coordinates. Over triples in ℝ³ with positive triple deficit, consider the
+ratio of the pair-deficit sum to the triple deficit. A cyclic triple puts its
+infimum at most 1/K_p. The proof shows that this infimum is attained, then
+compares a minimizing triple with a stationary cyclic triple to obtain the
+reverse inequality. The three-coordinate reduction then gives the inequality in every finite
 dimension. In
 dimension three and up, the triple (x, −x, 0) with x ≠ 0 shows that no constant
 below 1 works, and the cyclic triples show that none below K_p does.
@@ -248,12 +251,13 @@ The complex statements reuse the construction's averaging. Rotate the three comp
 diagonals by a common angle and keep their real parts. For each of the seven vectors in the
 inequality (the three diagonals, their pair sums and their total), average the p-th power
 of the projected norm over all angles: the result is the p-th power of the complex norm times
-one constant, the same for all seven. For an average over N equally spaced angles, stack the
-projections of each diagonal and divide by N^(1/p). The seven norms of this longer real
-triple are the p-th roots of the seven averages. The real bound holds in every dimension, so
-it holds for these roots, and in the limit as N grows. Each root is the corresponding complex
-norm times the same positive factor, which cancels, so K_p works for complex diagonal
-matrices. The lower bound uses real triples, which are complex triples as well: the cyclic
+one constant, the same for all seven. For any finite set of angles with nonnegative weights
+summing to one, stack the projections at those angles, each scaled by the p-th root of its weight. The
+seven norms of this longer real triple are the p-th roots of the seven weighted averages, so
+the real bound, which holds in every dimension, holds for them. The circle average lies in
+the closed convex hull of these finite weighted averages, and continuity carries the bound
+to it. Each root is the corresponding complex norm times the same positive factor, which
+cancels, so K_p works for complex diagonal matrices. The lower bound uses real triples, which are complex triples as well: the cyclic
 triples for p > 1 and (x, −x, 0) with x ≠ 0 at p = 1.
 
 The [blueprint](BLUEPRINT.md) gives all four arguments and maps their main steps to Lean modules.

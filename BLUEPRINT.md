@@ -113,19 +113,18 @@ supported on at most three coordinates.
 
 **Scalar confinement.** The four vectors x, y, z, -(x+y+z) form a
 zero-sum quadruple; relabeling it preserves the multiset of the three pair-sum norms,
-since complementary pairs have opposite sums. Normalizing
-singleton norms to sum to one and relabeling so the total norm is largest,
-the weighted scalar convexity inequality with cyclic witness t = p^{-1/p}
-and the function
+since complementary pairs have opposite sums. Relabel so that the total norm is largest,
+then normalize the three singleton norms to sum to one. Weighted scalar convexity shows
+that a strict failure forces K_p < f_p(T), where
 
     f_p(q) = (1 - q) / (2 (1 - ((1 + q^p) / 2)^{1/p}))
 
-evaluated at q₀ = 53/150 give the separation chain
+The cyclic witness t = p^{-1/p} and a separate estimate at q₀ = 53/150 give
 
     f_p(q₀) < (939/2000) p < K_p,     p ≥ 256
 
-which confines a strict counterexample to total norm below q₀, with small
-pair deficits.
+Since f_p is nonincreasing on [0, 1), this forces T < q₀. The sum of the pair deficits is
+then less than 2/p.
 
 **Coordinate localization.** Each nearly saturated pair chooses a
 coordinate where, after a common sign choice, both entries are within 14/(5p) of their
@@ -367,11 +366,11 @@ on [1, 2]. Again the maximum is 1 at t = 2.
 
 **Above the critical exponent.** For p > p_W let λ be the infimum
 of the ratio of the pair-deficit sum to the triple deficit over triples in ℝ³ with positive
-triple deficit. Cyclic triples give λ ≤ 1/K_p < 1. Normalize the sum of the three norms to
-one and restrict to ratios at most (1 + λ)/2. A secant estimate keeps the norm of the total
-bounded away from one, so the triple deficit stays positive on a compact set containing a
-tail of any minimizing sequence, and the ratio attains λ there, so λ > 0
-(`Reduction/Attainment`).
+triple deficit. The rough bound with constant p and a maximizing cyclic triple give
+1/p ≤ λ ≤ 1/K_p < 1. Normalize the sum of the three norms to one. For ratios at most
+(1 + λ)/2, a secant estimate keeps the norm of the total bounded away from one. The
+resulting compact set contains a triple with ratio below the cutoff, so its minimum is the
+global infimum λ (`Reduction/Attainment`).
 
 The three-coordinate reduction carries the inequality "pair-deficit sum ≥ λ times triple
 deficit" to every finite dimension (`Reduction/DimensionAdapter`). In particular one may
@@ -391,15 +390,16 @@ For p_W < p ≤ 17/4, the comparison proceeds as follows. Paths are relative to
 `HlawkaSchatten/AboveExponent/`.
 
 1. Take a triple attaining λ and scale it so that ‖x + y + z‖ₚ = 1 (`Reduction/SharpData`).
-   Choose signs and coordinates as in `Geometry/ActualPhysicalNormalization`.
+   Choose signs and coordinates so that the off-diagonal part of each normalized pair sum
+   has ℓ_p norm at most 17/25 (`Geometry/ActualPhysicalNormalization`). On [17/5, 17/4]
+   this supplies the required bound of 7/10.
 2. The certificates use two coordinates for p, distinct from the three proof ranges above:
    on [5419/2000, 3] write p = 5419/2000 + (581/2000)u, and on [3, 17/4] write
    p = 3 + (5/4)u, in each case with 0 ≤ u ≤ 1 (`Uniform/Adapters/ExponentCoordinates`).
 3. Bound the variable powers and certify polynomial signs through Bernstein coefficients
    on the required intervals (`Uniform/Certificates`, `Uniform/Polynomial`).
-4. On [17/5, 17/4] the second coordinate satisfies u ≥ 8/25. The ℓ_p norm of the two
-   off-diagonal entries of each normalized pair sum is at most 17/25, which meets the
-   required bound of 7/10 (`Uniform/Adapters/PhysicalReciprocalCuts`).
+4. On [17/5, 17/4] the second exponent coordinate satisfies u ≥ 8/25
+   (`Uniform/Adapters/PhysicalReciprocalCuts`).
 5. For any triple define its cost at μ as the pair-deficit sum minus μ times the triple
    deficit. Locate a root r of `scalarTrialPhi` by the intermediate value theorem. It gives
    0 < μ < 1 and t = 1 − 2r where the cyclic cost and its derivative in t both vanish
@@ -420,10 +420,10 @@ One generic lemma covers all 35
 ([Geometry.lean](HlawkaSchatten/AboveExponent/Checks/CornerHull/Geometry.lean), `cover_of_corners`):
 a polyhedron in ℝ³ cut out by linear inequalities with integer coefficients, whose first six rows bound
 each coordinate above and below, lies in the convex hull of any point list that passes the
-corner check. The box rows make it compact, so by Mathlib's Krein–Milman theorem
-(`closure_convexHull_extremePoints`) it is the closed hull of its extreme points; three
-independent tight rows fix each extreme point (Cramer's rule), so the check forces it into the list,
-and the hull of a finite list is already closed.
+corner check. Three independent tight rows fix each extreme point by Cramer's rule, so the
+integer check forces it into the list. The hull of a finite list is closed. The box rows make
+the polyhedron compact, so Mathlib's Krein–Milman theorem (`closure_convexHull_extremePoints`)
+puts the whole polyhedron in that hull.
 Per cell the kernel runs `cornerCheck` (`Checks/CornerHull/IntegerCheck.lean`, `decide +kernel`):
 every triple of rows is singular, meets at a point outside some row, or meets at a listed point.
 Every cell's first six guards are its box, so the lemma applies to all 35 cells (7 to 13 rows,
@@ -451,10 +451,11 @@ p > 1 and t = 2 at p = 1. The real least constant is written K_p, because K_p �
 
 ### Interior existence and endpoints
 
-- The regularized scalar ratio on the one-point compactification of ℝ has a positive
-  minimum and a finite maximum, the constants m_p, M_p.
-- The spectral overlap matrix has nonnegative entries summing to one along
-  rows and columns — the convexity engine for the lift.
+- Compactness gives the extended scalar ratio a positive lower bound m_p and a finite
+  maximum M_p.
+- The spectral overlap weights are nonnegative and sum to one along rows and columns. The
+  trace expansions use these weights, so summing the scalar inequalities gives the
+  Hermitian comparison.
 - Hermitian dilation scales Schatten norms by 2^{1/p}; the squared Mazur distance scales by 2. The odd functional calculus preserves the
   off-diagonal block structure.
 - The Hilbert Hlawka inequality (triple deficit ≤ sum of pair deficits in
@@ -534,9 +535,9 @@ p > 1 and t = 2 at p = 1. The real least constant is written K_p, because K_p �
 - The odd functional calculus preserves the off-diagonal block structure of
   the Hermitian dilation, but proving this requires tracking the dilation's
   spectral decomposition through the functional calculus.
-- The radial Mazur map must preserve individual norms without sphere
-  normalization — the sphere version introduces denominators that break
-  the Hlawka application.
+- The sphere comparison requires normalized inputs. Restore each input's original norm as
+  the length of its Mazur image before applying Hilbert Hlawka, and handle zero inputs
+  separately.
 - The exact 2D trace-norm identity (‖T‖₁² = ‖T‖₂² + 2 normDet(T))
   requires only a two-dimensional domain here; in higher dimensions the p = 1 obstruction
   follows by embedding the 2 × 2 family via zero-padding (not formalized).
@@ -586,7 +587,7 @@ p > 1 and t = 2 at p = 1. The real least constant is written K_p, because K_p �
   comes from the below-exponent theorem.
 - The quotient requires a positive triple deficit. When the triple deficit vanishes,
   the original bound follows directly from nonnegativity of the pair deficits.
-  [Reduction](HlawkaSchatten/AboveExponent/Comparison/GlobalClose.lean)
+  [Reduction](HlawkaSchatten/AboveExponent/Reduction/SharpReciprocal.lean#L115-L118)
 
 ## Code mapping
 
