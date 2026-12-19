@@ -5,23 +5,25 @@
 [![Palomar entry PALOMAR-2026-11-29-000084 (below exponent)](https://img.shields.io/badge/Palomar_%C2%B7_below_exponent-PALOMAR--2026--11--29--000084-0b7285)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000084&version=1)
 
 This project formalizes four results on Hlawka's inequality in Lean 4
-against Mathlib. A Hlawka constant C for a norm bounds the three-vector
-triangle deficit by C times the sum of the three pair deficits, for every
-triple; C = 1 is Hlawka's classical inequality.
+against Mathlib. The deficit of a sum is the sum of the norms minus the norm
+of the sum. A Hlawka constant C bounds the deficit of x + y + z by C times the
+sum of the deficits of x + y, x + z and y + z, for every triple; C = 1 is
+Hlawka's classical inequality.
 
-1. **Existence** (complex matrices, 1 < p < ∞). A finite Hlawka constant
-   exists that does not depend on the dimension; at p = 1 and p = ∞ none
-   exists. *Palomar: PALOMAR-2026-09-07-000005*
-2. **Construction** (complex diagonal matrices, p ≥ 256). For n × n matrices
-   with n ≥ 3, the sharp constant is an explicit cyclic maximum
-   K_p. *Palomar: PALOMAR-2026-09-25-000006*
+1. **Existence** (complex matrices, 1 ≤ p ≤ ∞). For 1 < p < ∞ a finite Hlawka
+   constant exists that does not depend on the dimension; at p = 1 (2 × 2
+   matrices) and p = ∞ (3 × 3 matrices) none exists. *Palomar: PALOMAR-2026-09-07-000005*
+2. **Construction** (complex diagonal matrices, p ≥ 256). An explicit cyclic
+   maximum K_p works in every size and is the sharp constant for n × n matrices
+   with n ≥ 3. *Palomar: PALOMAR-2026-09-25-000006*
 3. **Below the critical exponent** (real diagonal matrices, 2 ≤ p ≤ p_W). Hlawka's
    inequality holds with constant one in every finite dimension, where the
    critical exponent is p_W = log 3 / log(3/2) ≈ 2.7095. Its Challenge states this
    for real ℓ_p vectors, the same norm. *Palomar: PALOMAR-2026-11-29-000084*
-4. **Synthesis** (complex diagonal matrices, p ≥ 1). Joining results 2 and 3 with a
-   new proof above p_W: for n × n matrices with n ≥ 3, the sharp constant is the same
-   K_p. It works in every dimension. The library proves K_p = 1 on [1, p_W] and K_p > 1
+4. **Synthesis** (complex diagonal matrices and real ℓ_pⁿ, p ≥ 1). Joining results 2
+   and 3 with a new proof above p_W: K_p works for complex diagonal matrices of every
+   size, and for n ≥ 3 it is the sharp constant both for n × n complex diagonal
+   matrices and for real ℓ_pⁿ. The library proves K_p = 1 on [1, p_W] and K_p > 1
    above p_W. *Palomar: TBD*
 
 ```text
@@ -37,8 +39,8 @@ matrices of every size, result 4 gives constant one, since the library proves K�
 
 ## Statements
 
-Existence, stated in its [Challenge](ExistenceChallenge.lean) and proved in its
-[Solution](ExistenceSolution.lean):
+Existence, in namespace `PalomarHlawkaSchatten`, stated in its
+[Challenge](ExistenceChallenge.lean) and proved in its [Solution](ExistenceSolution.lean):
 
 - `dimension_independent_hlawka_constant_for_schatten_norms`: for every real
   p > 1, there is a single Hlawka constant for the Schatten p-norm on linear
@@ -46,8 +48,9 @@ Existence, stated in its [Challenge](ExistenceChallenge.lean) and proved in its
   none for the trace norm on 2 × 2 operators or the operator norm on 3 × 3
   matrices.
 
-Construction, stated in its [Challenge](ConstructionDiagonalChallenge.lean) and
-proved in its [Solution](ConstructionDiagonalSolution.lean):
+Construction, in namespace `PalomarHlawkaSchatten.ConstructionDiagonal`, stated in its
+[Challenge](ConstructionDiagonalChallenge.lean) and proved in its
+[Solution](ConstructionDiagonalSolution.lean):
 
 - `diagonal_hlawka_bound`: for every real p ≥ 256 and every size n, K_p is a
   Hlawka constant for the Schatten p-norm on complex diagonal n × n matrices.
@@ -57,14 +60,14 @@ proved in its [Solution](ConstructionDiagonalSolution.lean):
 - `cyclic_maximum_attained`: for every real p ≥ 256, K_p is attained at some
   t ∈ [1/2, 2].
 
-Below the critical exponent, stated in its
+Below the critical exponent, in namespace `HlawkaSchatten.LpThreshold`, stated in its
 [Challenge](ConstructionDiagonalBelowExponentChallenge.lean) and proved in its
 [Solution](ConstructionDiagonalBelowExponentSolution.lean):
 
 - `hlawka_holds_below_exponent`: for every real p in [2, p_W] and every
   dimension n, 1 is a Hlawka constant for real ℓ_pⁿ.
 
-Synthesis, stated in its
+Synthesis, also in namespace `HlawkaSchatten.LpThreshold`, stated in its
 [Challenge](ConstructionDiagonalSynthesisChallenge.lean) and proved in its
 [Solution](ConstructionDiagonalSynthesisSolution.lean):
 
@@ -112,15 +115,12 @@ third, in dimension two. Lean proves the known obstruction at p = ∞ with the
 witness diag(−1, 1, 1), diag(1, −1, 1), diag(1, 1, −1). The proof gives a
 constant without claiming it is optimal.
 
-**Construction** identifies the smallest constant in the commutative case.
+**Construction** identifies the smallest constant for complex diagonal matrices.
 For complex n × n diagonal matrices with n ≥ 3 (equivalently, complex
 ℓ_pⁿ) and every real p ≥ 256, it is K_p, the smallest C that works
 for every cyclic triple (−t, 1, 1), (1, −t, 1), (1, 1, −t) with t ∈ [1/2, 2].
-The t = 1 triple is the p = ∞ witness above. The library proves 939p/2000 < K_p ≤ p,
-so K_p grows linearly in p, in line with the failure at p = ∞. Since diagonal
-matrices are operators, every Hlawka constant for the Schatten p-norm on n × n
-complex matrices with n ≥ 3 is at least K_p, a direct consequence not stated
-separately in Lean. The cutoff 256 comes from the proof and is not claimed to
+The t = 1 triple is the p = ∞ witness above. The library proves 939p/2000 < K_p ≤ p for
+p ≥ 256, so K_p grows linearly in p, in line with the failure at p = ∞. The cutoff 256 comes from the proof and is not claimed to
 be optimal.
 
 **Below the critical exponent** proves constant one in real ℓ_pⁿ for
@@ -148,16 +148,19 @@ dimension at least three constant one works exactly through p_W. The real statem
 also answers the same mission's other question (leaf B): whether K_p is a Hlawka constant in
 real dimension three for p_W ≤ p ≤ 4.
 
-This repository does not determine the sharp constant for general operators.
+For 1 < p < ∞ and n ≥ 3, any Hlawka constant for the Schatten p-norm on all complex n × n
+matrices must therefore be at least K_p, by restriction to diagonal matrices; this
+consequence is not stated separately in Lean. This repository does not determine the sharp
+constant for general operators.
 
 ## How the proofs work
 
 **Existence** moves the problem to Hilbert–Schmidt space, where Hlawka's
 inequality holds with constant one, and pays a constant factor for the move. A
 radial Mazur map sends each operator to a Hilbert–Schmidt vector of the same
-norm, and the proof bounds the Schatten deficits above and below by the
-matching deficits of the images; Hlawka's inequality for the images then gives
-the constant M_p/m_p. The two factors come from one scalar comparison: the ratio
+norm. The original triple deficit is at most 2M_p times the images' triple
+deficit, and each original pair deficit is at least 2m_p times the images'; so
+Hlawka's inequality for the images gives the constant M_p/m_p. The two factors come from one scalar comparison: the ratio
 of the Bregman divergence of |t|^p/p to the squared distance between scalar
 Mazur images extends continuously and positively to the compactified real line,
 so compactness bounds it between m_p and M_p. Spectral overlap weights lift the
@@ -168,8 +171,9 @@ it.
 
 **Construction** shows that the worst triple is a cyclic one, so K_p, the
 smallest C that works for every cyclic triple, works for every triple. The proof
-argues by contradiction. A counterexample reduces to three real coordinates and,
-after normalizing, lies in a small box around the t = 1 cyclic triple, where K_p
+first treats real vectors and argues by contradiction. A real counterexample
+reduces to three coordinates and, after relabeling, sign changes and
+normalizing, lies in a small box around the t = 1 cyclic triple, where K_p
 times the pair-deficit sum minus the triple deficit is convex; this convexity,
 and the bounds that confine the triple, are where p ≥ 256 is used. Averaging
 over simultaneous permutations of the vectors and their coordinates then gives a
@@ -184,8 +188,9 @@ the maximum.
 **Below the critical exponent** proves the endpoint p = p_W first, then averages
 down to every p between 2 and p_W. At p_W,
 [Lee's four-ball criterion](https://arxiv.org/html/2610.23785v1#S4.Thmtheorem10)
-turns the inequality for x, y, z and −(x + y + z) into a statement that four unit
-balls in the dual space ℓ_q, with q = log₂ 3, share a point.
+reduces the inequality for x, y, z and −(x + y + z) to finding a common point of four
+closed unit balls in the dual space ℓ_q, with q = log₂ 3, whose centres are built from dual
+vectors that attain the norms of the three pair sums.
 [Klee's intersection lemma](https://doi.org/10.4153/CJM-1951-031-2) reduces that
 to covering a weight simplex by four convex sets, every three of which share a
 vertex, and symmetry leaves one ordered
@@ -205,14 +210,14 @@ argument in dimension three (Theorem 4.6 and Corollary 4.7), and
 [Molchanov and Nagel](https://arxiv.org/abs/1806.08036) (Theorem 4.12, with Lemma
 4.9) show that such representations exist in general. The Lean proof constructs
 the stable laws and carries out the averaging in every finite dimension from two up;
-dimensions 0 and 1 are handled directly. The Euclidean case p = 2 is proved separately, by averaging over Gaussian
+dimensions 0 and 1 are handled directly. In this proof the Euclidean case p = 2 is proved separately, by averaging over Gaussian
 projections.
 
 **Synthesis** proves the real bound in every finite dimension first, in two ranges, then
-carries it to complex diagonal matrices. Most of this proof is result 3's: of the 3,127
-modules it imports that contain `decide +kernel`, 2,883 are shared with result 3. For
+carries it to complex diagonal matrices. Most of its certificate modules come from result 3: of
+the 3,127 modules it imports that contain `decide +kernel`, 2,883 are shared with result 3. For
 1 ≤ p ≤ p_W, one works in every finite dimension. The third result gives the bound at p_W, and the same
-stable-law argument carries it down to every 1 < p < p_W. At p = 1 the ℓ₁ norm
+stable-law argument carries it down to every 1 < p < p_W, including p = 2. At p = 1 the ℓ₁ norm
 is a sum of absolute values, so summing the one-dimensional inequality over the
 coordinates gives the bound.
 
@@ -243,9 +248,11 @@ The complex statements reuse the construction's averaging. Rotate the three comp
 diagonals by a common angle and keep their real parts. For each of the seven vectors in the
 inequality (the three diagonals, their pair sums and their total), average the p-th power
 of the projected norm over all angles: the result is the p-th power of the complex norm times
-one constant, the same for all seven. The real bound holds in every dimension, so it holds
-for these averages too, since each is a limit of longer real vectors built from the
-projections. Taking p-th roots, the common factor cancels and K_p works for complex diagonal
+one constant, the same for all seven. For an average over N equally spaced angles, stack the
+projections of each diagonal and divide by N^(1/p). The seven norms of this longer real
+triple are the p-th roots of the seven averages. The real bound holds in every dimension, so
+it holds for these roots, and in the limit as N grows. Each root is the corresponding complex
+norm times the same positive factor, which cancels, so K_p works for complex diagonal
 matrices. The lower bound uses real triples, which are complex triples as well: the cyclic
 triples for p > 1 and (x, −x, 0) with x ≠ 0 at p = 1.
 
@@ -258,16 +265,16 @@ For existence and the construction, a search of the
 [Audenaert–Kittaneh](https://arxiv.org/abs/1201.5232) and its forward citations
 through September 2026 found no prior proof. Below
 the critical exponent, a search on 21 November 2026 found no resolution of Lee's
-Conjecture 4.9; constant one is classical for 1 ≤ p ≤ 2, through the L¹
-embedding, so the claim concerns p > 2. The 14 December 2026 search found no prior
-proof of the full real result above p_W. Result 3 gives the real upper bound on
-[2, p_W], and constant one is classical for 1 ≤ p < 2. No search covered
+Conjecture 4.9. Constant one is classical for 1 ≤ p ≤ 2, through the L¹ embedding,
+so the novelty question starts above 2. Result 3 supplies the real upper bound from 2
+through p_W. The 14 December 2026 search found no prior proof of the full real result
+above p_W. No search covered
 other proof assistants. The proofs have not been examined in depth by human
 experts, and the novelty of their ideas has not been established.
 
 The author directed the project. AI agents took part in developing, reviewing
 and formalizing all four results; [formalization.yaml](formalization.yaml)
-records which models did what for each.
+lists the models and describes their roles.
 
 The audience is researchers in operator inequalities, noncommutative L_p
 geometry, real ℓ_p geometry, and the formalization community working on
@@ -279,7 +286,7 @@ Each result has a Mathlib-only Challenge, 29–54 lines of Lean not counting
 comments or blank lines, and a Solution that proves it from the sorry-free
 library under `HlawkaSchatten/`. To check a statement, read its Challenge;
 Comparator checks that the Solution proves exactly that statement. No Solution
-imports its Challenge, only the Challenge theorems contain `sorry`, and the only
+imports a Challenge, only the Challenge theorems contain `sorry`, and the only
 axioms are `propext`, `Classical.choice` and `Quot.sound`. The proofs below and
 above the critical exponent rest on generated certificates that Lean's kernel
 decides with `decide +kernel` (written out in 2,883 below-exponent and 244
@@ -301,9 +308,10 @@ uv run python scripts/check_boundary.py comparator-construction-diagonal-below-e
 uv run python scripts/check_boundary.py comparator-construction-diagonal-synthesis.json
 ```
 
-Comparator runs, the negative controls (each alters one statement, and Comparator
-must reject the mismatch), build times and summaries of the local checks are in
-[VERIFICATION.md](VERIFICATION.md).
+These commands do not compare statements. Comparator runs, the negative controls (each
+alters one statement, and Comparator must reject the mismatch), build times and summaries
+of the local checks are in [VERIFICATION.md](VERIFICATION.md); result 4's four controls
+were run outside this repository.
 
 ## License
 

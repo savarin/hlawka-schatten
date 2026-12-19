@@ -4,10 +4,10 @@ version: "v0.4"
 project:
   name: "Dimension-independent Hlawka constants for Schatten norms"
   description: >-
-    For every Schatten p-norm with 1 < p < infinity, a finite Hlawka
-    constant exists that does not depend on dimension, and at both
-    endpoints (trace norm, p = 1; operator norm, p = infinity) no constant
-    exists. For complex diagonal matrices and every real p >= 256, the
+    For each real p > 1 a finite Hlawka constant works for the Schatten
+    p-norm on linear maps between all finite-dimensional complex inner
+    product spaces. No finite constant works for the trace norm on complex
+    2 by 2 operators or the operator norm on complex 3 by 3 matrices. For complex diagonal matrices and every real p >= 256, the
     sharp constant K_p is an explicit maximum of the triple deficit divided by the
     pair-deficit sum for (-t, 1, 1), (1, -t, 1), (1, 1, -t) over 1/2 <= t <= 2:
     it holds in every dimension and cannot be lowered in any
@@ -70,8 +70,8 @@ sources:
       lower-bound proof, and carries the real bound to complex diagonal matrices with the
       construction's circle averaging. Claude Opus 5.5 also wrote the four-statement Challenge
       and Solution. The 14 December 2026
-      search found no prior proof of the full real result above the threshold; below p = 2 the least
-      constant 1 is classical. Human experts have not examined the proof in depth.
+      search found no prior proof of the full real result above the threshold; for 1 <= p <= 2 the
+      least constant 1 is classical. Human experts have not examined the proof in depth.
   - title: "Problems and conjectures in matrix and operator inequalities"
     authors:
       - "Koenraad M. R. Audenaert"
@@ -123,7 +123,7 @@ sources:
     location: "Leaf (A), theorem 9e0c08c7-583b-41b0-b8a3-57fa9532b2c1, and leaf (B)"
     relationship: "other"
     note: >-
-      The mission supplies the exact real-coordinate statement. The five
+      Leaf (A) supplies the statement of result 3 on real coordinate spaces. The five
       norm and deficit definitions follow the HlawkaSchatten source library
       at commit 79aa498bfcf7b22bd91d771fb32ec278e2d4704b. Leaf (B) asks whether
       K_p is a Hlawka constant in real dimension three for
@@ -223,8 +223,8 @@ status:
     3 by 3 matrices). Construction: for complex diagonal matrices and every
     real p >= 256, an explicit cyclic maximum is a Hlawka constant in every
     finite dimension and the smallest one in each dimension at least three.
-    The sharp constant for general operators remains open. The third
-    theorem treats real coordinate spaces in all natural dimensions on
+    The project does not determine the sharp constant for general operators
+    across 1 < p < infinity. The third result treats real coordinate spaces in all natural dimensions on
     the closed interval 2 <= p <= log(3)/log(3/2). The fourth result extends the
     construction's three statements to every real p >= 1 and identifies K_p as the
     least constant for real coordinate spaces of every dimension at least three.
@@ -337,8 +337,8 @@ automation:
 
 fidelity:
   divergences: >-
-    The interior theorem is stated for linear maps between arbitrary finite
-    complex Hilbert spaces, a coordinate-free formulation equivalent to
+    The existence claim for 1 < p < infinity is stated for linear maps between
+    arbitrary finite-dimensional complex Hilbert spaces, a coordinate-free formulation equivalent to
     fixing coordinate matrix spaces via choice of orthonormal bases. The proof uses compactness of the extended scalar Bregman-to-Mazur ratio to
     obtain positive bounds m_p and M_p. The Challenge asks only for positive
     m <= M such that M / m works.
@@ -380,12 +380,14 @@ review:
   reviewers:
     - "Ezzeri Esa"
     - "GPT 5.6 Sol (OpenAI)"
+    - "GPT 6 Astra (OpenAI)"
     - "Claude Fable 5.1 (Anthropic)"
     - "Claude Fable 5.2 (Anthropic)"
     - "GPT 6.2 Astra (OpenAI)"
     - "GPT 6.2 Sol (OpenAI)"
     - "GPT 6.1 Sol (OpenAI)"
     - "Claude Opus 5.5 (Anthropic)"
+    - "GPT 6.3 Astra (OpenAI)"
   notes: >-
     The existence proof source was audited before formalization.
     The diagonal proof's implementer reviewed it against the written proof.
@@ -417,8 +419,9 @@ review:
     b29fe43eaccecee1fd8a790e9d2abfd85d7dc88c6207a1ca4dae6dbd298e9891).
     On December 18, 2026, the author approved the four-statement Challenge (SHA-256
     0817f687c64987c1b084eb8003b25d463f98dc928ee4cdfd587a254a7c62e569) after a design review and a
-    word-by-word review of the draft statements by GPT 6.3 Astra. A pre-run comparison
-    confirmed that only the title and module docstring changed. The Challenge's three diagonal
+    word-by-word review of the draft statements by GPT 6.3 Astra. Compared with the December 18
+    draft reviewed there, only the title and module documentation changed in the approved file.
+    The Challenge's three diagonal
     statements differ from the construction's registered ones only in 256 <= p becoming 1 <= p.
     The local run below read proof-source commit eaf7c11184616c84e1acf9cc9b33115672bf97b5 on
     December 18, 2026, with Lean and NanoDa v4.37.0-rc1 and con-ron v4.37.0-rc2.
@@ -433,12 +436,11 @@ review:
     real_hlawka_least); each was rejected at compare_statements naming that theorem, and the
     kernels were skipped.
     All four actual axiom sets are exactly propext, Classical.choice and Quot.sound.
-    Continuous timed pipeline: 7,188 s observed monotonic elapsed; with the strict replay,
-    controls and axiom checks: 8,240 s.
-    A load sampler took 549 samples about 15 s apart and found no Lean-family process outside
-    the run; it did not track non-Lean work. Between the first and last log entries, whole-second
-    wall timestamps give 8,240 s and the monotonic clock gives 8,240.25 s.
-    Timings are observed without adjustment, not a guaranteed upper bound.
+    The timed pipeline took 7,187.77 s. Including strict NanoDa, the four negative controls and
+    the axiom checks, the measured phases spanned 8,240.16 s. From the first to the last campaign
+    log entry the monotonic clock measured 8,240.25 s and whole-second wall timestamps differed by
+    8,240 s. In 549 samples about 15 s apart the sampler found no Lean-family process outside the
+    run. It did not track other work. The times are observations, not guarantees.
     This macOS arm64 run reused external dependency caches and no project artifacts; it was not Linux-sandboxed.
     The build includes the complete below-exponent proof.
     Relative to 0d2b260d, eaf7c111 states the fourth result as four theorems, renames its
@@ -446,8 +448,10 @@ review:
     two lemmas in BestConstant.lean, and adds the range p >= 256 to result 2's titles. Against
     the 0d2b260d run, Comparator took 7.6% more time and con-ron 7.0% more.
     A summary of the receipt is in verification/synthesis-eaf7c111.json.
-    Separately, scripts/check_boundary.py ran on eaf7c111 from 15:19:14 to 15:19:48 PST (34 s) and
-    passed. It checked configuration, imports, metadata and axioms. It did not compare statements.
+    Separately, scripts/check_boundary.py passed on eaf7c111 on December 18, 2026, from 15:19:14 to
+    15:19:48 PST (34 s). It checked configuration keys and selected values, searched the Challenge
+    and that revision's metadata as text, built both modules and checked the Solution theorems'
+    axioms. Comparator checked statement equality.
     Earlier runs: 0d2b260d (December 18, the two real theorems after the re-assembly, timed
     pipeline 6,779 s, machine load not sampled; summary verification/sharp-real-0d2b260d.json),
     63734c5 (December 17, 11,407 s, with concurrent work; summary

@@ -10,7 +10,10 @@ complex inner product spaces of any dimension,
 
 where N is the Schatten p-norm. Prove that no such constant exists at the
 trace norm (p = 1, 2 × 2 operators) or the operator norm (p = ∞,
-3 × 3 matrices). For every real p ≥ 256, determine the sharp constant for complex diagonal
+3 × 3 matrices).
+[Formal statement](ExistenceChallenge.lean)
+
+For every real p ≥ 256, determine the sharp constant for complex diagonal
 Schatten norms. The cyclic family is the triple (−t, 1, 1), (1, −t, 1),
 (1, 1, −t) for t > 0. Its singleton norms are A_p(t) = (t^p + 2)^(1/p),
 its pair-sum norms are B_p(t) = (2 |1-t|^p + 2^p)^(1/p), and its total
@@ -21,11 +24,12 @@ norm is 3^(1/p) |2-t|, so its ratio of triple deficit to pair-deficit sum is
 The constant K_p is the maximum of R_p over t ∈ [1/2, 2]. Prove that K_p
 is admissible in every finite dimension and sharp in each dimension at
 least three.
+[Formal statement](ConstructionDiagonalChallenge.lean)
 
 The third target is Hlawka's inequality with constant one on real
 coordinates. For 2 ≤ p ≤ p_W = log(3)/log(3/2) and every n ≥ 0, the
 triple deficit in ℝⁿ with the ℓ_p norm is at most the sum of the
-three pair deficits. In dimension three the triple (−1, 1, 1),
+three pair deficits. For contrast, in dimension three the triple (−1, 1, 1),
 (1, −1, 1), (1, 1, −1) breaks the bound for p > p_W; Witsenhausen
 credits this counterexample to D. M. and M. F. Smiley. Its pair sums have norm
 2, and the remaining four vectors have norm 3^(1/p).
@@ -50,11 +54,12 @@ target's statements with 256 ≤ p weakened to 1 ≤ p.
 
 ### Interior existence and endpoints
 
-**Scalar comparison.** The scalar power potential t → |t|^p / p has
-Bregman divergence β_p(a,b). Dividing by the squared distance of the
-scalar Mazur images ψ_p(a) = sgn(a)|a|^{p/2} gives a quotient that extends
-continuously and positively to the compactified real line. By compactness,
-there exist 0 < m_p ≤ M_p with
+**Scalar comparison.** Put φ(t) = |t|^p/p, β_p(a,b) = φ(a) − φ(b) − φ′(b)(a − b) and
+ψ_p(t) = sgn(t)|t|^(p/2). For b ≠ 0 and a ≠ b, divide β_p(a,b) by |ψ_p(a) − ψ_p(b)|². Both
+scale by |b|^p, so the ratio depends only on t = a/b. Its limit at 1 is 2(p − 1)/p². At
+either end of the line it tends to 1/p, also the ratio for b = 0 and a ≠ 0. The resulting
+positive continuous function on the one-point compactification of ℝ has bounds
+0 < m_p ≤ M_p. Thus for all a and b,
 
     m_p |ψ_p(a) - ψ_p(b)|² ≤ β_p(a,b) ≤ M_p |ψ_p(a) - ψ_p(b)|².
 
@@ -70,25 +75,25 @@ Mazur map, while the even functional calculus identifies its Schatten-2
 power with the original Schatten-p power. The squared Mazur distance doubles under
 dilation. The comparison uses half the dilated Bregman trace.
 
-**Variational comparison.** On the Schatten power sphere, weighted Bregman
-objectives attain the triple/pair deficits; weighted squared Hilbert
-distances attain twice the corresponding Schatten-2 gaps. Comparing minima
-gives a two-sided inequality between deficits.
+**Variational comparison.** Normalize each nonzero input Xᵢ to the Schatten p-unit sphere
+and give it weight N(Xᵢ). Minimize the weighted Bregman sum over a common point of that
+sphere: its minimum is the original deficit. The corresponding minimum of the weighted
+squared distances on the Hilbert–Schmidt unit sphere is twice the deficit of the mapped
+inputs.
 
-**Radial Mazur map.** A radial (non-spherical) version of the Mazur map
-sends each operator to a Hilbert vector of the same individual norm,
-removing the sphere normalization. Hilbert Hlawka bounds the mapped triple
-deficit by the mapped pair deficits. Combining the triple upper estimate
-with the three pair lower estimates yields the constant M_p/m_p.
+**Radial Mazur map.** Restore each weight as the length of its image, so each operator goes
+to a Hilbert vector of the same norm. The original triple deficit is at most 2M_p times the
+mapped one, and each pair deficit is at least 2m_p times the mapped one; zero inputs give
+the lower-arity cases directly. Hilbert Hlawka on the images gives M_p/m_p.
 
 **Trace norm endpoint (p = 1).** For c, s ≥ 0 with c² + s² = 1 and s² ≤ 1/2, take
 the projectors onto (c, s) and (c, −s), and −2s² times the projector onto (0, 1).
-This triple has triple deficit 4s² and pair-deficit sum at most 8s⁴; choosing s after a proposed constant gives a contradiction. The
+This triple has triple deficit 4s² and pair-deficit sum at most 8s⁴; for any proposed C, s² = 1/(16(|C| + 1)) gives 8|C|s⁴ < 4s², a contradiction. The
 calculation uses the exact 2D identity ‖T‖₁² = ‖T‖₂² + 2 normDet(T).
 
-**Operator norm endpoint (p = ∞).** Three signed diagonal 3 × 3
-matrices have all three pair deficits equal to zero but positive triple
-deficit.
+**Operator norm endpoint (p = ∞).** Take the cyclic triple at t = 1 as three diagonal
+matrices. Each has norm one, each pair sum has norm two and the total has norm one, so the
+pair deficits vanish while the triple deficit is two.
 
 ### Sharp diagonal constant (p ≥ 256)
 
@@ -100,13 +105,15 @@ This route shares three inputs with the first — the gap definitions, the
 convexity of |t|^p and the spectral trace identity for diagonal operators —
 and does not use the existence theorem.
 
-**Three-coordinate reduction.** Fix the three pair power sums and vary
-nonnegative coordinate weights. The positive part of the desired inequality
-is concave in those weights; a compact minimization produces a minimizer
+**Three-coordinate reduction.** First work over ℝ, with S the sum of the three norms, T
+the norm of the total and P the sum of the three pair-sum norms; the goal is
+(2K_p − 1)S + T ≥ K_p P. Fix the three pair power sums, which fixes P, and vary
+nonnegative coordinate weights. The left side is concave in those weights; a compact minimization produces a minimizer
 supported on at most three coordinates.
 
 **Scalar confinement.** The four vectors x, y, z, -(x+y+z) form a
-zero-sum quadruple whose permutations preserve pair norms. Normalizing
+zero-sum quadruple; relabeling it preserves the multiset of the three pair-sum norms,
+since complementary pairs have opposite sums. Normalizing
 singleton norms to sum to one and relabeling so the total norm is largest,
 the weighted scalar convexity inequality with cyclic witness t = p^{-1/p}
 and the function
@@ -121,7 +128,8 @@ which confines a strict counterexample to total norm below q₀, with small
 pair deficits.
 
 **Coordinate localization.** Each nearly saturated pair chooses a
-coordinate; two pairs cannot share one without violating the total-norm
+coordinate where, after a common sign choice, both entries are within 14/(5p) of their
+vectors' norms; two pairs cannot share one without violating the total-norm
 bound. After reorientation and rescaling by three, the triple lies in a radius-19/100 entrywise
 box around J − 2I (the t = 1 member of the cyclic family).
 
@@ -131,13 +139,16 @@ box around J − 2I (the t = 1 member of the cyclic family).
     d_p = 2 (p-1) (38/100)^{p-2} / (162/100)^{p-1}
 
 satisfy 1200 p d_p < b_p for p ≥ 256, making the sharp deficit convex
-throughout the box. Permutation averaging yields a positive multiple of a
-cyclic triple whose bound follows from the definition of the constant.
+throughout the box. Averaging over simultaneous permutations of the three vectors and their coordinates makes
+all diagonal entries equal and all off-diagonal entries equal. The off-diagonal entry lies in
+[0.81, 1.19] and the diagonal one in [−1.19, −0.81], so dividing by the off-diagonal entry
+gives a cyclic triple with 1/2 ≤ t ≤ 2. Convexity preserves a strict failure in this average,
+contradicting the definition of K_p.
 
-**Complex and diagonal transfer.** Circle projections reproduce complex
-norm powers up to a positive factor; the closed convex hull passes the
-real bound to the circle integral. The singular-value power sum equals the coordinate
-power sum. Taking p-th roots gives the Schatten p-norm.
+**Complex and diagonal transfer.** The real bound applies to the p-th roots of the seven
+circle-averaged powers, as detailed under "Complex diagonal matrices" below. The
+singular-value power sum of a diagonal matrix equals the coordinate power sum, giving the
+Schatten norm after taking the root.
 
 **Sharpness and attainment.** The cyclic vectors embed into every
 dimension at least three. Their ratio is continuous on [1/2, 2] and
@@ -190,7 +201,9 @@ The vectors x₀ + x_{r_j(0)} are −(y + z), x + z and x + y, in that order.
 Take corresponding norming vectors u_j in the ℓ_q unit ball and put c_s = ½ Σ_j ε_j(s) u_j. A common point w of the four
 unit balls centered at c_s gives the desired bound by Hölder's
 inequality. The zero sum cancels w. Set P(t) = −Σ_r t_r c_r.
-Applying (R_t) coordinate by coordinate shows that the sets
+In coordinate i put v = (u₀(i), u₁(i), u₂(i)); then g_s(t, v) is coordinate i of
+c_s − P(t). Summing (R_t) over i gives Σ_s π_s ‖c_s − P(t)‖_q^q ≤ Σ_j γ_j ‖u_j‖_q^q ≤ 1,
+so at least one distance is at most one. Thus the four sets
 C_s = {t ∈ Δ : ‖c_s − P(t)‖_q ≤ 1} cover Δ. They are compact and
 convex. Two sign rows agree in one place, so the vertex e_r lies
 in every C_s with s ≠ r. Klee's intersection lemma gives t in
@@ -200,7 +213,8 @@ all four sets, and w = P(t).
 [Klee's lemma](HlawkaSchatten/BelowExponent/Intersection.lean) ·
 [Lee's four-ball criterion, Theorem 4.10](https://arxiv.org/html/2610.23785v1#S4.Thmtheorem10)
 
-**Profiles and row directions.** The regions below cover the profile t.
+**Profiles and row directions.** Call a weight vector t ∈ Δ a profile. The regions below
+cover the ordered profiles with positive weights.
 For each profile, the chosen weights π and γ must also work for every
 row v. Scaling v by a nonzero real a multiplies both sides of (R_t)
 by |a|^q. For a nonzero row, divide by a coordinate of maximal absolute
@@ -251,25 +265,28 @@ The theorem `ordered_mem_region` covers the ordered chamber.
 | Vertex edge | σ ≤ 7/10000, ε ≤ 13/50 | Balanced weights |
 | Vertex corner | 7/10000 ≤ σ ≤ 1/5, 0 < h ≤ 1/(2 − k) | Balanced weights in separate charts |
 
-The central cube is maxₛ |tₛ − 1/4| ≤ 1/500. The tangent proof starts
-on its boundary. [Bulk tangent cover](HlawkaSchatten/BelowExponent/Tangent/OutsideCube.lean#L23)
+The central cube is maxₛ |tₛ − 1/4| ≤ 1/500. Within the bulk the tangent
+proof covers the complement of the open cube, so both proofs include its boundary. [Bulk tangent cover](HlawkaSchatten/BelowExponent/Tangent/OutsideCube.lean#L23)
 
 **Convexity across a range.** Two regions prove a bound at the ends of a range and let
 convexity carry it across. On the facet strip the balanced edge covers ℓ ≤ 74/4096; beyond it
 the slab weight is constant on four runs of knots, and at a fixed weight and imbalance a
 nonnegative gap at both ends of a run gives a nonnegative gap throughout
 (`balancedFacetGap_nonneg_lerp`). So 8 of the 160 knot files are imported, counting each
-shared end at both weights. On the vertex side, fix the direction and write η = ε/(1 − 2ε)
-for the normalized depth, 0 < η ≤ 1/6. The normalized row test
+shared end at both weights. On the vertex side, fix the direction ρ = (t₃, t₂, t₁)/ε and write
+η = ε/(1 − 2ε) for the normalized depth, 0 < η ≤ 1/6. For a test row z write
+L = Σ_j (1 − ρ_j)z_j and J(a) = sgn(a)|a|^(q−1). The normalized row test
 |Σz + 2ηL|^q ≤ Σ d_j |z_j|^q + q L Σ W_j J(z_j) is convex in η on the left and affine in the
 witness rows (d, W) on the right, and L does not depend on η. So witnesses that pass at η = 0
 and η = 1/6 pass at every η between once interpolated (`depthRowTest_lerp`). The
-interpolated rows keep W − ηd ≥ 0, which `rowAt_of_normalized` needs: the depth-zero rows
-give W − ηd ≥ 1 − (1/6)(143/25) = 7/150, and the other end gives a nonnegative term. Only the
+interpolated rows keep W − ηd ≥ 0, which `rowAt_of_normalized` needs. At depth zero the rows
+give W₀ − ηd₀ ≥ 7/150. At T = 1/6, the checked weights give W_T ≥ 0, and W_T − Td_T is 4/3
+times a nonnegative fifth root. Thus W_T − ηd_T ≥ 0 throughout the interval, and interpolating
+the two rows gives W − ηd ≥ 0. Only the
 near-cone grid is reduced, to its two end layers [0, 1/40] and [13/80, 1/6]: 102 of its 510
 generated cells. The outer rows keep their full proof, applied at both ends. The other
-generated files stay in the repository; neither Solution imports them.
-[F runs](HlawkaSchatten/BelowExponent/FSlabRuns.lean) ·
+generated files stay in the repository, outside the imports of results 3 and 4.
+[Facet-strip runs](HlawkaSchatten/BelowExponent/FSlabRuns.lean) ·
 [Depth interpolation](HlawkaSchatten/BelowExponent/Vertex/SideDepthInterpolation.lean) ·
 [Side from two depths](HlawkaSchatten/BelowExponent/Vertex/SideCutCorners/DepthEndsComplete.lean)
 
@@ -314,16 +331,16 @@ the central cube has an analytic estimate.
 **Transfer by positive stable laws.** For n ≥ 2 and 2 < p < p_W let α = p/p_W
 and take independent nonnegative Sᵢ with Laplace transform
 E exp(−λSᵢ) = exp(−λ^α). For W = Σᵢ Sᵢ |xᵢ|^(p_W), independence gives
-the Laplace transform exp(−λ^α ‖x‖ₚ^p). Hence W has the law of
-‖x‖ₚ^(p_W) S₁ and E W^(1/p_W) = c_p ‖x‖ₚ, where
-c_p = E S₁^(1/p_W) is positive and finite because 1/p_W < α.
-This represents the norm as a scaled average of ℓ_{p_W} norms after
-diagonal rescaling. Both deficits are linear in the norm, so the
+the Laplace transform exp(−λ^α ‖x‖ₚ^p), which is that of ‖x‖ₚ^(p_W) S₁. A fractional
+moment formula applied to the transform gives E W^(1/p_W) = c_p ‖x‖ₚ, where
+c_p = E S₁^(1/p_W) is positive and finite because 1/p_W < α. Since W^(1/p_W) is the
+ℓ_{p_W} norm after multiplying coordinate i by Sᵢ^(1/p_W), this represents the norm as a
+scaled average of ℓ_{p_W} norms; the same random scaling applies to all three vectors, and
+c_p cancels. Both deficits are linear in the norm, so the
 inequality passes to the average. For the law, the proof takes a
 compact limit of the laws of exp(−S) on [0, 1], where S is a finite
 Pareto sum. The limit gives zero mass to 0, so applying u ↦ −log u
-gives the stable law. A fractional moment formula gives c_p.
-Dimensions zero and one are handled directly.
+gives the stable law. Result 3 handles dimensions zero and one directly in this range.
 [Transfer](HlawkaSchatten/BelowExponent/Transfer.lean) · [Stable law](HlawkaSchatten/BelowExponent/StableLaw.lean) ·
 [Fractional moment](HlawkaSchatten/BelowExponent/FractionalMoment.lean) ·
 [Lee's dimension-three transfer](https://arxiv.org/html/2610.23785v1#S4.Thmtheorem6) ·
@@ -350,37 +367,51 @@ on [1, 2]. Again the maximum is 1 at t = 2.
 
 **Above the critical exponent.** For p > p_W let λ be the infimum
 of the ratio of the pair-deficit sum to the triple deficit over triples in ℝ³ with positive
-triple deficit. Cyclic triples give λ ≤ 1/K_p. To prove the reverse inequality,
+triple deficit. Cyclic triples give λ ≤ 1/K_p < 1. Normalize the sum of the three norms to
+one and restrict to ratios at most (1 + λ)/2. A secant estimate keeps the norm of the total
+bounded away from one, so the triple deficit stays positive on a compact set containing a
+tail of any minimizing sequence, and the ratio attains λ there, so λ > 0
+(`Reduction/Attainment`).
+
+The three-coordinate reduction carries the inequality "pair-deficit sum ≥ λ times triple
+deficit" to every finite dimension (`Reduction/DimensionAdapter`). In particular one may
+append a fourth coordinate to each vector, with entries s^(1/p) times an arbitrary row of
+three real numbers. Differentiating the resulting inequality from the right at s = 0 gives
+a constraint used to show that every input entry and every entry of the total is nonzero
+(`Geometry/AllRow`, `Geometry/SharpNonzeroMembers`). Once λ = 1/K_p, the same reduction
+gives the bound in all dimensions.
+
+To prove the reverse inequality,
 [FiniteRange](HlawkaSchatten/AboveExponent/FiniteRange.lean) treats (p_W, 16/5], [16/5, 17/5]
 and [17/5, 17/4]. For p ≥ 17/4, `UpperRay.RayActualCloseV2` uses curvature estimates to
 compare a minimizing triple with a cyclic triple attaining K_p.
 [FullRange](HlawkaSchatten/AboveExponent/FullRange.lean) combines the bounds, including p_W.
-The Challenge imports only Mathlib and repeats all ten definitions, including the
-construction's diagonal Schatten norm; its SHA-256 is
-`0817f687c64987c1b084eb8003b25d463f98dc928ee4cdfd587a254a7c62e569`.
 
 For p_W < p ≤ 17/4, the comparison proceeds as follows. Paths are relative to
 `HlawkaSchatten/AboveExponent/`.
 
 1. Take a triple attaining λ and scale it so that ‖x + y + z‖ₚ = 1 (`Reduction/SharpData`).
    Choose signs and coordinates as in `Geometry/ActualPhysicalNormalization`.
-2. Write p = 5419/2000 + (581/2000)x or p = 3 + (5/4)x with x ∈ [0, 1]
-   (`Uniform/Adapters/ExponentCoordinates`).
+2. The certificates use two coordinates for p, distinct from the three proof ranges above:
+   on [5419/2000, 3] write p = 5419/2000 + (581/2000)u, and on [3, 17/4] write
+   p = 3 + (5/4)u, in each case with 0 ≤ u ≤ 1 (`Uniform/Adapters/ExponentCoordinates`).
 3. Bound the variable powers and certify polynomial signs through Bernstein coefficients
    on the required intervals (`Uniform/Certificates`, `Uniform/Polynomial`).
-4. Locate a root r of `scalarTrialPhi` by the intermediate value theorem. For the cyclic
-   triple define the cost as the pair-deficit sum minus μ times the triple deficit.
-   The root gives a multiplier μ for which both the cost and its derivative vanish at
-   t = 1 − 2r (`Uniform/Trial/BracketedTrial`).
-5. In the minimizing triple’s cost, replace each norm by its excess over its linear
-   approximation at the corresponding vector of the cyclic triple. Call the result F
-   and interchange the triples to get G. Pair and projection estimates give F ≥ θG for
-   a positive weight θ (`Uniform/Comparison/ActualEnergyCoupling`).
-6. Stationarity expresses F − θG as (λ − μ) times a positive factor. Thus μ ≤ λ.
-   Zero cyclic cost gives μ = 1/R_p(t) ≥ 1/K_p (`Uniform/Adapters/RowReciprocalClose`).
-7. For 17/5 ≤ p ≤ 17/4, p = 3 + (5/4)x gives x ≥ 8/25. The ℓ_p norm of the two
-   off-diagonal entries of each normalized pair sum is at most 17/25, so the required
-   bound of 7/10 follows (`Uniform/Adapters/PhysicalReciprocalCuts`).
+4. On [17/5, 17/4] the second coordinate satisfies u ≥ 8/25. The ℓ_p norm of the two
+   off-diagonal entries of each normalized pair sum is at most 17/25, which meets the
+   required bound of 7/10 (`Uniform/Adapters/PhysicalReciprocalCuts`).
+5. For any triple define its cost at μ as the pair-deficit sum minus μ times the triple
+   deficit. Locate a root r of `scalarTrialPhi` by the intermediate value theorem. It gives
+   0 < μ < 1 and t = 1 − 2r where the cyclic cost and its derivative in t both vanish
+   (`Uniform/Trial/BracketedTrial`).
+6. Normalize the cyclic triple to have total norm one, like the minimizing triple. In the
+   minimizer’s cost at μ, replace each norm by its excess over its linear approximation at
+   the corresponding cyclic vector. Call the result F, and interchange the triples, keeping
+   μ fixed, to get G. Pair and projection estimates give F ≥ θG for a positive weight θ
+   (`Uniform/Comparison/ActualEnergyCoupling`).
+7. Stationarity expresses F − θG as (λ − μ) times a factor proved positive, so λ ≥ μ. The
+   zero cyclic cost gives μ = 1/R_p(t) ≥ 1/K_p, so λ = μ = 1/K_p (`Comparison/Costs`,
+   `Uniform/Adapters/RowReciprocalClose`).
 
 To rule out impossible configurations of the normalized triple, the proof uses 35 polyhedra
 in ℝ³, the space of its three norms (8 floor cells, 21 lower cells and 6 peak cells):
@@ -418,10 +449,10 @@ p > 1 and t = 2 at p = 1. The real least constant is written K_p, because K_p �
 
 ## Key lemmas
 
-#### Interior existence and endpoints
+### Interior existence and endpoints
 
-- Compactness of the scalar Bregman-to-Mazur ratio on the extended real
-  line gives the constants m_p, M_p.
+- The regularized scalar ratio on the one-point compactification of ℝ has a positive
+  minimum and a finite maximum, the constants m_p, M_p.
 - The spectral overlap matrix has nonnegative entries summing to one along
   rows and columns — the convexity engine for the lift.
 - Hermitian dilation scales Schatten norms by 2^{1/p}; the squared Mazur distance scales by 2. The odd functional calculus preserves the
@@ -431,7 +462,7 @@ p > 1 and t = 2 at p = 1. The real least constant is written K_p, because K_p �
 - For a two-dimensional domain, ‖T‖₁² = ‖T‖₂² + 2 normDet(T), where normDet(T)
   is the product of the two singular values.
 
-#### Sharp diagonal constant
+### Sharp diagonal constant (p ≥ 256)
 
 - The sparse minimizer of the concave objective has support at most three,
   proved by a second maximization over squared weights.
@@ -443,13 +474,13 @@ p > 1 and t = 2 at p = 1. The real least constant is written K_p, because K_p �
   coordinate without violating the total-norm bound.
 - The curvature margin 1200 p d_p < b_p makes the complete deficit
   Hessian nonnegative on the box for every real p ≥ 256.
-- The circle-projection hull transfer: finite convex combinations satisfy
-  the real bound, and continuity passes it to the closed convex hull
-  containing the circle integral.
+- The circle-projection hull transfer: stacking projections proves the bound for the p-th
+  roots of finite convex combinations of the seven powers, and continuity extends it to the
+  closed convex hull, which contains their circle average.
 - The diagonal singular-value identity: a diagonal operator's
   singular-value power sum equals its coordinate power sum.
 
-#### Constant one below the critical exponent
+### Constant one below the critical exponent
 
 - A common point of the four dual unit balls gives the desired endpoint
   bound by Hölder's inequality and the zero sum of the four primal
@@ -468,15 +499,18 @@ p > 1 and t = 2 at p = 1. The real least constant is written K_p, because K_p �
   a length interval gives it throughout (`balancedFacetGap_nonneg_lerp`, no width bound). On
   the vertex side, `depthRowTest_lerp` interpolates the witnesses between normalized depths 0
   and 1/6, and `rowAt_of_depth_ends` uses the endpoint tests and weight signs to prove the
-  side bound. [F runs](HlawkaSchatten/BelowExponent/FSlabRuns.lean) ·
+  side bound. [Facet-strip runs](HlawkaSchatten/BelowExponent/FSlabRuns.lean) ·
   [Depth interpolation](HlawkaSchatten/BelowExponent/Vertex/SideDepthInterpolation.lean)
 - For 2 < p < p_W and W = Σᵢ Sᵢ |xᵢ|^(p_W), the fractional moment
   satisfies E W^(1/p_W) = c_p ‖x‖ₚ with c_p > 0. Integrating the
   endpoint inequality gives constant one at p.
   [Stable moments](HlawkaSchatten/BelowExponent/StableMoments.lean) · [Transfer](HlawkaSchatten/BelowExponent/Transfer.lean)
 
-#### Sharp constant for every p ≥ 1
+### Sharp constant for every p ≥ 1
 
+- For p > p_W, `sharpReciprocal_attained` gives a minimizer. In the finite range
+  `sharpTriple_comparison_close` turns the two cost estimates and positivity into μ ≤ λ. On
+  the upper ray the comparison uses a maximizer of the cyclic ratio.
 - `cover_of_corners`: a polyhedron in ℝ³ defined by linear inequalities with integer
   coefficients, the first six giving lower and upper bounds for x, y and z, lies in the
   convex hull of any point list that passes `cornerCheck`.
@@ -495,7 +529,7 @@ p > 1 and t = 2 at p = 1. The real least constant is written K_p, because K_p �
 
 ## Pitfalls
 
-#### Interior existence and endpoints
+### Interior existence and endpoints
 
 - The odd functional calculus preserves the off-diagonal block structure of
   the Hermitian dilation, but proving this requires tracking the dilation's
@@ -511,7 +545,7 @@ p > 1 and t = 2 at p = 1. The real least constant is written K_p, because K_p �
   two-dimensional real normed space satisfies Hlawka. The general theorem is not
   formalized here. For the real ℓ_p plane the library covers every finite p ≥ 1.
 
-#### Sharp diagonal constant
+### Sharp diagonal constant (p ≥ 256)
 
 - Averaging is valid only after localization into the convex box — an
   equal-norm assumption alone does not justify it.
@@ -520,34 +554,30 @@ p > 1 and t = 2 at p = 1. The real least constant is written K_p, because K_p �
 - |1-t| must stay an absolute value because Mathlib's real rpow of a
   negative base gives |x|^y · cos(πy), not the intended power.
 - The cutoff is set by localization, which has 0.004375 of slack at
-  p = 256, not by curvature, which has margin of order 10¹¹.
+  p = 256, not by curvature: there b_p/(1200 p d_p) is about 6.96 × 10¹⁰. These estimates
+  suffice at 256 without establishing a minimal cutoff.
 
-#### Constant one below the critical exponent
+### Constant one below the critical exponent
 
 - Margins that are comfortable in the bulk shrink to zero towards the
   boundary t₃ = 0 and the vertex. Interval losses that are harmless in the
   bulk become decisive there, so those parts use a point-mass certificate at
   t₃ = 0, separate ratio charts and equality arguments.
-- The dual exponent q = log₂ 3 is irrational, so the certificates enclose
-  real powers x^q between rational powers.
-  - The integer comparisons 2^1054 < 3^665 and 3^306 < 2^485 bracket q.
-  - Each real power is then enclosed by committed rational witnesses,
-    checked by integer inequalities.
-  - The bracket end that bounds x^q from below changes when the base x
-    crosses one.
+- The dual exponent q = log₂ 3 is irrational. To bound x^q for x ≥ 0, first bracket q by
+  rational exponents: 2^1054 < 3^665 and 3^306 < 2^485 give 1054/665 < q < 485/306. For
+  x > 1 the smaller exponent gives the lower bound, while for 0 < x < 1 it gives the upper
+  bound. Integer comparisons certify the rational bounds used in the tables.
   [Exponent bounds](HlawkaSchatten/BelowExponent/Exponents.lean)
 - |g_s(t, v)| must keep its absolute value inside the power, for the same
   reason as |1 − t| above: Mathlib's real rpow of a negative base is not
   the intended power.
-- Checking time, not proof size, is the binding constraint, and kernel
-  evaluation of the certificates dominates it. Two consequences:
+- Certificate reduction can be costly even for a short proof term. Two design choices limit
+  repeated work:
   - The checkers are written in kernel-reduction form.
   - A certificate shared by many cells is proved once and cited; the
     side-cone axis bank is the main example.
 
-  Proof terms that elaborate quickly can still be slow to replay.
-
-#### Sharp constant for every p ≥ 1
+### Sharp constant for every p ≥ 1
 
 - `continuousOn_cyclicRatio` treats all t ≥ 0 and assumes p > 1. At p = 1 the denominator
   vanishes at t = 0 but stays positive on [1/2, 2]. Direct calculation on that interval proves
@@ -560,16 +590,13 @@ p > 1 and t = 2 at p = 1. The real least constant is written K_p, because K_p �
 
 ## Code mapping
 
-The existence and diagonal diagrams below are schematic: a line follows the order of the
-argument and need not be a direct import, and the notes under each diagram name further
-imports. The below-exponent diagram has its own legend. The import headers give the exact
-imports, including Mathlib's.
-The boundary namespaces `PalomarHlawkaSchatten` (existence) and
-`PalomarHlawkaSchatten.ConstructionDiagonal` differ from the library
-namespace `HlawkaSchatten.DiagonalConstruction`.
+Each arrow goes from a module to its direct project imports. For results 1 and 2 the lists
+below omit only external imports. Result 1 uses `PalomarHlawkaSchatten` at the boundary and
+`HlawkaSchatten` in the library. Result 2 uses `PalomarHlawkaSchatten.ConstructionDiagonal`
+and `HlawkaSchatten.DiagonalConstruction` respectively. Results 3 and 4 both use
+`HlawkaSchatten.LpThreshold` at the boundary.
 
-The third boundary keeps the mission's namespace, `HlawkaSchatten.LpThreshold`, and adds
-`_exponent` to the mission's theorem name `hlawka_holds_below`:
+The third result adds `_exponent` to the mission's `hlawka_holds_below`, giving
 `HlawkaSchatten.LpThreshold.hlawka_holds_below_exponent`. Its Solution states it from
 [the unconditional theorem](HlawkaSchatten/BelowExponent/Complete.lean),
 `HlawkaSchatten.BelowExponent.hlawka_holds_below_exponent`. The two refined vertex
@@ -581,101 +608,63 @@ The corner charts meet in [the full corner theorem](HlawkaSchatten/BelowExponent
 
 Modules are under `HlawkaSchatten/`.
 
-```
-Basic ─── ScalarBregman ─── ScalarRatio ─── SpectralLift ─── HermitianSpectral
-  │                                                                  │
-GapComparison                                  SchattenNorm ─── HermitianDilation
-  │       │                                      │                   │
-HilbertHlawka ─── MazurGapComparison        HilbertSchmidt ─── Variational
-       │                  │                      │                   │
-EndpointObstruction       │                 TraceEndpoint         Final
-       │                  │                      │                   │
-       └──────────────────┴──────────────────────┴──── Classification
-```
+```text
+Classification → EndpointObstruction, Final, TraceEndpoint
+EndpointObstruction → GapComparison
+TraceEndpoint → HilbertSchmidt, SchattenNorm
+Final → MazurGapComparison, Variational
+MazurGapComparison → HilbertHlawka
+Variational → HermitianDilation, HilbertSchmidt
+HilbertSchmidt → HilbertHlawka, SchattenNorm
+HilbertHlawka → GapComparison
+GapComparison → Basic, GapComparison.Defs
+HermitianDilation → HermitianSpectral, SchattenNorm
+HermitianSpectral → SpectralLift
+SpectralLift → ScalarRatio
+ScalarRatio → ScalarBregman
+ScalarBregman → Basic
 
-Multi-parent imports not drawn: HilbertSchmidt ← {SchattenNorm, HilbertHlawka},
-HermitianDilation ← {HermitianSpectral, SchattenNorm},
-Variational ← {HilbertSchmidt, HermitianDilation},
-Final ← {Variational, MazurGapComparison}.
-Off path: ScalarHlawka (← GapComparison).
+Outside Classification, imported by HlawkaSchatten.lean
+ScalarHlawka → GapComparison
+```
 
 ### Diagonal construction library
 
-Modules are under `HlawkaSchatten/DiagonalConstruction/`.
+Modules are under `HlawkaSchatten/DiagonalConstruction/`; the qualified ones are from the
+existence library, and the first line is the entry module one level up.
 
+```text
+HlawkaSchatten.DiagonalConstruction → ComplexTransfer, CyclicWitness, DiagonalNorm
+DiagonalNorm → Basic, HlawkaSchatten.HermitianDilation
+ComplexTransfer → BoxConvexity, CircleProjection
+CircleProjection → Basic
+BoxConvexity → BoxHessian, OrbitAveraging
+BoxHessian → BoxCoordinates, CurvatureEstimate
+BoxCoordinates → BoxGeometry
+CurvatureEstimate → HessianBounds
+HessianBounds → BoxGeometry, NormHessian
+NormHessian → Basic
+BoxGeometry → Localization
+OrbitAveraging → DimensionReduction, Localization
+DimensionReduction → Sparsification, WeightedCoordinates
+WeightedCoordinates → Basic
+Localization → Coordinates
+Coordinates → Confinement
+Confinement → Normalization, TailEstimates
+Normalization → Basic
+TailEstimates → ScalarEnvelope
+ScalarEnvelope → CyclicWitness, ScalarBounds
+CyclicWitness → Cyclic
+Cyclic → Basic
+ScalarBounds → Basic, WeightedConvex, HlawkaSchatten.ScalarBregman
+Basic → CoordinateNorm, HlawkaSchatten.GapComparison
 ```
-                  Basic ─── Cyclic ─── CyclicWitness
-                    │                       │
-WeightedConvex ─── ScalarBounds ─── ScalarEnvelope
-                                         │
-              Normalization ─── TailEstimates
-                    │                │
-               Confinement ──────────┘
-                    │
-               Coordinates
-                    │
-WeightedCoordinates ─── DimensionReduction ─── Localization
-         │                    │              │         │
-    Sparsification      OrbitAveraging    BoxGeometry  │
-                              │           │       │    │
-                              │   BoxCoordinates  HessianBounds ─── NormHessian
-                              │        │               │
-                              │        │        CurvatureEstimate
-                              │        │               │
-                              │     BoxHessian ────────┘
-                              │        │
-                         BoxConvexity ─┘
-                              │
-                  CircleProjection ─── ComplexTransfer
-                                            │
-                                       DiagonalNorm
-```
-
-Multi-parent imports not drawn: ScalarBounds ← {Basic, WeightedConvex},
-Confinement ← {Normalization, TailEstimates},
-DimensionReduction ← {WeightedCoordinates, Sparsification},
-OrbitAveraging ← {Localization, DimensionReduction},
-HessianBounds ← {NormHessian, BoxGeometry},
-BoxHessian ← {CurvatureEstimate, BoxCoordinates},
-BoxConvexity ← {BoxHessian, OrbitAveraging},
-ComplexTransfer ← {BoxConvexity, CircleProjection}.
-From the existence library: Basic ← GapComparison,
-ScalarBounds ← ScalarBregman, DiagonalNorm ← HermitianDilation.
 
 The existence entry point is `Classification.lean`; the diagonal entry
 point is `HlawkaSchatten/DiagonalConstruction.lean`. The top-level
 `HlawkaSchatten.lean` aggregates both libraries. The third Solution imports
 `HlawkaSchatten.BelowExponent`. The fourth imports `HlawkaSchatten.AllExponents.BestConstant`
 and `HlawkaSchatten.AllExponents.ComplexDiagonal`. `HlawkaSchatten.lean` imports none of these.
-
-### Above-exponent proof library
-
-| Role | Module |
-|---|---|
-| Bound for p ≥ p_W | `HlawkaSchatten.AboveExponent.FullRange` (finite part `FiniteRange`, ray `UpperRay.RayActualCloseV2`) |
-| Optimality | `HlawkaSchatten.AboveExponent.Optimality.{LowerBounds,Assembly,BelowThreshold}` |
-| Above-exponent entry point | `HlawkaSchatten.AboveExponent` (imports `FullRange` only); since `eaf7c111` the Solution reaches `FullRange` through `AllExponents.BestConstant` instead |
-| Complex diagonal | `HlawkaSchatten.AllExponents.ComplexDiagonal` (circle averaging from `DiagonalConstruction.ComplexTransfer`; sharpness and attainment from `DiagonalConstruction` for p > 1, with separate arguments at p = 1) |
-| Challenge / Solution | `ConstructionDiagonalSynthesis{Challenge,Solution}` |
-| Cell coverage | `HlawkaSchatten.AboveExponent.Checks.CornerHull.{IntegerCheck,Geometry}` and 35 `...Checks.Main{Floor,Low,Peak}Hulls.CellNNN.hull` |
-| Least constant for p ≥ 1 | `HlawkaSchatten.AllExponents.FromCritical` assumes the bound at p_W. `ConstantOne` supplies it from result 3. `BestConstant` uses `ConstantOne` through p_W and `AboveExponent.FullRange.least_constant` above it. |
-| Below-exponent dependency | `HlawkaSchatten.BelowExponent.Complete` (the endpoint); `StableLaw` and `Euclidean` (the transfer and `hilbert_hlawka`) through `AllExponents.FromCritical` |
-| Exact final entry points | `HlawkaSchatten.AllExponents.{diagonal_hlawka_bound, diagonal_hlawka_sharp, cyclic_maximum_attained}` and `HlawkaSchatten.AllExponents.real_hlawka_least` (from `best_constant_every_exponent`, which applies `...FullRange.least_constant` above p_W) |
-
-The current proof source uses the uniform route (bounds valid on whole exponent ranges).
-An earlier certificate-route version (separate certificates on many small exponent intervals;
-`a44077be` to `c692cbe9`) is kept in the history. The least-constant theorem then started at
-p = 2. That version was checked on `c692cbe9` with Lean
-v4.37.0-rc1, completed 2026-12-15: stock Lean and strict NanoDa accepted; in the negative control
-only `hlawka_cyclic_above_exponent` changed (K_p → K_p − 1), and it was rejected.
-
-Frozen proof source: [eaf7c111](https://github.com/savarin/hlawka-schatten/tree/eaf7c11184616c84e1acf9cc9b33115672bf97b5).
-The fourth Challenge states the complex diagonal case directly, proved without external
-hypotheses. The library also keeps `complex_isLeast_of_public`, an earlier conditional route
-that the Challenge does not use: it derives the least constant valid simultaneously in all
-finite-dimensional complex ℓ_p spaces from that conclusion for p ≥ 2 and a transfer theorem
-for p > 1 that applies whenever K_p works in real dimension three.
-Times, memory and check outcomes: see [Local checks](VERIFICATION.md#local-checks).
 
 ### Below-exponent proof library
 
@@ -706,7 +695,7 @@ import map from the current Solution.
 
 | Region | Lean theorem |
 |---|---|
-| Bulk | [`rowAt_bulk_of_e2_and_center`](HlawkaSchatten/BelowExponent/AdaptiveCoverage.lean#L36) |
+| Bulk | [`rowAt_bulk_of_e2_and_center`](HlawkaSchatten/BelowExponent/AdaptiveCoverage.lean#L36) · [inputs supplied here](HlawkaSchatten/BelowExponent/RegionalCertificates.lean#L55) |
 | Facet interior | [`rowAt_facetInterior_adaptive`](HlawkaSchatten/BelowExponent/FacetArchive/Complete.lean#L23) |
 | Edge junction | [`rowAt_edgeJunction`](HlawkaSchatten/BelowExponent/BalancedJunctions.lean#L25) |
 | Balanced edge | [`rowAt_g1`](HlawkaSchatten/BelowExponent/G1Complete.lean#L233) |
@@ -730,18 +719,20 @@ verifies the certificates and their covers.
 The written argument, which is not part of this repository, uses fixed
 partitions in the bulk, facet interior and deep facet. Lean instead uses the
 E2 tangent tree in the bulk, the F0–F2 prisms on the facet and adaptive upper
-and tip prisms in G2. The written argument's separate edge-junction and
-vertex-edge cases are covered in Lean by the balanced edge limit and the
-overlapping vertex charts. The balanced edge and facet strip use
+and tip prisms in G2. Lean treats the edge junction and vertex edge as separate
+regions (`rowAt_edgeJunction`, `rowAt_vertexEdge_balanced`). The edge junction uses the
+balanced edge limit and its overlap estimate. The vertex edge uses the balanced edge limit
+for τ ≤ 3/4 and three vertex charts for τ ≥ 3/4. The balanced edge and facet strip use
 slab bounds; the strip uses knot charts at both ends of each constant-weight run. At the vertex,
 the middle, band and side proofs join curvature estimates to checked outer points. The side
 also uses a near-cone cover, using only its two end layers in normalized depth (102 of its 510 generated
 cells, which cite a shared bank of checked axis bounds).
-The G3 corner joins its head, low and central charts. The
+The G3 corner joins its head, central and side charts, and the central chart splits at
+σ = 1/20 and σ = 3/20 into three ranges. The
 [certificate guide](scripts/certificates/README.md) gives the inputs,
 regeneration commands and final row theorem for each of the eleven regions.
 
-The library uses explicit binders and Mathlib's standard linters. Most
+The Lake configuration turns auto-bound implicit names off and Mathlib's standard linters on. Most
 generated below-exponent modules keep the settings they were written under, set at
 the top of each file: implicit auto-bound names on and, where Mathlib is in
 reach, Mathlib's standard linter set off, since the generated data files
@@ -750,3 +741,32 @@ have long literal lines. Some maintained modules keep the library defaults inste
 configuration. The four modules added on 2026-12-18 (`FSlabRuns`, `Vertex/SideDepthInterpolation`,
 `Vertex/SideConeDepthEnds` and `Vertex/SideCutCorners/DepthEndsComplete`) use the generated
 modules' settings. [Lake configuration](lakefile.toml)
+
+### Above-exponent proof library
+
+| Role | Module |
+|---|---|
+| Bound for p ≥ p_W | `HlawkaSchatten.AboveExponent.FullRange` (finite part `FiniteRange`, ray `UpperRay.RayActualCloseV2`) |
+| Optimality | `HlawkaSchatten.AboveExponent.Optimality.{LowerBounds,Assembly,BelowThreshold}` |
+| Above-exponent entry point | `HlawkaSchatten.AboveExponent` (imports `FullRange` only); since `eaf7c111` the Solution reaches `FullRange` through `AllExponents.BestConstant` instead |
+| Complex diagonal | `HlawkaSchatten.AllExponents.ComplexDiagonal` (circle averaging from `DiagonalConstruction.ComplexTransfer`; sharpness and attainment from `DiagonalConstruction` for p > 1, with separate arguments at p = 1) |
+| Challenge / Solution | `ConstructionDiagonalSynthesis{Challenge,Solution}` |
+| Cell coverage | `HlawkaSchatten.AboveExponent.Checks.CornerHull.{IntegerCheck,Geometry}` and 35 `...Checks.Main{Floor,Low,Peak}Hulls.CellNNN.hull` |
+| Least constant for p ≥ 1 | `HlawkaSchatten.AllExponents.FromCritical` assumes the bound at p_W. `ConstantOne` supplies it from result 3. `BestConstant` uses `ConstantOne` through p_W and `AboveExponent.FullRange.least_constant` above it. |
+| Below-exponent dependency | `HlawkaSchatten.BelowExponent.Complete` (the endpoint); `StableLaw` and `Euclidean` (the transfer and `hilbert_hlawka`) through `AllExponents.FromCritical` |
+| Exact final entry points | `HlawkaSchatten.AllExponents.{diagonal_hlawka_bound, diagonal_hlawka_sharp, cyclic_maximum_attained}` and `HlawkaSchatten.AllExponents.real_hlawka_least` (from `best_constant_every_exponent`, which applies `...FullRange.least_constant` above p_W) |
+
+The proof uses bounds valid on whole intervals of p. For the earlier version with separate
+certificates on small intervals (`a44077be` to `c692cbe9`), its p ≥ 2 statement and its
+validation, see [Local checks](VERIFICATION.md#local-checks).
+
+Frozen proof source: [eaf7c111](https://github.com/savarin/hlawka-schatten/tree/eaf7c11184616c84e1acf9cc9b33115672bf97b5).
+The Challenge imports only Mathlib and repeats all ten definitions, including the
+construction's diagonal Schatten norm; its SHA-256 is
+`0817f687c64987c1b084eb8003b25d463f98dc928ee4cdfd587a254a7c62e569`.
+The fourth Challenge states the complex diagonal case directly, proved without external
+hypotheses. The library also keeps `complex_isLeast_of_public`, an earlier conditional route
+that the Challenge does not use: it derives the least constant valid simultaneously in all
+finite-dimensional complex ℓ_p spaces from that conclusion for p ≥ 2 and a transfer theorem
+for p > 1 that applies whenever K_p works in real dimension three.
+Times, memory and check outcomes: see [Local checks](VERIFICATION.md#local-checks).
